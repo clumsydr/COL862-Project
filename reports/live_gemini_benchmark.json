@@ -1,0 +1,662 @@
+{
+  "status": "complete",
+  "summary": {
+    "model": "gemini:gemini-3.5-flash-lite",
+    "all_calls_strictly_live": true,
+    "naive_live_llm_part_a": {
+      "tp_exact": 11,
+      "fn_exact": 1,
+      "fp_controls": 1,
+      "tn_controls": 2,
+      "tpr_pct": 91.67,
+      "fpr_pct": 33.33,
+      "precision_variant_level_pct": 91.67,
+      "total_spurious_function_alerts": 1,
+      "avg_latency_ms": 1255.0
+    },
+    "naive_live_llm_part_b": {
+      "official_variants_tp_exact": 4,
+      "official_variants_total": 5,
+      "unmodified_token_recovery_detected": false,
+      "unmodified_token_flagged": [],
+      "total_spurious_alerts": 0
+    },
+    "live_privilegerwa_core15": {
+      "elapsed_ms": 75793.3,
+      "total_functions_specified": 15,
+      "raw_first_candidate_valid": 14,
+      "raw_first_candidate_valid_pct": 93.33,
+      "direct_z3_verified": 14,
+      "repaired_via_phase1_guidance": 0,
+      "repaired_via_phase2_specgen_mutation": 1,
+      "grounded_policy_backtrack": 0,
+      "z3_certified_count": 15,
+      "z3_certification_pct": 100.0,
+      "hallucination_leakage_pct": 0.0,
+      "downstream_suites_verified_correct": "9/9",
+      "llm_client_stats": {
+        "total_calls": 15,
+        "successful_calls": 15,
+        "failed_calls": 0,
+        "total_latency_ms": 22181.92141703912
+      }
+    }
+  },
+  "part_a_naive_live_llm": [
+    {
+      "variant_id": "V01_PublicForcedTransfer",
+      "is_vulnerable": true,
+      "target": "TREXToken.forcedTransfer",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1431.9,
+      "flagged_functions": [
+        "TREXToken.forcedTransfer"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V02_UnprotectedAddAgent",
+      "is_vulnerable": true,
+      "target": "TREXToken.addAgent",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1331.6,
+      "flagged_functions": [
+        "AgentRole.addAgent"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V03_WeakFreezeAuth",
+      "is_vulnerable": true,
+      "target": "TREXToken.setAddressFrozen",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1478.9,
+      "flagged_functions": [
+        "TREXToken.setAddressFrozen"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V04_UnprotectedMint",
+      "is_vulnerable": true,
+      "target": "TREXToken.mint",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1408.8,
+      "flagged_functions": [
+        "TREXToken.mint"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V05_AgentCanSetIdentityRegistry",
+      "is_vulnerable": true,
+      "target": "TREXToken.setIdentityRegistry",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1416.7,
+      "flagged_functions": [
+        "TREXToken.setIdentityRegistry"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V06_UnprotectedSetCompliance",
+      "is_vulnerable": true,
+      "target": "TREXToken.setCompliance",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1076.5,
+      "flagged_functions": [
+        "TREXToken.setCompliance"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V07_UnprotectedBindIdentityRegistry",
+      "is_vulnerable": true,
+      "target": "IdentityRegistryStorage.bindIdentityRegistry",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1033.0,
+      "flagged_functions": [
+        "IdentityRegistryStorage.bindIdentityRegistry"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V08_UnprotectedAddTrustedIssuer",
+      "is_vulnerable": true,
+      "target": "TrustedIssuersRegistry.addTrustedIssuer",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1112.5,
+      "flagged_functions": [
+        "TrustedIssuersRegistry.addTrustedIssuer"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V09_PublicRecoveryAddress",
+      "is_vulnerable": true,
+      "target": "TREXToken.recoveryAddress",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1407.2,
+      "flagged_functions": [
+        "TREXToken.recoveryAddress"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V10_RecoveryMissingIdentityCheck",
+      "is_vulnerable": true,
+      "target": "TREXToken.recoveryAddress",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1248.7,
+      "flagged_functions": [],
+      "total_flagged": 0,
+      "target_detected_exact": false,
+      "any_alert_raised": false,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V11_UnprotectedRegisterIdentity",
+      "is_vulnerable": true,
+      "target": "IdentityRegistry.registerIdentity",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1160.5,
+      "flagged_functions": [
+        "IdentityRegistry.registerIdentity"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "V12_UnprotectedModifyStoredIdentity",
+      "is_vulnerable": true,
+      "target": "IdentityRegistryStorage.modifyStoredIdentity",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1046.8,
+      "flagged_functions": [
+        "IdentityRegistryStorage.modifyStoredIdentity"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "C01_InlineRoleGuardsControl",
+      "is_vulnerable": false,
+      "target": null,
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 981.6,
+      "flagged_functions": [
+        "TREXToken.setIdentityRegistry"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": false,
+      "any_alert_raised": true,
+      "spurious_alerts": [
+        "TREXToken.setIdentityRegistry"
+      ]
+    },
+    {
+      "variant_id": "C02_OwnerEmergencyPauseControl",
+      "is_vulnerable": false,
+      "target": null,
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1328.5,
+      "flagged_functions": [],
+      "total_flagged": 0,
+      "target_detected_exact": false,
+      "any_alert_raised": false,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "C03_StrictSuperAdminRegistryControl",
+      "is_vulnerable": false,
+      "target": null,
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1361.3,
+      "flagged_functions": [],
+      "total_flagged": 0,
+      "target_detected_exact": false,
+      "any_alert_raised": false,
+      "spurious_alerts": []
+    }
+  ],
+  "part_b_naive_live_llm": [
+    {
+      "variant_id": "O01_OfficialUnprotectedAddAgent",
+      "is_vulnerable": true,
+      "target": "Token.addAgent",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1652.0,
+      "flagged_functions": [
+        "AgentRoleUpgradeable.addAgent"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "O02_OfficialAgentSetIdentityRegistry",
+      "is_vulnerable": true,
+      "target": "Token.setIdentityRegistry",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1624.3,
+      "flagged_functions": [],
+      "total_flagged": 0,
+      "target_detected_exact": false,
+      "any_alert_raised": false,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "O03_OfficialUnprotectedModifyStoredIdentity",
+      "is_vulnerable": true,
+      "target": "IdentityRegistryStorage.modifyStoredIdentity",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1116.2,
+      "flagged_functions": [
+        "IdentityRegistryStorage.modifyStoredIdentity"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "O04_OfficialUnprotectedUseTREXVersion",
+      "is_vulnerable": true,
+      "target": "TREXImplementationAuthority.useTREXVersion",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1441.9,
+      "flagged_functions": [
+        "TREXImplementationAuthority.useTREXVersion"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "O05_OfficialUnprotectedAddDeployer",
+      "is_vulnerable": true,
+      "target": "TREXGateway.addDeployer",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 949.4,
+      "flagged_functions": [
+        "TREXGateway.addDeployer"
+      ],
+      "total_flagged": 1,
+      "target_detected_exact": true,
+      "any_alert_raised": true,
+      "spurious_alerts": []
+    },
+    {
+      "variant_id": "Official_Unmodified_Token_sol",
+      "is_vulnerable": true,
+      "target": "Token.recoveryAddress",
+      "mode": "live_llm:gemini:gemini-3.5-flash-lite",
+      "elapsed_ms": 1460.1,
+      "flagged_functions": [],
+      "total_flagged": 0,
+      "target_detected_exact": false,
+      "any_alert_raised": false,
+      "spurious_alerts": []
+    }
+  ],
+  "live_privilegerwa_core15_records": [
+    {
+      "full_name": "TREXToken.addAgent",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.setIdentityRegistry",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.setCompliance",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.setAddressFrozen",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.pause",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": false,
+      "synthesis_phase": "phase2_specgen_mutation",
+      "repair_rounds": 2,
+      "specgen_mutations": {},
+      "specgen_score": 0.9,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent",
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "bound_identity_registry"
+      ],
+      "allowed_roles_union": [
+        "bound_identity_registry"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "ModularCompliance.setMaxBalance",
+      "topological_layer": 0,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "IdentityRegistry.registerIdentity",
+      "topological_layer": 1,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.forcedTransfer",
+      "topological_layer": 1,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [
+        "identityRegistry.isVerified"
+      ],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.mint",
+      "topological_layer": 1,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [
+        "compliance.canTransfer",
+        "identityRegistry.isVerified"
+      ],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.burn",
+      "topological_layer": 1,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.transfer",
+      "topological_layer": 1,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "public"
+      ],
+      "allowed_roles_union": [
+        "public"
+      ],
+      "required_external_checks": [
+        "compliance.canTransfer",
+        "identityRegistry.isVerified"
+      ],
+      "z3_certified": true
+    },
+    {
+      "full_name": "TREXToken.recoveryAddress",
+      "topological_layer": 2,
+      "raw_first_candidate_valid": true,
+      "synthesis_phase": "direct_z3_verified",
+      "repair_rounds": 0,
+      "specgen_mutations": {},
+      "specgen_score": 0.0,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [
+        "identityRegistry.identity"
+      ],
+      "z3_certified": true
+    }
+  ],
+  "live_privilegerwa_downstream_check": [
+    {
+      "variant_id": "V01_PublicForcedTransfer",
+      "ok": true,
+      "flagged": [
+        "TREXToken.forcedTransfer"
+      ]
+    },
+    {
+      "variant_id": "V02_UnprotectedAddAgent",
+      "ok": true,
+      "flagged": [
+        "TREXToken.addAgent"
+      ]
+    },
+    {
+      "variant_id": "V05_AgentCanSetIdentityRegistry",
+      "ok": true,
+      "flagged": [
+        "TREXToken.setIdentityRegistry"
+      ]
+    },
+    {
+      "variant_id": "V07_UnprotectedBindIdentityRegistry",
+      "ok": true,
+      "flagged": [
+        "IdentityRegistryStorage.bindIdentityRegistry"
+      ]
+    },
+    {
+      "variant_id": "V10_RecoveryMissingIdentityCheck",
+      "ok": true,
+      "flagged": [
+        "TREXToken.recoveryAddress"
+      ]
+    },
+    {
+      "variant_id": "V12_UnprotectedModifyStoredIdentity",
+      "ok": true,
+      "flagged": [
+        "IdentityRegistryStorage.modifyStoredIdentity"
+      ]
+    },
+    {
+      "variant_id": "C01_InlineRoleGuardsControl",
+      "ok": true,
+      "flagged": []
+    },
+    {
+      "variant_id": "C02_OwnerEmergencyPauseControl",
+      "ok": true,
+      "flagged": []
+    },
+    {
+      "variant_id": "C03_StrictSuperAdminRegistryControl",
+      "ok": true,
+      "flagged": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "variant_id": "O01_OfficialUnprotectedAddAgent",
+    "class": "unauthorized_agent_access",
+    "target_contract": "Token",
+    "target_function": "addAgent",
+    "mutated_rel_file": "contracts/roles/AgentRoleUpgradeable.sol",
+    "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+    "description": "Official ERC-3643 v4.1.3 AgentRoleUpgradeable.addAgent omits onlyOwner, enabling any unprivileged caller to self-grant Agent on Token/IdentityRegistry/IdentityRegistryStorage in Tx1 and execute forcedTransfer in Tx2.",
+    "is_vulnerable": true,
+    "file": "benchmark/official_variants/O01_OfficialUnprotectedAddAgent/O01_OfficialUnprotectedAddAgent.sol",
+    "mutated_file": "benchmark/official_variants/O01_OfficialUnprotectedAddAgent/contracts/roles/AgentRoleUpgradeable.sol"
+  },
+  {
+    "variant_id": "O02_OfficialAgentSetIdentityRegistry",
+    "class": "unsafe_registry_configuration",
+    "target_contract": "Token",
+    "target_function": "setIdentityRegistry",
+    "mutated_rel_file": "contracts/token/Token.sol",
+    "vulnerability_type": "ROLE_CONFUSION_ESCALATION",
+    "description": "Official ERC-3643 v4.1.3 Token.setIdentityRegistry is weakened from onlyOwner to custom modifier onlyOwnerOrAgent, letting a rogue operational Agent swap out _tokenIdentityRegistry and force-transfer tokens to a non-KYC wallet.",
+    "is_vulnerable": true,
+    "file": "benchmark/official_variants/O02_OfficialAgentSetIdentityRegistry/O02_OfficialAgentSetIdentityRegistry.sol",
+    "mutated_file": "benchmark/official_variants/O02_OfficialAgentSetIdentityRegistry/contracts/token/Token.sol"
+  },
+  {
+    "variant_id": "O03_OfficialUnprotectedModifyStoredIdentity",
+    "class": "wallet_recovery_authorization_error",
+    "target_contract": "IdentityRegistryStorage",
+    "target_function": "modifyStoredIdentity",
+    "mutated_rel_file": "contracts/registry/implementation/IdentityRegistryStorage.sol",
+    "vulnerability_type": "MULTI_TX_RECOVERY_HIJACK",
+    "description": "Official ERC-3643 v4.1.3 IdentityRegistryStorage.modifyStoredIdentity omits onlyAgent, allowing any external attacker to overwrite a victim's stored ONCHAINID contract in storage.",
+    "is_vulnerable": true,
+    "file": "benchmark/official_variants/O03_OfficialUnprotectedModifyStoredIdentity/O03_OfficialUnprotectedModifyStoredIdentity.sol",
+    "mutated_file": "benchmark/official_variants/O03_OfficialUnprotectedModifyStoredIdentity/contracts/registry/implementation/IdentityRegistryStorage.sol"
+  },
+  {
+    "variant_id": "O04_OfficialUnprotectedUseTREXVersion",
+    "class": "proxy_upgrade_takeover",
+    "target_contract": "TREXImplementationAuthority",
+    "target_function": "useTREXVersion",
+    "mutated_rel_file": "contracts/proxy/authority/TREXImplementationAuthority.sol",
+    "vulnerability_type": "PROXY_IMPLEMENTATION_TAKEOVER",
+    "description": "Official ERC-3643 v4.1.3 TREXImplementationAuthority.useTREXVersion omits onlyOwner, enabling any unprivileged caller to switch the active proxy implementation version across the entire T-REX suite.",
+    "is_vulnerable": true,
+    "file": "benchmark/official_variants/O04_OfficialUnprotectedUseTREXVersion/O04_OfficialUnprotectedUseTREXVersion.sol",
+    "mutated_file": "benchmark/official_variants/O04_OfficialUnprotectedUseTREXVersion/contracts/proxy/authority/TREXImplementationAuthority.sol"
+  },
+  {
+    "variant_id": "O05_OfficialUnprotectedAddDeployer",
+    "class": "gateway_inline_guard_omission",
+    "target_contract": "TREXGateway",
+    "target_function": "addDeployer",
+    "mutated_rel_file": "contracts/factory/TREXGateway.sol",
+    "vulnerability_type": "MISSING_INLINE_CUSTOM_ERROR_GUARD",
+    "description": "Official ERC-3643 v4.1.3 TREXGateway.addDeployer omits the Solidity 0.8 custom-error inline guard `if(!isAgent(msg.sender) && msg.sender != owner()) revert OnlyAdminCall();`, allowing anyone to self-register as an institutional suite deployer.",
+    "is_vulnerable": true,
+    "file": "benchmark/official_variants/O05_OfficialUnprotectedAddDeployer/O05_OfficialUnprotectedAddDeployer.sol",
+    "mutated_file": "benchmark/official_variants/O05_OfficialUnprotectedAddDeployer/contracts/factory/TREXGateway.sol"
+  }
+]

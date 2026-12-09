@@ -1,0 +1,13 @@
+--- a/V10_RecoveryMissingIdentityCheck.sol
++++ b/V10_RecoveryMissingIdentityCheck_patched.sol
+@@ -601,6 +601,10 @@
+         address _newWallet,
+         address _investorOnchainID
+     ) external onlyAgent returns (bool) {
++        require(
++            identityRegistry.identity(_lostWallet) == _investorOnchainID,
++            "TREXToken: investor ONCHAINID does not match lost wallet"
++        );
+         require(_balances[_lostWallet] > 0, "TREXToken: no tokens to recover");
+         require(_investorOnchainID != address(0), "TREXToken: invalid ONCHAINID");
+         // Vulnerability: missing identity binding verification check

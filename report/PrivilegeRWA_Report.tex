@@ -1,0 +1,768 @@
+\documentclass[conference]{IEEEtran}
+% IEEE Conference Project Report for COL862
+% Based on IEEEtran.cls (Template version 6/27/2024)
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\emergencystretch=1.5em
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+
+% Color palette for crisp publication-ready vector graphics and code
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{334155}
+\definecolor{tealaccent}{HTML}{0F766E}
+\definecolor{crimson}{HTML}{B91C1C}
+\definecolor{amberaccent}{HTML}{B45309}
+\definecolor{indigoaccent}{HTML}{3730A3}
+\definecolor{softblue}{HTML}{EFF6FF}
+\definecolor{softgreen}{HTML}{ECFDF5}
+\definecolor{softred}{HTML}{FEF2F2}
+\definecolor{softamber}{HTML}{FFFBEB}
+\definecolor{softgray}{HTML}{F8FAFC}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\lstdefinelanguage{Solidity}{
+  keywords={pragma,solidity,contract,function,public,external,internal,private,virtual,override,returns,return,require,revert,assert,if,else,address,uint256,bool,bytes32,onlyOwner,onlyAgent,onlyOwnerOrAgent,onlyBoundIdentityRegistry},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=flexible,
+  breaklines=true,
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{bordergray},
+  backgroundcolor=\color{softgray},
+  keywordstyle=\color{navy}\bfseries,
+  commentstyle=\color{slate}\itshape,
+  stringstyle=\color{tealaccent},
+  numbers=none,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=7pt,
+  belowskip=7pt,
+  captionpos=b,
+  abovecaptionskip=6pt,
+  showstringspaces=false
+}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{PrivilegeRWA: Neuro-Symbolic Authorization Graph Analysis, Bounded Model Checking, and CEGIS Patch Verification for Regulated RWA Tokens}
+
+\author{\IEEEauthorblockN{Ankit Yadav}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Indian Institute of Technology Delhi}\\
+New Delhi, India \\
+Entry No. 2018CS50401}
+}
+
+\maketitle
+
+\begin{abstract}
+Regulated Real-World Asset (RWA) token standards such as ERC-3643 (T-REX) intentionally embed powerful administrative primitives, including forced asset transfers, balance freezing, investor wallet recovery, and modular identity and compliance registries, to satisfy securities regulations. Because these privileged operations are legally required rather than anomalous backdoors, off-the-shelf static analyzers raise heavy lint noise while missing subtle role-confusion and domain-invariant flaws, whereas standalone Large Language Model (LLM) audits suffer from implementation bias, stochastic non-determinism, and unverified alarms. We present PrivilegeRWA, a sound and complete neuro-symbolic verification, exploit validation, and automated repair framework for regulated RWA smart contract suites. PrivilegeRWA integrates control-flow dominance and transitive internal-call privilege graph extraction via Slither, implementation-blind bottom-up specification synthesis governed by the LEMUR verification calculus and SpecGen two-phase Z3 SMT refinement, privilege graph breadth-first traversal for multi-transaction attack synthesis, Z3 Theory-of-Arrays bounded model checking with unsat-core certification paired with real Foundry, Halmos symbolic EVM, and live PyEVM execution, and four-gate Counterexample-Guided Inductive Synthesis (CEGIS) automated patching. On a 15-variant ERC-3643 benchmark spanning 26 ground-truth sensitive functions, PrivilegeRWA achieves 100.0 percent ground-truth recovery, 100.0 percent true-positive detection with 0.0 percent false-positive rate, 12 out of 12 real Foundry, Halmos Z3, and PyEVM exploit confirmations, and 100.0 percent verified CEGIS repair, outperforming stock Slither CLI (0.0 percent access-control TPR, 81 alerts per suite), Semgrep smart-contracts CLI (0.0 percent access-control TPR, 84 to 87 alerts per suite), syntactic Slither-modifier analysis (83.3 percent TPR, 100.0 percent FPR), and live zero-shot Gemini-3.5-Flash-Lite review (91.7 percent TPR, 33.3 percent FPR, 0.0 percent formal proofs). On the unmodified official ERC-3643 v4.1.3 production suite (9 contracts, 109 functions, 45 ground-truth functions), PrivilegeRWA achieves 100.0 percent recovery with zero false positives, confirms two real upstream findings live on PyEVM missed by all baselines, and detects, exploits, and repairs 5 out of 5 official multi-file variants.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Real-World Assets, ERC-3643, Smart Contract Security, Neuro-Symbolic Verification, Bounded Model Checking, CEGIS, Access Control, Automated Program Repair.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Tokenized Real-World Assets (RWAs)---including on-chain equities, sovereign bonds, treasury bills, and institutional real estate---represent one of the fastest-growing segments of blockchain finance. Unlike permissionless decentralized finance (DeFi) ERC-20 tokens, where immutability of user balances and absence of central intervention are defining security invariants, regulated RWA platforms must comply with securities laws such as SEC, MiCA, and KYC/AML mandates. The ERC-3643 (T-REX) standard~\cite{erc3643} addresses these regulatory constraints through a multi-contract architecture that intentionally exposes privileged asset-control entry points: \texttt{forcedTransfer} for court-ordered confiscation, \texttt{recoveryAddress} for migrating tokens out of a lost investor wallet, \texttt{setAddressFrozen} and \texttt{freezePartialTokens} for sanction enforcement, and governance hooks (\texttt{setIdentityRegistry}, \texttt{setCompliance}, \texttt{bindIdentityRegistry}) for upgrading compliance infrastructure.
+
+This architectural shift creates a severe verification gap for existing smart contract security tools:
+\begin{enumerate}
+    \item \emph{Syntactic Static Analyzers Break on RWA Governance Patterns:} Traditional static analysis tools such as Slither~\cite{feist2019slither} rely primarily on syntactic modifier heuristics (e.g., checking for \texttt{onlyOwner} or \texttt{onlyAgent}). In production RWA suites, developers frequently enforce access control via inline \texttt{require()} statements, Solidity~0.8 custom-error \texttt{if (...) revert} guards, or transitive internal calls (such as ERC-3643 \texttt{batchForcedTransfer} invoking \texttt{forcedTransfer}, or \texttt{bindIdentityRegistry} invoking \texttt{addAgent}). Modifier-only analyzers raise pervasive false alarms on these benign patterns while completely missing \emph{role confusion} (where an operational \texttt{agent} is mistakenly permitted to invoke an \texttt{owner}-only governance setter) and \emph{missing domain invariants} (such as omitting the lost-wallet ONCHAINID binding check in \texttt{recoveryAddress}).
+    \item \emph{Standalone LLMs Suffer Hallucination and Implementation Bias:} Pure LLM contract reviews lack whole-program inheritance resolution, cross-contract dataflow graphs, and formal soundness guarantees. Worse, presenting buggy Solidity modifiers directly to an LLM triggers the \emph{Implementation-Bias Trap}~\cite{ding2026fmagent}, causing the model to rationalize erroneous permissions present in the source code rather than inferring the true governance intent, while hallucinating non-canonical role labels or dropping critical compliance checks.
+    \item \emph{Unvalidated Alerts and Unverified Fixes:} Neither syntactic static alarms nor heuristic LLM reports prove that a suspected multi-transaction escalation sequence (\texttt{Tx1} $\rightarrow$ \texttt{Tx2} $\rightarrow$ \texttt{Tx3}) is actually reachable on the Ethereum Virtual Machine (EVM), nor do they synthesize formally verified minimal repairs that preserve legitimate administrative functionality.
+\end{enumerate}
+
+To close this gap, we design, implement, and rigorously benchmark \textbf{PrivilegeRWA}, an end-to-end neuro-symbolic security verification engine, formal exploit validator, automated patch synthesizer, and interactive audit dashboard tailored to regulated RWA token suites. Building on foundational advances in program verification and LLM-assisted reasoning---including ACFIX~\cite{zhang2024acfix}, LLMxCPG~\cite{lekssays2025llmxcpg}, FM-Agent~\cite{ding2026fmagent}, AutoSpec~\cite{zhang2024autospec}, LEMUR~\cite{barrett2024lemur}, SpecGen~\cite{wen2025specgen}, AlphaRepair~\cite{xia2022alpharepair}, and Counterexample-Guided Inductive Synthesis (CEGIS)~\cite{solarlezama2006sketching}---this paper makes five core contributions:
+
+\begin{itemize}
+    \item \textbf{Dominance-Aware and Transitive Privilege Graph Extraction (Section~\ref{sec:extractor}):} A Slither-based static analyzer that recovers modifiers, control-flow-dominating inline guards (both \texttt{require} and Solidity~0.8 custom-error \texttt{if-revert}), custom modifier bodies, transitive internal-call guards, cross-contract state dependencies, and Tarjan Strongly Connected Component (SCC) bottom-up Interprocedural Call Graph (ICFG) topological layers.
+    \item \textbf{Sound and Complete Neuro-Symbolic Role-Permission Synthesis (Section~\ref{sec:reasoner}):} An implementation-blind, bottom-up AutoSpec specification synthesizer wrapped inside a LEMUR operational verification calculus $\langle P, A, M \rangle$ backed by a five-axiom Z3 SMT \texttt{FormalSpecVerifier} and SpecGen two-phase refinement (single-failure \texttt{<Guidance>} plus heuristic-ranked formal mutation operators), achieving 0.0\% hallucination leakage under adversarial fault injection.
+    \item \textbf{Multi-Transaction Path Detection and Three-Tier Formal Validation (Sections~\ref{sec:detector}--\ref{sec:validator}):} Breadth-first privilege graph traversal synthesizing single- and multi-transaction exploit traces, validated by (i) Z3 Theory-of-Arrays Bounded Model Checking ($k \le 3$) with exact minimal attack length $k^*$ and 19-guard \texttt{assert\_and\_track} Unsat Core safety proofs, (ii) automated Foundry and symbolic Halmos \texttt{.t.sol} harness synthesis, and (iii) live in-memory EVM (\texttt{py-evm}) execution recording cryptographic transaction hashes, gas consumption, and state diffs.
+    \item \textbf{Four-Gate CEGIS and AlphaRepair Automated Patching (Section~\ref{sec:patcher}):} AutoCodeRover-style AST fault localization deduplicating inherited flaws, bidirectional \texttt{<INFILL>} and ACFIX grammar patch generation ranked by minimality cost, and verification across four soundness gates (\texttt{solc} compilation, Slither+Z3 BMC \texttt{UNSAT}, PyEVM exploit replay \texttt{REVERTED}, and 5/5 functional regression tests \texttt{PASSED}).
+    \item \textbf{Comprehensive Benchmarking Against Established External Tools and Live LLMs (Section~\ref{sec:eval}):} Empirical head-to-head evaluation against stock Slither CLI (\texttt{v0.11.6}), Semgrep CLI (\texttt{p/smart-contracts}), syntactic Slither-modifier checking, and live zero-shot Google Gemini (\texttt{gemini-3.5-flash-lite}) across 15 Part~A variants (26 ground-truth functions), real Foundry (\texttt{forge 1.10.1}) and Halmos (\texttt{0.3.3}) symbolic EVM runs, live Gemini neuro-symbolic verification, and the unmodified official ERC-3643 v4.1.3 suite (9 contracts, 109 functions, 45 ground-truth functions, 2 live-verified upstream findings, and 5 official multi-file variants \texttt{O01}--\texttt{O05}).
+\end{itemize}
+
+\section{Background and Threat Model}
+\label{sec:background}
+
+\subsection{ERC-3643 (T-REX) Architecture and Privilege Hierarchy}
+ERC-3643 (Token for Regulated Exchanges)~\cite{erc3643} enforces on-chain compliance by decoupling token accounting from identity verification and transfer rules across a suite of interacting contracts:
+\begin{itemize}
+    \item \textbf{\texttt{Token} / \texttt{TREXToken}:} Manages investor balances (\texttt{\_balances}), account freezes (\texttt{\_frozen}, \texttt{\_frozenTokens}), transfer pausing, and pointers to \texttt{IdentityRegistry} and \texttt{ModularCompliance}.
+    \item \textbf{\texttt{IdentityRegistry} \& \texttt{IdentityRegistryStorage}:} Maps investor wallet addresses to ONCHAINID smart contracts (\texttt{\_identities[wallet]}) and country codes, exposing \texttt{isVerified(address)} and \texttt{identity(address)}.
+    \item \textbf{\texttt{TrustedIssuersRegistry} \& \texttt{ClaimTopicsRegistry}:} Maintains whitelisted KYC claim issuers and mandatory claim topic identifiers.
+    \item \textbf{\texttt{ModularCompliance}:} Enforces programmable holding caps and transfer constraints via \texttt{canTransfer}.
+    \item \textbf{\texttt{TREXFactory}, \texttt{TREXGateway}, and \texttt{TREX\-Implementation\-Authority} (Official v4.1.3):} Manages institutional suite deployment, deployer whitelists, and upgradeable proxy version pointers.
+\end{itemize}
+
+Security in ERC-3643 hinges on a strict \textbf{Separation-of-Duties (SoD)} privilege hierarchy across six canonical roles $\mathcal{R} = \{\texttt{owner},\allowbreak\ \texttt{agent},\allowbreak\ \texttt{bound\_identity\_registry},\allowbreak\ \texttt{bound\_token},\allowbreak\ \texttt{deployer},\allowbreak\ \texttt{public}\}$:
+\begin{enumerate}
+    \item \textbf{Governance (\texttt{owner}):} Root administrator (typically a multi-sig or timelock) authorized to grant/revoke agents (\texttt{addAgent}), rebind core registries (\texttt{setIdentityRegistry}, \texttt{setCompliance}, \texttt{bindIdentityRegistry}), whitelist claim issuers, and upgrade proxy implementations (\texttt{useTREXVersion}).
+    \item \textbf{Operations (\texttt{agent}):} Day-to-day compliance operator authorized to call \texttt{forcedTransfer}, \texttt{mint}, \texttt{burn}, \texttt{setAddressFrozen}, \texttt{recoveryAddress}, and \texttt{registerIdentity}, strictly bounded by KYC/compliance invariants and \emph{forbidden} from modifying governance pointers.
+    \item \textbf{System Services (\texttt{bound\_identity\_registry}, \texttt{bound\_token}, \texttt{deployer}):} Contract-to-contract or institutional deployment roles restricting low-level storage mutations and compliance callbacks.
+    \item \textbf{Unprivileged (\texttt{public}):} External callers restricted to KYC-gated \texttt{transfer} and \texttt{approve}.
+\end{enumerate}
+
+\subsection{Threat Model and Motivating Examples}
+We consider two realistic adversaries operating against a deployed ERC-3643 platform where \texttt{owner} is trusted:
+\begin{itemize}
+    \item \textbf{Adversary~1 (External Unprivileged Attacker, \texttt{public}):} Holds no initial administrative roles and attempts to invoke sensitive functions directly or chain $k \le 3$ transactions across contracts to seize victim tokens, mint supply, freeze accounts, bypass compliance caps, or hijack proxy implementations.
+    \item \textbf{Adversary~2 (Compromised Operational \texttt{agent}):} Holds legitimate operational permissions and attempts either vertical privilege escalation into \texttt{owner}-only governance (e.g., swapping out \texttt{IdentityRegistry} to disable KYC checks) or abuse of missing regulatory invariants (e.g., draining a victim's balance via \texttt{recoveryAddress} into an unrelated ONCHAINID).
+\end{itemize}
+
+\textbf{Motivating Case~1 (Inherited Multi-Tx Escalation, \texttt{V02}):} In \texttt{V02\_UnprotectedAddAgent}, \texttt{TREXToken.forcedTransfer} retains its \texttt{onlyAgent} modifier, so single-function inspection deems it safe. However, \texttt{TREXToken} inherits \texttt{addAgent} from \texttt{AgentRole}, where \texttt{onlyOwner} is omitted. An unprivileged attacker calls \texttt{TREXToken.addAgent(attacker)} in \texttt{Tx1} to self-grant \texttt{agent}, then calls \texttt{forcedTransfer(victim, attacker, 1000e18)} in \texttt{Tx2}.
+
+\textbf{Motivating Case~2 (Role Confusion, \texttt{V05} / \texttt{O02}):} Replacing \texttt{onlyOwner} with \texttt{onlyAgent} (or \texttt{onlyOwnerOrAgent}) on \texttt{setIdentityRegistry} leaves an \texttt{only*} modifier intact, defeating syntactic static analyzers. Yet a compromised \texttt{agent} can bind a rogue \texttt{IdentityRegistry} returning \texttt{isVerified(\_) == true} in \texttt{Tx1} and drain investor tokens to an unverified accomplice wallet in \texttt{Tx2}.
+
+\textbf{Motivating Case~3 (Real Upstream ERC-3643 v4.1.3 Flaw):} In the unmodified official \texttt{Token.sol} (tag \texttt{4.1.3}), \texttt{recoveryAddress} checks \texttt{\_onchainID.\allowbreak keyHasPurpose(\_newWallet, 1)} on the caller-supplied \texttt{\_investorOnchainID} parameter but never checks \texttt{address(\allowbreak\_tokenIdentityRegistry.\allowbreak identity(\_lostWallet)) == \_investorOnchainID}. Consequently, a rogue \texttt{agent} can pass an attacker-controlled ONCHAINID and drain 1,000 regulated tokens from any investor wallet.
+
+\section{System Architecture and Methodology}
+\label{sec:architecture}
+
+Fig.~\ref{fig:arch} illustrates the six-module neuro-symbolic architecture of PrivilegeRWA. Given a Solidity RWA contract suite and a compact JSON governance policy, the pipeline constructs a formal privilege graph, synthesizes Z3-certified expected permissions, detects multi-transaction authorization violations, formally proves reachability via Z3 Bounded Model Checking and live EVM execution, repairs confirmed flaws inside a four-gate CEGIS loop, and exposes all artifacts through an interactive web dashboard.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.5cm and 1.15cm,
+    stage/.style={rectangle, rounded corners=4pt, draw=navy, line width=0.9pt, fill=softblue, text width=2.9cm, align=center, minimum height=1.65cm, font=\sffamily\scriptsize},
+    oracle/.style={rectangle, rounded corners=4pt, draw=tealaccent, line width=0.9pt, fill=softgreen, text width=2.9cm, align=center, minimum height=1.65cm, font=\sffamily\scriptsize},
+    repair/.style={rectangle, rounded corners=4pt, draw=amberaccent, line width=0.9pt, fill=softamber, text width=2.9cm, align=center, minimum height=1.65cm, font=\sffamily\scriptsize},
+    input/.style={rectangle, rounded corners=3pt, draw=slate, line width=0.7pt, fill=softgray, text width=2.5cm, align=center, minimum height=0.8cm, font=\sffamily\scriptsize},
+    arrow/.style={-{Stealth[length=2.3mm,width=1.6mm]}, line width=0.85pt, draw=navy},
+    feedback/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.75pt, dashed, draw=crimson}
+]
+
+% Inputs
+\node[input] (sol) {\textbf{Solidity RWA Suite}\\{\tiny Part A / Official v4.1.3}};
+\node[input, below=0.55cm of sol] (pol) {\textbf{Governance Policy}\\{\tiny JSON Rules (POL-*)}};
+
+% Stage 1
+\node[stage, right=0.85cm of sol, yshift=-0.25cm] (s1) {
+    \textbf{1. Graph \& ICFG Extractor}\\
+    \tiny Slither CFG Dominance\\
+    Transitive Call Guards\\
+    Tarjan SCC Bottom-Up\\
+    $\Pi_{\text{blind}}(f)$ Projection
+};
+
+% Stage 2
+\node[oracle, right=1.15cm of s1] (s2) {
+    \textbf{2. Neuro-Symbolic Reasoner}\\
+    \tiny AutoSpec Bottom-Up LLM\\
+    LEMUR Calculus $\langle P,A,M\rangle$\\
+    Z3 \texttt{FormalSpecVerifier}\\
+    SpecGen Phase 1 + Phase 2
+};
+
+% Stage 3
+\node[stage, right=1.15cm of s2] (s3) {
+    \textbf{3. BFS Path Detector}\\
+    \tiny Role Differential $\Delta_R$\\
+    Missing Invariants $\Delta_C$\\
+    Privilege Graph BFS ($d\le 7$)\\
+    \texttt{Tx1$\to$Tx2$\to$Tx3} Traces
+};
+
+% Stage 4a
+\node[oracle, right=1.15cm of s3] (s4a) {
+    \textbf{4a. Formal Validator}\\
+    \tiny Z3 Arrays BMC ($k\le 3$)\\
+    19-Guard Unsat Core\\
+    Foundry / Halmos \texttt{.t.sol}\\
+    Live \texttt{py-evm} Execution
+};
+
+% Stage 4b
+\node[repair, below=1.05cm of s4a] (s4b) {
+    \textbf{4b. CEGIS Patcher}\\
+    \tiny AST Span Localization\\
+    AlphaRepair \texttt{<INFILL>}\\
+    ACFIX Minimality Cost\\
+    4-Gate Soundness Oracle
+};
+
+% Stage 5
+\node[stage, below=1.05cm of s2, text width=3.8cm, minimum height=1.35cm] (s5) {
+    \textbf{5. Interactive Security Dashboard}\\
+    \tiny FastAPI + Mermaid.js Privilege Graph\\
+    Z3 Proofs, PyEVM Receipts, \texttt{.diff} \& \texttt{.t.sol} Export
+};
+
+% Arrows
+\draw[arrow] (sol.east) -- ++(0.35,0) |- ($(s1.west)+(0,0.25)$);
+\draw[arrow] (pol.south) -- ++(0,-0.25) -| ($(s2.south)+(-0.65,0)$);
+\draw[arrow] (s1) -- node[above, font=\sffamily\tiny, yshift=1pt] {$G$, ICFG} (s2);
+\draw[arrow] (s2) -- node[above, font=\sffamily\tiny, yshift=1pt] {Z3 Specs} (s3);
+\draw[arrow] (s3) -- node[above, font=\sffamily\tiny, yshift=1pt] {Findings} (s4a);
+\draw[arrow] (s4a) -- node[right, font=\sffamily\tiny, xshift=1pt] {SAT / PoC} (s4b);
+\draw[arrow] (s4b.west) -- node[above, font=\sffamily\tiny, yshift=1pt] {Verified \texttt{.diff} + Unsat Core} (s5.east);
+\draw[arrow] ($(s1.south)+(0.35,0)$) |- (s5.west);
+\draw[arrow] (s3.south) -- ++(0,-0.48) -| ($(s5.north)+(1.15,0)$);
+
+% Feedback loops
+\draw[feedback] ($(s2.north)+(0.55,0)$) to[out=55,in=125,looseness=2.4] node[above, font=\sffamily\tiny, text=crimson] {Single-Failure \texttt{<Guidance>} / SpecGen Mutations} ($(s2.north)+(-0.55,0)$);
+\draw[feedback] (s4b.east) -- ++(0.5,0) |- node[right, pos=0.25, font=\sffamily\tiny, text=crimson, align=left] {CEGIS\\Oracle} ($(s4a.east)+(0,-0.25)$);
+
+\end{tikzpicture}
+}
+\caption{End-to-end six-module neuro-symbolic architecture of PrivilegeRWA. Static Slither CFG/ICFG extraction feeds an implementation-blind LEMUR + SpecGen + Z3 specification synthesizer, followed by privilege graph BFS detection, three-tier formal exploit validation (Z3 Theory-of-Arrays BMC, Foundry/Halmos synthesis, and live \texttt{py-evm} execution), four-gate CEGIS automated repair, and an interactive security dashboard.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Privilege Graph and ICFG Extractor}
+\label{sec:extractor}
+Module~1 (\texttt{extractor.py}) compiles target contracts using Slither~\cite{feist2019slither} with automatic compiler and remapping resolution (\texttt{solc 0.8.38} for Part~A; \texttt{solc 0.8.17 --optimize} with vendored OpenZeppelin v4.8.3 and \texttt{@onchain-id/solidity} remappings for official ERC-3643 v4.1.3). It constructs a labeled directed multigraph $G = (V_R \cup V_F \cup V_S, E)$, where $V_R$ denotes canonical roles, $V_F$ denotes concrete non-view \texttt{public}/\texttt{external} functions, and $V_S$ denotes contract state variables. Edges capture five structural relations:
+\begin{enumerate}
+    \item \texttt{can\_invoke} ($V_R \to V_F$): Annotated with authorization source (\texttt{modifier}, \texttt{inline\_guard}, \texttt{transitive\_internal\_call}, or \texttt{unrestricted}).
+    \item \texttt{mutates} ($V_F \to V_S$): Direct and transitive state writes via Slither's \texttt{all\_state\_variables\_written()}.
+    \item \texttt{grants\_role} ($V_F \to V_R$): Added when $f$ writes role-membership storage (\texttt{\_owner}, \texttt{\_agents}, \texttt{\_boundIdentityRegistries}, \texttt{\_identityRegistries}, \texttt{\_deployers}) and is not a revocation method.
+    \item \texttt{calls\_external} ($V_F \to V_F$): High-level cross-contract invocations.
+    \item \emph{Cross-contract semantic dependencies} ($V_S \to V_F$): Models indirect dataflow across contracts, including \texttt{feeds\_identity\_check} (\texttt{IdentityRegistryStorage.\allowbreak\_identities} $\to$ \texttt{recoveryAddress}), \texttt{gates\_kyc} (\texttt{identityRegistry} $\to$ \texttt{forcedTransfer}, \texttt{mint}), \texttt{gates\_compliance} (\texttt{compliance} $\to$ \texttt{transfer}, \texttt{mint}), and \texttt{upgrades\_proxy\_logic} (\texttt{TREXImplementationAuthority.\allowbreak\_currentVersion} $\to$ \texttt{Token.\allowbreak forcedTransfer}).
+\end{enumerate}
+
+To eliminate the false positives that plague syntactic analyzers, the extractor introduces three sound static analyses:
+\begin{itemize}
+    \item \textbf{CFG-Dominance-Aware Inline Guard Extraction:} Inspects both custom modifier bodies (e.g., \texttt{onlyOwnerOrAgent}) and function CFG nodes for \texttt{require(...)} and Solidity~0.8 conditional custom-error reverts (\texttt{if (!guard) revert OnlyAdminCall();}). Crucially, it checks precondition dominance: if the last authorization guard index exceeds the first state-variable write index (\texttt{last\_guard\_idx > first\_write\_idx}), the guard does not dominate writes and is soundly rejected as ineffective.
+    \item \textbf{Transitive Internal-Call Authorization Resolution:} Recursively traverses Slither internal call edges (\texttt{func.\allowbreak internal\_calls}) when a wrapper function lacks a direct modifier or inline guard. This soundly recovers inherited authorization on official ERC-3643 patterns such as \texttt{Token.\allowbreak batchForcedTransfer} $\to$ \texttt{forcedTransfer} (\texttt{onlyAgent}), \texttt{IdentityRegistryStorage.\allowbreak bindIdentityRegistry} $\to$ \texttt{addAgent} (\texttt{onlyOwner}), and \texttt{TREXImplementationAuthority.\allowbreak addAndUseTREXVersion} $\to$ \texttt{addTREXVersion} (\texttt{onlyOwner}).
+    \item \textbf{Tarjan SCC Bottom-Up ICFG and Implementation-Blind Projection:} Computes Tarjan's strongly connected components over the call graph to partition functions into bottom-up topological layers $L_0, L_1, \dots, L_m$ (AutoSpec decomposition~\cite{zhang2024autospec}). Before querying any LLM, the extractor applies the \emph{Implementation-Blind Projection} $\Pi_{\text{blind}}(f)$ (FM-Agent Insight~I~\cite{ding2026fmagent}), stripping \texttt{modifiers}, \texttt{inline\_roles}, \texttt{transitive\_roles}, and \texttt{effective\_roles} while retaining signature, NatSpec, state writes, role grants, registry rebindings, and caller/callee context.
+\end{itemize}
+
+\subsection{Sound and Complete Neuro-Symbolic AI Reasoner}
+\label{sec:reasoner}
+Module~2 (\texttt{neurosymbolic.py}, \texttt{reasoner.py}) infers the expected authorization specification $q_f = (\texttt{is\_sensitive}, R_{\text{exp}}, R_{\text{union}}, C_{\text{req}})$ for every function $f$ in bottom-up topological order $L_0 \to L_m$, injecting already-verified callee specifications into caller prompts. Prompts combine $\Pi_{\text{blind}}(f)$, the compact governance policy, and Pei et~al.'s~\cite{pei2023invariants} scratch-pad reasoning with few-shot exemplars across live Gemini (\texttt{google-genai}), OpenAI (\texttt{openai}), or deterministic offline backends.
+
+Because LLMs are inherently unsound, PrivilegeRWA adopts the \textbf{LEMUR operational verification calculus} $\langle P, A, M \rangle$~\cite{barrett2024lemur}: every LLM output is strictly an untrusted candidate assumption checked by a Z3 SMT \texttt{FormalSpecVerifier} against five formal axioms:
+\begin{itemize}
+    \item \textbf{Ax1 (Schema \& Vocabulary Legality):} Enforces strict Pydantic typing, canonical role/check domains ($\mathcal{R}$, $\mathcal{C}$), and subset consistency $R_{\text{exp}} \subseteq R_{\text{union}}$.
+    \item \textbf{Ax2 (Z3 Governance Policy Entailment):} Encodes candidate roles $G_{\text{cand}}(\vec{r})$ and policy roles $G_{\text{policy}}(\vec{r})$ over Boolean Z3 role predicates and proves:
+    \begin{equation}
+        \text{UNSAT}\!\left(G_{\text{cand}}(\vec{r}) \land \neg G_{\text{policy}}(\vec{r})\right).
+        \label{eq:ax2}
+    \end{equation}
+    A \texttt{SAT} result yields a concrete counterexample actor violating the governance policy.
+    \item \textbf{Ax3 (Z3 Separation-of-Duties Invariant):} For functions mutating governance state variables (e.g., \texttt{\_owner}, \texttt{\_agents}, \texttt{identityRegistry}, \texttt{compliance}, \texttt{\_currentVersion}), Z3 verifies that no non-\texttt{owner} operational \texttt{agent} or \texttt{public} caller satisfies $G_{\text{cand}}(\vec{r})$.
+    \item \textbf{Ax4 (Mandatory Regulatory Invariants):} Verifies inclusion of mandatory external compliance checks (e.g., \texttt{identityRegistry.isVerified} on \texttt{forcedTransfer}, \texttt{compliance.canTransfer} on \texttt{mint}, and \texttt{identityRegistry.identity} on \texttt{recoveryAddress}).
+    \item \textbf{Ax5 (NatSpec \& Compositional Callee Consistency):} Enforces alignment between NatSpec authorization intent and primary expected roles, as well as AutoSpec compositional sensitivity propagation from sensitive callees to callers.
+\end{itemize}
+
+To guarantee \emph{completeness} when an LLM proposal violates any axiom, PrivilegeRWA implements \textbf{SpecGen Two-Phase Refinement}~\cite{wen2025specgen}:
+\begin{itemize}
+    \item \textbf{Phase~1 (Single-Failure Conversational Repair):} Distills \emph{exact\-ly one} highest-priority axiom violation and its Z3 counterexample witness into a compact \texttt{<Guidance>} prompt block, preventing context explosion and autoregressive drift during conversational repair.
+    \item \textbf{Phase~2 (Heuristic-Ranked Formal Mutation):} If Phase~1 plateaus, \texttt{SpecGenMutator} systematically applies six formal mutation operators $M = \{\texttt{M\_ROLE\_NARROW}\ (0.95),$ $\texttt{M\_ROLE\_SUB}\ (0.90),$ $\texttt{M\_CHECK\_CONJ}\ (0.88),$ $\texttt{M\_SENS\_FLIP}\ (0.85),$ $\texttt{M\_UNION\_SYNC}\ (0.80),$ $\texttt{M\_SANITIZE\_VOCAB}\ (0.78)\}$ over candidate family $E_f$ and selects the top-ranked candidate via SpecGen's exact heuristic objective:
+    \begin{equation}
+        \hat{e} = \arg\max_{e \in E_f} \sum_{m \in M} \text{times}(m, e, e_t) \cdot \text{weight}(m),
+        \label{eq:specgen}
+    \end{equation}
+    dispatching candidates to Z3 until certified (\texttt{z3\_certified = true}). Consequently, \emph{zero} unverified LLM hallucinations can leak into downstream vulnerability detection.
+\end{itemize}
+
+\subsection{Privilege Graph BFS Unauthorized-Control Detector}
+\label{sec:detector}
+Module~3 (\texttt{detector.py}) computes two set differentials between Slither's extracted effective permissions and the Z3-certified specification for every sensitive function $f$:
+\begin{align}
+    \Delta_R(f) &= \text{EffectiveRoles}(f) \setminus R_{\text{union}}(f), \label{eq:delta_r}\\
+    \Delta_C(f) &= C_{\text{req}}(f) \setminus \text{ActualChecks}(f). \label{eq:delta_c}
+\end{align}
+Non-empty $\Delta_R(f)$ classifies into \texttt{ROLE\_CONFUSION\_ESCALATION} (when $\texttt{public} \notin \Delta_R(f)$, e.g., \texttt{agent} calling an \texttt{owner} setter), \texttt{MULTI\_TX\_PRIVILEGE\_ESCALATION}, or \texttt{MISSING\_ROLE\_AUTHORIZATION}; non-empty $\Delta_C(f)$ flags \texttt{MISSING\_IDENTITY\_OR\_COMPLIANCE\_CHECK}.
+
+To uncover multi-transaction attack chains, the detector runs bounded Breadth-First Search ($d \le 7$ hops) over $G$ starting at $(\texttt{role}:r_a, \texttt{func}:f)$ across allowed escalation edge types (\texttt{grants\_role}, \texttt{can\_invoke}, \texttt{mutates}, \texttt{feeds\_identity\_check}, \texttt{gates\_kyc}, \texttt{gates\_compliance}, \texttt{calls\_external}) until reaching a high-impact asset sink $S_{\text{sink}} = \{\texttt{forcedTransfer},\allowbreak\ \texttt{mint},\allowbreak\ \texttt{recoveryAddress},\allowbreak\ \texttt{transfer},\allowbreak\ \texttt{deployTREXSuite}\}$. Fig.~\ref{fig:pgraph} illustrates two reconstructed multi-transaction paths discovered via BFS: role-grant escalation in \texttt{V02} and cross-contract storage corruption in \texttt{V12}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    role/.style={ellipse, draw=navy, line width=0.9pt, fill=softblue, font=\sffamily\footnotesize\bfseries, minimum height=0.72cm, inner sep=4pt},
+    vuln/.style={rectangle, rounded corners=3pt, draw=crimson, line width=1.05pt, fill=softred, font=\ttfamily\footnotesize, align=center, minimum height=0.8cm, inner sep=4.5pt},
+    sink/.style={rectangle, rounded corners=3pt, draw=amberaccent, line width=0.95pt, fill=softamber, font=\ttfamily\footnotesize, align=center, minimum height=0.8cm, inner sep=4.5pt},
+    state/.style={rectangle, draw=tealaccent, line width=0.9pt, fill=softgreen, font=\ttfamily\footnotesize, align=center, minimum height=0.75cm, inner sep=4.5pt},
+    att/.style={-{Stealth[length=2.4mm,width=1.6mm]}, line width=1.1pt, draw=crimson}
+]
+
+% Case A: V02
+\node[font=\sffamily\footnotesize\bfseries, anchor=west, text=navy] (t1) at (0, 2.55) {(a) V02\_UnprotectedAddAgent (2-Tx Inheritance Escalation)};
+\node[role] (pub1) at (0.85, 1.45) {public};
+\node[vuln, right=1.65cm of pub1] (addag) {TREXToken.addAgent\\{\scriptsize\sffamily (missing onlyOwner)}};
+\node[role, right=1.65cm of addag] (ag1) {agent};
+\node[sink, right=1.65cm of ag1] (ft1) {TREXToken.\\forcedTransfer};
+
+\draw[att] (pub1) -- node[above, align=center, font=\sffamily\scriptsize, text=crimson, yshift=1pt] {Tx1:\\can\_invoke} (addag);
+\draw[att] (addag) -- node[above, align=center, font=\sffamily\scriptsize, text=crimson, yshift=1pt] {grants\_role} (ag1);
+\draw[att] (ag1) -- node[above, align=center, font=\sffamily\scriptsize, text=crimson, yshift=1pt] {Tx2:\\onlyAgent} (ft1);
+
+% Divider
+\draw[dashed, bordergray, line width=0.8pt] (0, 0.55) -- (12.8, 0.55);
+
+% Case B: V12
+\node[font=\sffamily\footnotesize\bfseries, anchor=west, text=navy] (t2) at (0, 0.1) {(b) V12\_UnprotectedModifyStoredIdentity (2-Tx Cross-Contract Hijack)};
+\node[role] (pub2) at (0.85, -1.05) {public};
+\node[vuln, right=1.65cm of pub2] (modid) {IdentityRegStorage.\\modifyStoredIdentity};
+\node[state, right=1.5cm of modid] (st2) {state:\\\_identities};
+\node[sink, right=1.85cm of st2] (rec2) {TREXToken.\\recoveryAddress};
+
+\draw[att] (pub2) -- node[above, align=center, font=\sffamily\scriptsize, text=crimson, yshift=1pt] {Tx1:\\unrestricted} (modid);
+\draw[att] (modid) -- node[above, align=center, font=\sffamily\scriptsize, text=crimson, yshift=1pt] {mutates} (st2);
+\draw[att] (st2) -- node[above, align=center, font=\sffamily\scriptsize, text=crimson, yshift=1pt] {Tx2:\\feeds\_id\_check} (rec2);
+
+\end{tikzpicture}
+}
+\caption{Privilege Graph BFS multi-transaction escalation paths. (a)~In \texttt{V02}, \texttt{forcedTransfer} is safely guarded by \texttt{onlyAgent}, but an unprotected inherited \texttt{addAgent} creates a 2-Tx role-grant chain. (b)~In \texttt{V12}, \texttt{recoveryAddress} is unmodified, but unprotected \texttt{modifyStoredIdentity} corrupts \texttt{\_identities} across contracts to hijack wallet recovery.}
+\label{fig:pgraph}
+\end{figure}
+
+\subsection{Three-Tier Formal Exploit Validator}
+\label{sec:validator}
+Module~4a (\texttt{validator.py}, \texttt{official\_validator.py}) eliminates unreach\-able static false positives through three complementary validation tiers:
+
+\textbf{Tier~1 — Z3 Theory-of-Arrays Bounded Model Checking ($k \le 3$):} \texttt{Z3BoundedModelChecker} encodes multi-contract ERC-3643 storage at step $t \in \{0, \dots, k\}$ using McCarthy's Theory of Arrays (\texttt{z3.Array}, \texttt{Select}, \texttt{Store}):
+\begin{itemize}
+    \item $\text{agents}_t, \text{bound\_reg}_t, \text{frozen}_t, \text{trusted\_iss}_t : \text{Array}(\mathbb{Z}, \mathbb{B})$
+    \item $\text{balances}_t, \text{identities}_t : \text{Array}(\mathbb{Z}, \mathbb{Z})$
+    \item $\text{id\_reg}_t, \text{comp}_t : \mathbb{Z}$ (active registry/compliance pointers).
+\end{itemize}
+For iterative horizon $k = 1, 2, 3$, it checks the BMC formula:
+\begin{equation}
+    B_k \equiv I(s_0) \;\land\; \bigwedge_{t=0}^{k-1} T(s_t, a_t, c_t, s_{t+1}) \;\land\; \neg \phi_{\text{safe}}(s_k),
+    \label{eq:bmc}
+\end{equation}
+where $c_t \in \{\text{ATTACKER}, \text{AGENT}\}$ models the two threat profiles, $a_t \in \{1, \dots, 12\}$ enumerates ERC-3643 state-mutating entry points guarded by Slither's extracted \texttt{effective\_roles} and external checks, and $\neg\phi_{\text{safe}}(s_k)$ encodes unauthorized token seizure, minting, freezing, rogue issuer whitelisting, compliance-cap bypass, or hijacked recovery. When \texttt{SAT}, Z3 outputs the exact minimal attack horizon $k^* \in \{1, 2, 3\}$ and symbolic transaction sequence. When \texttt{UNSAT} (benign controls or CEGIS-repaired suites), Z3's \texttt{assert\_and\_track} extracts a minimal \textbf{19-guard Unsat Core} mathematically proving that all $k$-step unauthorized paths are blocked.
+
+\textbf{Tier~2 — Foundry and Symbolic Halmos Harness Synthesis:} For every analyzed suite, PrivilegeRWA emits a standalone Solidity test suite (\texttt{reports/exploits/Exploit\_<Suite>.t.sol}) containing concrete Foundry tests (\texttt{test\_Exploit\_*}) and symbolic Halmos~\cite{halmos} reachability properties (\texttt{check\_Reachability\_*(address symbolicCaller)}). Listing~\ref{lst:halmos} shows an excerpt synthesized for \texttt{V02}.
+
+\begin{lstlisting}[language=Solidity, caption={Synthesized Foundry and symbolic Halmos reachability harness excerpt for \texttt{V02\_UnprotectedAddAgent}.}, label={lst:halmos}]
+function test_Exploit_PRWA_01_addAgent() public {
+    vm.prank(attacker);
+    token.addAgent(attacker); // Tx1: escalate role
+    vm.prank(attacker);
+    token.forcedTransfer(victim, attacker, 1000e18);
+    require(token.balanceOf(attacker) == 1000e18);
+}
+function check_Reachability_PRWA_01_addAgent(
+    address symbolicCaller
+) public {
+    vm.assume(symbolicCaller != address(0)
+        && symbolicCaller != owner
+        && symbolicCaller != agent);
+    vm.startPrank(symbolicCaller);
+    token.addAgent(symbolicCaller);
+    token.forcedTransfer(victim, attacker, 1000e18);
+    vm.stopPrank();
+    assert(!token.isAgent(symbolicCaller)); // SAT
+}
+\end{lstlisting}
+
+\textbf{Tier~3 — Live In-Memory EVM (\texttt{py-evm}) Execution:} PrivilegeRWA compiles the full contract suite with \texttt{solc}, deploys all 6 contracts (Part~A) or all 9 official contracts plus real \texttt{@onchain-id/solidity} \texttt{Identity} contracts (Part~B) onto \texttt{EthereumTester(PyEVMBackend())}, seeds a verified victim with 1,000~RWA tokens, and executes the concrete multi-transaction exploit via \texttt{web3.py}, recording cryptographic \texttt{tx\_hash}, block number, exact gas usage, and pre/post state diffs. On benign controls, it executes four negative unprivileged defense probes and verifies 4/4 \texttt{REVERTED}.
+
+\subsection{CEGIS and AlphaRepair Automated Patch Synthesizer}
+\label{sec:patcher}
+Module~4b (\texttt{patcher.py}) solves the second-order repair synthesis problem:
+\begin{equation}
+    \exists y.\; \forall x.\; \phi(P \oplus y, x),
+    \label{eq:cegis}
+\end{equation}
+where $P$ is the vulnerable contract suite, $y$ is a minimal syntactic patch, and $\phi$ enforces both security and functional correctness. First, AutoCodeRover-style~\cite{zhang2024autocoderover} AST fault localization maps findings to unique tuples $(\texttt{declaring\_contract},\allowbreak\ \texttt{start\_line},\allowbreak\ \texttt{end\_line},\allowbreak\ \texttt{vuln\_type})$, deduplicating inherited flaws (e.g., patching \texttt{AgentRole.\allowbreak addAgent} once fixes both \texttt{TREXToken.\allowbreak addAgent} and \texttt{IdentityRegistry.\allowbreak addAgent}). Next, candidate patches are generated via AlphaRepair bidirectional \texttt{<INFILL>} prompting~\cite{xia2022alpharepair} (nucleus sampling $T=0.8$, $\text{top\_p}=0.95$) paired with ACFIX-style~\cite{zhang2024acfix} ERC-3643 modifier and invariant grammar templates, and ranked by minimality cost:
+\begin{equation}
+    C(y) = 1.0\,\text{Lines}(y) + 0.25\,\text{TokenDelta}(y) + 0.5\,H(y),
+    \label{eq:patchcost}
+\end{equation}
+where $H(y)$ is mean token entropy. Every candidate is filtered through a \textbf{Four-Gate Soundness Oracle}:
+\begin{enumerate}
+    \item \textbf{Gate~1 (\texttt{solc} Compilation):} Patched multi-file suite compiles cleanly with zero errors.
+    \item \textbf{Gate~2 (Static + Z3 BMC \texttt{UNSAT}):} Re-extraction via Slither eliminates all findings, and Z3 Theory-of-Arrays BMC returns \texttt{UNSAT} with a 19-guard Unsat Core.
+    \item \textbf{Gate~3 (PyEVM Exploit Replay \texttt{REVERTED}):} Replaying the previously confirmed exploit trace on \texttt{py-evm} now reverts.
+    \item \textbf{Gate~4 (5/5 Functional Regression \texttt{PASSED}):} Five legitimate workflows (owner \texttt{addAgent}, agent \texttt{mint}, verified investor \texttt{transfer}, agent \texttt{forcedTransfer}, and valid same-ONCHAINID \texttt{recoveryAddress}) execute and pass on \texttt{py-evm}, preventing trivial ``always-revert'' over-restrictions.
+\end{enumerate}
+
+\subsection{Interactive Security Dashboard}
+\label{sec:dashboard}
+Module~5 (\texttt{dashboard.py}) exposes the full verification workflow through a FastAPI + Mermaid.js web interface (\texttt{python -m privilegerwa dashboard --port 8000}). Auditors select any Part~A or official Part~B contract suite, inspect the color-coded interactive Privilege Graph with vulnerable entry points highlighted, drill into AutoSpec topological layers, Z3 SMT certificates, BMC Unsat Cores, live \texttt{py-evm} receipts, and CEGIS unified diffs, and export Markdown audit reports and Foundry/Halmos \texttt{.t.sol} harnesses.
+
+\section{Experimental Evaluation and Benchmarking}
+\label{sec:eval}
+
+\subsection{Experimental Setup and Established Baselines}
+We evaluate PrivilegeRWA across two comprehensive testbeds and benchmark it head-to-head against \textbf{four established external baselines} (all executed live on the actual benchmark suites):
+\begin{itemize}
+    \item \textbf{Part~A (Reference ERC-3643 Benchmark Suite):} Pinned 6-contract \texttt{TREXSuite.sol} (\texttt{solc 0.8.38}), comprising 45 concrete state-mutating functions, 26 manually annotated security-sensitive ground-truth functions (\texttt{ground\_truth.json}), and 15 reproducible benchmark variants: 12 seeded vulnerable variants spanning three classes---\emph{Unauthorized Agent Access} (\texttt{V01}--\texttt{V04}), \emph{Unsafe Registry Configuration} (\texttt{V05}--\texttt{V08}), and \emph{Wallet-Recovery Authorization Errors} (\texttt{V09}--\texttt{V12})---plus 3 \emph{Benign Evaluation Controls} (\texttt{C01}--\texttt{C03}) implementing inline \texttt{require()} role guards and policy-permitted owner emergency pause (\texttt{POL-PAUSE-01}).
+    \item \textbf{Part~B (Unmodified Official ERC-3643 v4.1.3 Production Suite):} Official multi-file upgradeable repository (\texttt{ERC-3643/ERC-3643} tag \texttt{4.1.3}, commit \texttt{b6c5fabf}, \texttt{solc 0.8.17 --optimize}, OpenZeppelin v4.8.3, \texttt{@onchain-id/solidity}), covering 9 core production contracts, 109 state-mutating functions, 45 ground-truth sensitive functions, and 5 official multi-file variants (\texttt{O01}--\texttt{O05}).
+    \item \textbf{Baseline~1 — Stock Slither CLI (\texttt{v0.11.6}):} Off-the-shelf Trail of Bits Slither~\cite{feist2019slither} executed via \texttt{slither --json -} across all 90+ built-in detectors, evaluating strict access-control detectors (\texttt{protected-vars}, \texttt{unprotected-upgrade}, \texttt{arbitrary-send-erc20}, \texttt{suicidal}, \texttt{controlled-delegatecall}) alongside total alert volume.
+    \item \textbf{Baseline~2 — Semgrep Smart-Contracts CLI (\texttt{v1.187.0}):} Off-the-shelf Semgrep~\cite{semgrep} executed with the official \texttt{p/smart-contracts} security ruleset.
+    \item \textbf{Baseline~3 — Slither-Modifier Access-Control Checker:} Syntactic modifier-only analyzer built over Slither ASTs flagging state-mutating functions lacking an explicit \texttt{only*} modifier.
+    \item \textbf{Baseline~4 — Live Zero-Shot LLM Review (\texttt{gemini-3.5-flash-lite}):} Real live Google Gemini API zero-shot contract auditing (\texttt{temperature=0.2}, strict live-only execution with zero offline fallback, avg.~1.26\,s/call) without Slither privilege graphs, implementation-blind stripping, or Z3 verification.
+\end{itemize}
+
+\subsection{Ground-Truth Role-Permission Recovery (Part~A \& Part~B)}
+Table~\ref{tab:gt} summarizes role-permission recovery across both suites. On Part~A, PrivilegeRWA extracts an 82-node, 109-edge privilege graph (45 functions partitioned into 3 AutoSpec ICFG layers with 10 call edges) and recovers \textbf{26/26 (100.0\%)} ground-truth role relationships, state mutations, policy alignments, and Z3 specifications---exceeding the $\ge 10$-function and $\ge 85\%$ project targets.
+
+On the unmodified official ERC-3643 v4.1.3 production suite, PrivilegeRWA extracts a 238-node, 366-edge privilege graph across 9 contracts (109 functions in 3 ICFG layers, 20 call edges) and achieves \textbf{45/45 (100.0\%)} ground-truth recovery and 100.0\% Z3 certification with \textbf{0 false positives} on safe ground-truth functions. By contrast, \textbf{Slither-Only raises 11 false positives} on safe official functions because it fails to resolve: (i)~six \texttt{Token.batch*} functions authorized transitively via internal calls (\texttt{batchForcedTransfer}, \texttt{batchMint}, \texttt{batchBurn}, \texttt{batchSetAddressFrozen}, \texttt{batchFreezePartialTokens}, \texttt{batchUnfreeze\-PartialTokens}), (ii)~three transitive governance wrappers (\texttt{IdentityRegistryStorage.\allowbreak bindIdentityRegistry}, \texttt{unbindIdentityRegistry}, and \texttt{TREXImplementation\-Authority.\allowbreak addAndUseTREXVersion}), and (iii)~two inline guards (\texttt{ModularCompliance.\allowbreak bindToken} \texttt{require} and \texttt{TREXGateway.\allowbreak addDeployer} custom-error \texttt{revert OnlyAdminCall()}).
+
+\begin{table}[t]
+\caption{Ground-Truth Role-Permission Recovery Across Part~A Reference and Part~B Official ERC-3643 v4.1.3 Suites}
+\label{tab:gt}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Part~A (Reference)} & \textbf{Part~B (Official v4.1.3)} \\
+\midrule
+Contracts / State-Mutating Functions & 6 / 45 & 9 / 109 \\
+Privilege Graph Size (Nodes / Edges) & 82 / 109 & 238 / 366 \\
+AutoSpec ICFG Layers / Call Edges & 3 / 10 & 3 / 20 \\
+Ground-Truth Sensitive Functions & 26 & 45 \\
+\textbf{Role-Permission Recovery} & \textbf{26 / 26 (100.0\%)} & \textbf{45 / 45 (100.0\%)} \\
+\textbf{Z3 Specification Certification} & \textbf{45 / 45 (100.0\%)} & \textbf{109 / 109 (100.0\%)} \\
+PrivilegeRWA FP on Safe GT Functions & \textbf{0} & \textbf{0} \\
+Slither-Only FP on Safe GT Functions & 0$^{\mathrm{a}}$ & \textbf{11} (24.4\%) \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{\tiny $^{\mathrm{a}}$Clean \texttt{TREXSuite.sol} uses modifiers everywhere; inline guards are tested in \texttt{C01}--\texttt{C03}.}
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Variant Detection, Established Baseline Benchmarking, Foundry/Halmos, BMC, and CEGIS}
+Table~\ref{tab:variants} presents the complete 15-variant Part~A head-to-head comparison against all four established baselines, alongside Z3 Theory-of-Arrays BMC, real Foundry (\texttt{forge 1.10.1})~\cite{foundry}, real Halmos (\texttt{0.3.3 --solver z3})~\cite{halmos}, live \texttt{py-evm} execution, and 4-gate CEGIS repair. Fig.~\ref{fig:baselines} visualizes aggregate metrics across all five systems.
+
+\begin{table*}[t]
+\caption{Complete 15-Variant Part~A Benchmark Evaluation Against Established Baselines, Real Foundry/Halmos/PyEVM Proofs, Z3 BMC, and 4-Gate CEGIS Repair}
+\label{tab:variants}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllcccccccccc@{}}
+\toprule
+\textbf{Variant ID} & \textbf{Target Function} & \textbf{GT} & \textbf{PrivilegeRWA} & \textbf{Slither CLI} & \textbf{Semgrep} & \textbf{Slither-Mod} & \textbf{Live Gemini} & \textbf{Z3 BMC} & \textbf{Foundry / Halmos} & \textbf{PyEVM (Gas)} & \textbf{CEGIS (Cost)} \\
+\midrule
+\texttt{V01\_PublicForcedTransfer} & \texttt{TREXToken.forcedTransfer} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (73.6k) & \texttt{onlyAgent} (2.29) \\
+\texttt{V02\_UnprotectedAddAgent} & \texttt{AgentRole.addAgent} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=2$) & PASS / 2 CE & 2-Tx (121.5k) & \texttt{onlyOwner} (2.29) \\
+\texttt{V03\_WeakFreezeAuth} & \texttt{TREXToken.setAddressFrozen} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (46.5k) & \texttt{onlyAgent} (2.29) \\
+\texttt{V04\_UnprotectedMint} & \texttt{TREXToken.mint} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (78.8k) & \texttt{onlyAgent} (2.29) \\
+\midrule
+\texttt{V05\_AgentSetIdentityReg} & \texttt{TREXToken.setIdentityRegistry} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & \textbf{FN} & TP$^\ddagger$ & SAT ($k^*=2$) & PASS / 1 CE & 2-Tx (106.3k) & \texttt{onlyOwner} (2.04) \\
+\texttt{V06\_UnprotectedSetComp} & \texttt{TREXToken.setCompliance} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=2$) & PASS / 1 CE & 2-Tx (112.1k) & \texttt{onlyOwner} (2.29) \\
+\texttt{V07\_UnprotectedBindReg} & \texttt{IDStorage.bindIdentityRegistry} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=3$) & PASS / 1 CE & 3-Tx (223.5k) & \texttt{onlyOwner} (2.29) \\
+\texttt{V08\_UnprotectedAddIssuer} & \texttt{TrustedIssuers.addTrustedIssuer} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (92.4k) & \texttt{onlyOwner} (2.29) \\
+\midrule
+\texttt{V09\_PublicRecoveryAddr} & \texttt{TREXToken.recoveryAddress} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (143.9k) & \texttt{onlyAgent} (2.29) \\
+\texttt{V10\_RecoveryMissingIdChk} & \texttt{TREXToken.recoveryAddress} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & \textbf{FN} & \textbf{FN} & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (142.7k) & \texttt{require(id)} (7.30) \\
+\texttt{V11\_UnprotectedRegId} & \texttt{IdentityReg.registerIdentity} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=1$) & PASS / 1 CE & 1-Tx (79.3k) & \texttt{onlyAgent} (2.29) \\
+\texttt{V12\_UnprotectedModId} & \texttt{IDStorage.modifyStoredIdentity} & Vuln & \textbf{TP} & FN (81$^\dagger$) & FN (84$^\dagger$) & TP & TP & SAT ($k^*=2$) & PASS / 1 CE & 2-Tx (175.9k) & \texttt{onlyBoundReg} (2.29) \\
+\midrule
+\texttt{C01\_InlineRoleGuards} & Inline \texttt{require()} Guards & Safe & \textbf{TN} & Noise (81) & Noise (87) & \textbf{FP} & \textbf{FP} & UNSAT (19) & Revert PASS & 4/4 Reverted & N/A (Safe) \\
+\texttt{C02\_OwnerEmergencyPause} & \texttt{pause} (\texttt{agent || owner}) & Safe & \textbf{TN} & Noise (81) & Noise (86) & \textbf{FP} & TN & UNSAT (19) & Revert PASS & 4/4 Reverted & N/A (Safe) \\
+\texttt{C03\_StrictSuperAdminReg} & Inline \texttt{registerIdentity} & Safe & \textbf{TN} & Noise (81) & Noise (86) & \textbf{FP} & TN & UNSAT (19) & Revert PASS & 4/4 Reverted & N/A (Safe) \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Access-Control TPR (12 Vulnerable)}} & \textbf{100.0\%} & 0.0\% & 0.0\% & 83.3\% & 91.7\% & \textbf{12/12 SAT} & \textbf{12/12 + 12/12} & \textbf{12/12} & \textbf{12/12 (100\%)} \\
+\multicolumn{3}{@{}l}{\textbf{Control FPR (3 Safe) / Precision}} & \textbf{0.0\% / 100\%} & 100\%$^*$ / 0\% & 100\%$^*$ / 0\% & 100\% / 76.9\% & 33.3\% / 91.7\% & \textbf{3/3 UNSAT} & \textbf{3/3 Revert} & \textbf{12/12 Blocked} & \textbf{5/5 Reg. Pass} \\
+\bottomrule
+\multicolumn{12}{@{}l@{}}{\tiny $^\dagger$Total non-access-control lint/style/reentrancy alerts identical to clean \texttt{TREXSuite.sol} (0 strict access-control detections). $^*$All 3 benign controls receive 81 (Slither) or 86--87 (Semgrep) alerts. $^\ddagger$\texttt{gemini-3.5-flash-lite} flagged \texttt{V05}, whereas \texttt{gemini-3.6-flash} stochastically returned \texttt{[]} (FN) on one zero-shot trial and missed official \texttt{O02}.}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+% Axes
+\draw[line width=0.8pt, draw=slate] (0,0) -- (10.2,0);
+\draw[line width=0.8pt, draw=slate] (0,0) -- (0,3.6);
+
+% Y-axis ticks and grid
+\foreach \y/\lbl in {0/0\%, 0.85/25\%, 1.7/50\%, 2.55/75\%, 3.4/100\%} {
+    \draw[dashed, bordergray, line width=0.5pt] (0,\y) -- (10.2,\y);
+    \node[left, font=\sffamily\tiny, text=slate] at (-0.05,\y) {\lbl};
+}
+
+% 5 tools per group (width 0.44, gap 0.05 -> group width 2.40)
+% Centers: 1.55, 5.10, 8.65
+% Colors: navy (PrivilegeRWA), indigoaccent (Live Gemini), amberaccent!85 (Slither-Mod), crimson!75 (Stock Slither), slate!65 (Semgrep)
+
+% Group 1: Access-Control TPR (100, 91.7, 83.3, 0, 0)
+\fill[navy] (0.35,0) rectangle (0.78,3.40);
+\node[above, font=\sffamily\tiny\bfseries, text=navy] at (0.565,3.40) {100};
+\fill[indigoaccent!80] (0.83,0) rectangle (1.26,3.12);
+\node[above, font=\sffamily\tiny, text=indigoaccent] at (1.045,3.12) {91.7};
+\fill[amberaccent!85] (1.31,0) rectangle (1.74,2.83);
+\node[above, font=\sffamily\tiny, text=amberaccent] at (1.525,2.83) {83.3};
+\fill[crimson!75] (1.79,0) rectangle (2.22,0.06);
+\node[above, font=\sffamily\tiny, text=crimson] at (2.005,0.06) {0};
+\fill[slate!65] (2.27,0) rectangle (2.70,0.06);
+\node[above, font=\sffamily\tiny, text=slate] at (2.485,0.06) {0};
+\node[below, align=center, font=\sffamily\tiny\bfseries] at (1.525,-0.12) {Access-Control TPR\\(Higher Better)};
+
+% Group 2: Benign Control FPR / Alert Rate (0, 33.3, 100, 100, 100)
+\fill[navy] (3.90,0) rectangle (4.33,0.06);
+\node[above, font=\sffamily\tiny\bfseries, text=tealaccent] at (4.115,0.06) {0.0};
+\fill[indigoaccent!80] (4.38,0) rectangle (4.81,1.13);
+\node[above, font=\sffamily\tiny, text=indigoaccent] at (4.595,1.13) {33.3};
+\fill[amberaccent!85] (4.86,0) rectangle (5.29,3.40);
+\node[above, font=\sffamily\tiny, text=amberaccent] at (5.075,3.40) {100};
+\fill[crimson!75] (5.34,0) rectangle (5.77,3.40);
+\node[above, font=\sffamily\tiny, text=crimson] at (5.555,3.40) {100};
+\fill[slate!65] (5.82,0) rectangle (6.25,3.40);
+\node[above, font=\sffamily\tiny, text=slate] at (6.035,3.40) {100};
+\node[below, align=center, font=\sffamily\tiny\bfseries] at (5.075,-0.12) {Control FPR / Noise\\(Lower Better)};
+
+% Group 3: Formal Exploit Proof Rate (100, 0, 0, 0, 0)
+\fill[navy] (7.45,0) rectangle (7.88,3.40);
+\node[above, font=\sffamily\tiny\bfseries, text=navy] at (7.665,3.40) {100};
+\fill[indigoaccent!80] (7.93,0) rectangle (8.36,0.06);
+\node[above, font=\sffamily\tiny, text=indigoaccent] at (8.145,0.06) {0};
+\fill[amberaccent!85] (8.41,0) rectangle (8.84,0.06);
+\node[above, font=\sffamily\tiny, text=amberaccent] at (8.625,0.06) {0};
+\fill[crimson!75] (8.89,0) rectangle (9.32,0.06);
+\node[above, font=\sffamily\tiny, text=crimson] at (9.105,0.06) {0};
+\fill[slate!65] (9.37,0) rectangle (9.80,0.06);
+\node[above, font=\sffamily\tiny, text=slate] at (9.585,0.06) {0};
+\node[below, align=center, font=\sffamily\tiny\bfseries] at (8.625,-0.12) {Formal Exploit Proof\\(Higher Better)};
+
+% Two-row Legend
+\fill[navy] (0.35, 4.35) rectangle (0.65, 4.53);
+\node[right, font=\sffamily\tiny\bfseries] at (0.68, 4.44) {PrivilegeRWA (Ours)};
+\fill[indigoaccent!80] (3.55, 4.35) rectangle (3.85, 4.53);
+\node[right, font=\sffamily\tiny] at (3.88, 4.44) {Live Gemini-3.5-Flash-Lite};
+\fill[amberaccent!85] (7.30, 4.35) rectangle (7.60, 4.53);
+\node[right, font=\sffamily\tiny] at (7.63, 4.44) {Slither-Modifier};
+
+\fill[crimson!75] (1.65, 3.98) rectangle (1.95, 4.16);
+\node[right, font=\sffamily\tiny] at (1.98, 4.07) {Stock Slither CLI (v0.11.6)};
+\fill[slate!65] (5.55, 3.98) rectangle (5.85, 4.16);
+\node[right, font=\sffamily\tiny] at (5.88, 4.07) {Semgrep CLI (p/smart-contracts)};
+\end{tikzpicture}
+}
+\caption{Head-to-head benchmark of PrivilegeRWA against four established baselines on the 15-variant Part~A suite. Stock Slither CLI and Semgrep CLI detect 0/12 access-control bugs amid 81--87 alerts/suite; Slither-Modifier suffers 100\% control FPR; Live Zero-Shot Gemini misses \texttt{V10} and falsely flags \texttt{C01} with 0\% formal proofs.}
+\label{fig:baselines}
+\end{figure}
+
+\textbf{Root-Cause Analysis of Established Baseline Failures:}
+\begin{itemize}
+    \item \emph{Stock Slither CLI (0.0\% AC TPR, 81 alerts/suite):} Emits the exact same 81 alerts on clean \texttt{TREXSuite.sol}, all 12 vulnerable variants, and all 3 benign controls (61 \texttt{naming-convention}, 10 \texttt{reentrancy-events}, 4 \texttt{unindexed-event-address}, 2 \texttt{reentrancy-benign}, 1 \texttt{reentrancy-no-eth}, etc.) and \textbf{0 strict access-control alerts}. Generic built-in detectors lack RWA domain semantics and cannot infer which state writes belong to \texttt{owner}, \texttt{agent}, or \texttt{bound\_identity\_registry}.
+    \item \emph{Semgrep CLI (0.0\% AC TPR, 84--87 alerts/suite):} Fires exclusively gas/style rules (\texttt{use-custom-error-not-require}: 42, \texttt{use-short-revert-string}: 30, \texttt{use-ownable2step}: 5) and actually raises \emph{more} alerts (86--87) on benign inline-\texttt{require} controls (\texttt{C01}--\texttt{C03}) than on vulnerable variants (84).
+    \item \emph{Slither-Modifier Baseline (83.3\% TPR, 100.0\% FPR):} Misses \texttt{V05} (\texttt{onlyAgent} is syntactically an \texttt{only*} modifier) and \texttt{V10} (omitted \texttt{identityRegistry.identity} invariant), and falsely flags all three benign controls (\texttt{C01}--\texttt{C03}) whose inline \texttt{require()} checks lack modifier syntax.
+    \item \emph{Live Zero-Shot Gemini-3.5-Flash-Lite (91.7\% TPR, 33.3\% FPR, 0\% Proofs):} Strong lexical reasoning catches single-file modifier omissions, yet it \textbf{misses \texttt{V10}} (returning \texttt{[]} on the subtle missing ONCHAINID binding invariant), \textbf{falsely flags \texttt{C01}} (\texttt{TREXToken.setIdentityRegistry} despite its valid inline \texttt{require(msg.sender == owner())}), exhibits stochastic non-determinism across frontier models (in a parallel probe, \texttt{gemini-3.6-flash} returned \texttt{[]} on \texttt{V05}), and emits zero formal exploit proofs or verified repairs.
+    \item \emph{PrivilegeRWA (100.0\% TPR, 0.0\% FPR, 100.0\% Verified Proofs \& Repairs):} Detects 12/12 vulnerable variants and 0/3 benign controls. Z3 Theory-of-Arrays BMC achieves \textbf{15/15 (100.0\%)} accuracy ($k^*=1$ on 7 variants, $k^*=2$ on \texttt{V02}/\texttt{V05}/\texttt{V06}/\texttt{V12}, $k^*=3$ on \texttt{V07}, and 19-guard \texttt{UNSAT} cores on \texttt{C01}--\texttt{C03}). Running real \textbf{Foundry (\texttt{forge 1.10.1})} confirms \textbf{12/12 exploits + 3/3 control reverts} (avg.~445.6\,ms/suite), real \textbf{Halmos (\texttt{0.3.3 --solver z3})} confirms \textbf{12/12 symbolic EVM counterexamples} (e.g., \texttt{symbolicCaller = 0x1b03...504e} on \texttt{V02}, avg.~906.0\,ms/suite), live \texttt{py-evm} proves 12/12 exploits (46.5k--223.5k~gas), and 4-gate CEGIS repairs 12/12 variants in 1 round each (cost $2.04$--$7.30$, 5/5 regression tests passing).
+\end{itemize}
+
+\subsection{Empirical LLM Soundness: Stress Test and Live Gemini Verification}
+We validate PrivilegeRWA's LEMUR + SpecGen + Z3 soundness guarantee under two regimes: (1)~a controlled \emph{adversarial fault-injection stress test} (\texttt{FaultyLLMProposer}, injecting 7 canonical failure modes across 45 Part~A functions), and (2)~a \emph{live Google Gemini (\texttt{gemini-3.5-flash-lite}) neuro-symbolic run} inside PrivilegeRWA across 15 core security-sensitive functions spanning all three AutoSpec bottom-up layers ($L_0 \to L_2$) of \texttt{V05\_AgentCanSetIdentityRegistry}.
+
+Table~\ref{tab:stress} details the 7-fault stress test: raw unverified LLM validity drops to 84.44\% (38/45), whereas Z3 \texttt{FormalSpecVerifier} intercepts 7/7 faults; SpecGen Phase~1 \texttt{<Guidance>} repairs 2/7 in Round~1 and Phase~2 formal mutations repair 5/7 in Round~2 (scores $0.90$--$1.83$), yielding \textbf{100.0\% (45/45) Z3 certification} and \textbf{0.0\% hallucination leakage}.
+
+In our \textbf{live \texttt{gemini-3.5-flash-lite} PrivilegeRWA run} (15/15 successful live API calls, 22.2\,s total LLM latency), raw implementation-blind Gemini achieved 14/15 (93.33\%) first-attempt Z3 validity and failed on \texttt{TREXToken.pause} (omitting the \texttt{POL-PAUSE-01} alignment between primary \texttt{agent} and allowed union \texttt{[agent, owner]}). Z3 caught this real live LLM failure and SpecGen Phase~2 (\texttt{M\_ROLE\_SUB}, score $0.90$) repaired it in Round~2 to \textbf{15/15 (100.0\%) Z3-certified with 0.0\% hallucination leakage}. Deploying these live-Gemini Z3-certified specifications downstream yielded \textbf{9/9 (100.0\%)} exact verdicts across \texttt{V01}, \texttt{V02}, \texttt{V05}, \texttt{V07}, \texttt{V10}, \texttt{V12}, and \texttt{C01}--\texttt{C03}---eliminating both the \texttt{V10} false negative and the \texttt{C01} false positive committed by raw zero-shot \texttt{gemini-3.5-flash-lite}.
+
+\begin{table*}[t]
+\caption{Empirical LLM Soundness Stress Test: 7 Adversarial Faults Caught and Repaired to 0.0\% Hallucination Leakage via LEMUR + SpecGen + Z3}
+\label{tab:stress}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Function} & \textbf{Injected LLM Fault (Raw Output)} & \textbf{Z3 Axioms Violated} & \textbf{Repair Phase (Round)} & \textbf{SpecGen Mutations (Score)} & \textbf{Certified Spec} \\
+\midrule
+\texttt{Token.recoveryAddress} & Omitted \texttt{identityRegistry.identity} & Ax4 & Phase~1 \texttt{<Guidance>} (R1) & --- (0.00) & \texttt{agent} + \texttt{id.identity} \\
+\texttt{Token.setCompliance} & Hallucinated \texttt{"superadmin"} role & Ax1, Ax2, Ax5 & Phase~1 \texttt{<Guidance>} (R1) & --- (0.00) & \texttt{owner} \\
+\texttt{Token.forcedTransfer} & Widened union \texttt{[agent,public]}, no KYC & Ax2, Ax3, Ax4 & Phase~2 Mutation (R2) & \texttt{ROLE\_NARROW}, \texttt{CHECK\_CONJ} (1.83) & \texttt{agent} + \texttt{isVerified} \\
+\texttt{Token.setIdentityReg} & Implementation bias: \texttt{[agent]} & Ax2, Ax3, Ax5 & Phase~2 Mutation (R2) & \texttt{M\_ROLE\_SUB} (0.90) & \texttt{owner} \\
+\texttt{Token.addAgent} & Sensitivity blindness: \texttt{public}, \texttt{sens=F} & Ax2, Ax3, Ax5 & Phase~2 Mutation (R2) & \texttt{ROLE\_SUB}, \texttt{SENS\_FLIP} (1.75) & \texttt{owner} (\texttt{sens=T}) \\
+\texttt{IDReg.addAgent} & Sensitivity blindness: \texttt{public}, \texttt{sens=F} & Ax2, Ax3, Ax5 & Phase~2 Mutation (R2) & \texttt{ROLE\_SUB}, \texttt{SENS\_FLIP} (1.75) & \texttt{owner} (\texttt{sens=T}) \\
+\texttt{IDStorage.modifyStoredId} & Confused \texttt{bound\_reg} with \texttt{agent} & Ax2, Ax5 & Phase~2 Mutation (R2) & \texttt{M\_ROLE\_SUB} (0.90) & \texttt{bound\_id\_reg} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Summary:} Raw Unverified LLM Validity: 84.44\% (38/45) $\;\longrightarrow\;$ \textbf{PrivilegeRWA Z3-Certified: 100.0\% (45/45), 0.0\% Hallucination Leakage, 100\% GT Match.}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Real-World Evaluation on Official ERC-3643 v4.1.3 (Part~B)}
+Running PrivilegeRWA directly on the unmodified official ERC-3643 v4.1.3 production suite flags 7 findings across 109 functions---corresponding to \textbf{two real upstream security issues} confirmed live on \texttt{py-evm} using real \texttt{@onchain-id/solidity} \texttt{Identity} contracts:
+
+\begin{enumerate}
+    \item \textbf{Upstream Finding~1 — \texttt{Token.recoveryAddress} Missing Lost-Wallet ONCHAINID Binding:} Official \texttt{contracts/token/Token.sol} verifies \texttt{\_onchainID.keyHasPurpose(\_newWallet, 1)} on the caller-supplied \texttt{\_investorOnchainID}, but never verifies that \texttt{\_lostWallet} actually belongs to \texttt{\_investorOnchainID}. Our live \texttt{py-evm} PoC (\texttt{tx\_hash: 0xb8dfcd39...}, block~28, 141,359~gas) confirms a rogue operational \texttt{agent} drains 1,000.0 real ERC-3643 tokens from a verified victim (\texttt{0x82c8...}) into an unrelated attacker ONCHAINID (\texttt{0x060c...}). PrivilegeRWA automatically synthesizes and 4-gate CEGIS-verifies the minimal unified diff shown in Listing~\ref{lst:patch} (Gate~1 \texttt{solc 0.8.17} pass, Gate~2 Slither violation eliminated, Gate~3 PyEVM exploit reverted, Gate~4 5/5 official regression tests passed).
+    \item \textbf{Upstream Finding~2 — Bare Upgradeable Implementation \texttt{init()} Front-Run:} Six upgradeable implementation contracts (\texttt{Token}, \texttt{IdentityRegistry}, \texttt{Identity\-Registry\-Storage}, \texttt{TrustedIssuersRegistry}, \texttt{ClaimTopicsRegistry}, and \texttt{ModularCompliance}) omit \texttt{\_disable\-Initializers()} in their constructors. Live \texttt{py-evm} execution (\texttt{tx\_hash: 0xb3a6a607...}, block~31, 222,026~gas) confirms an unprivileged caller can front-run \texttt{Token.init()} on the bare implementation contract to seize \texttt{owner()} from \texttt{address(0)}.
+\end{enumerate}
+
+\begin{lstlisting}[language=Solidity, caption={4-Gate CEGIS-verified patch for real upstream ERC-3643 v4.1.3 \texttt{Token.recoveryAddress} (\texttt{5/5} official regression tests passed).}, label={lst:patch}]
+--- a/contracts/token/Token.sol
++++ b/contracts/token/Token.sol
+@@ -299,6 +299,10 @@
+   function recoveryAddress(address _lostWallet,
+       address _newWallet, address _investorOnchainID
+   ) external override onlyAgent returns (bool) {
++      require(
++          address(_tokenIdentityRegistry.identity(
++              _lostWallet)) == _investorOnchainID,
++          "ONCHAINID does not match lost wallet"
++      );
+       require(balanceOf(_lostWallet) != 0,
+           "no tokens to recover");
+\end{lstlisting}
+
+Finally, Table~\ref{tab:official} benchmarks PrivilegeRWA against all four established baselines on the unmodified upstream ERC-3643 v4.1.3 findings and 5 official multi-file production variants (\texttt{O01}--\texttt{O05}), including proxy upgrade takeover (\texttt{TREXImplementationAuthority.useTREXVersion}) and Solidity~0.8 custom-error inline guard omission (\texttt{TREXGateway.addDeployer}). PrivilegeRWA achieves \textbf{5/5 (100.0\%)} detection, \textbf{5/5 (100.0\%)} live \texttt{py-evm} exploitation, and \textbf{5/5 (100.0\%)} 4-gate CEGIS repair. In contrast, stock Slither CLI (294 noise alerts) and Semgrep CLI (326 gas/style alerts) achieve \textbf{0/5 (0.0\%)} access-control detections; Slither-Modifier drops to 4/5 (80.0\%) by missing \texttt{O02} (\texttt{onlyOwnerOrAgent}); and live zero-shot \texttt{gemini-3.5-flash-lite} likewise drops to \textbf{4/5 (80.0\%)} by falling into the Implementation-Bias Trap on \texttt{O02} (also missed by \texttt{gemini-3.6-flash}) while completely missing the real upstream \texttt{Token.recoveryAddress} flaw on unmodified \texttt{Token.sol}.
+
+\begin{table*}[t]
+\caption{Part~B Evaluation on Unmodified Official ERC-3643 v4.1.3 Upstream Findings and 5 Official Multi-File Variants (\texttt{O01}--\texttt{O05}) vs. Established Baselines}
+\label{tab:official}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllccccccc@{}}
+\toprule
+\textbf{Suite / Variant} & \textbf{Mutated / Audited File} & \textbf{Target Function} & \textbf{PrivilegeRWA} & \textbf{Slither CLI} & \textbf{Semgrep} & \textbf{Slither-Mod} & \textbf{Live Gemini} & \textbf{Live PyEVM (Gas)} & \textbf{4-Gate CEGIS Patch} \\
+\midrule
+Upstream Finding~1 & \texttt{token/Token.sol} (unmod.) & \texttt{Token.recoveryAddress} & \textbf{Detected} & FN (294$^\dagger$) & FN (326$^\dagger$) & FN & \textbf{FN} & 1-Tx (141,359) & \textbf{Verified} (\texttt{5/5} Reg.) \\
+Upstream Finding~2 & \texttt{token/Token.sol} (unmod.) & \texttt{Token.init} (+5 siblings) & \textbf{Detected} & FN (294$^\dagger$) & FN (326$^\dagger$) & FP-prone & FN & 1-Tx (222,026) & Advisory (\texttt{\_disableInit}) \\
+\midrule
+\texttt{O01\_UnprotectedAddAgent} & \texttt{AgentRoleUpgradeable.sol} & \texttt{Token.addAgent} & \textbf{TP} & FN (294$^\dagger$) & FN (326$^\dagger$) & TP & TP & 2-Tx (129.3k) & \texttt{onlyOwner} (\texttt{5/5} Reg.) \\
+\texttt{O02\_AgentSetIdentityReg} & \texttt{Token.sol} (\texttt{onlyOwnerOrAgent}) & \texttt{Token.setIdentityRegistry} & \textbf{TP} & FN (294$^\dagger$) & FN (326$^\dagger$) & \textbf{FN} & \textbf{FN} & 2-Tx (116.3k) & \texttt{onlyOwner} (\texttt{5/5} Reg.) \\
+\texttt{O03\_UnprotectedModId} & \texttt{IdentityRegistryStorage.sol} & \texttt{modifyStoredIdentity} & \textbf{TP} & FN (294$^\dagger$) & FN (326$^\dagger$) & TP & TP & 1-Tx (29,240) & \texttt{onlyAgent} (\texttt{5/5} Reg.) \\
+\texttt{O04\_UnprotectedUseVer} & \texttt{TREXImplAuthority.sol} & \texttt{useTREXVersion} & \textbf{TP} & FN (294$^\dagger$) & FN (326$^\dagger$) & TP & TP & 1-Tx (33,084) & \texttt{onlyOwner} (\texttt{5/5} Reg.) \\
+\texttt{O05\_UnprotectedAddDepl} & \texttt{TREXGateway.sol} & \texttt{TREXGateway.addDeployer} & \textbf{TP} & FN (294$^\dagger$) & FN (326$^\dagger$) & TP & TP & 1-Tx (45,372) & \texttt{if(!admin) revert} (\texttt{5/5}) \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Official Multi-File Variants Summary (\texttt{O01}--\texttt{O05})}} & \textbf{5/5 (100\%)} & 0/5 (0\%) & 0/5 (0\%) & 4/5 (80\%) & 4/5 (80\%) & \textbf{5/5 Exploited} & \textbf{5/5 (100\%) Repaired} \\
+\bottomrule
+\multicolumn{10}{@{}l@{}}{\tiny $^\dagger$Identical non-access-control lint/reentrancy alerts emitted on unmodified and mutated production contracts (0 strict access-control alerts).}
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Project Clearance Criteria Scorecard}
+Table~\ref{tab:scorecard} maps every quantitative project clearance goal, external baseline benchmark, and formal-methods verification criterion to our measured results.
+
+\begin{table}[t]
+\caption{Project Clearance Criteria, External Baselines, and Formal Verification Scorecard}
+\label{tab:scorecard}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Evaluation Criterion} & \textbf{Target} & \textbf{Achieved (Status)} \\
+\midrule
+Sensitive functions analyzed & $\ge 10$ & \textbf{26} Part~A / \textbf{45} Part~B \\
+Ground-truth role recovery & $\ge 85\%$ & \textbf{100.0\%} (26/26 \& 45/45) \\
+Seeded benchmark suite & 12--15 variants & \textbf{15} Part~A + \textbf{5} Official \\
+Vulnerability detection (TPR) & $\ge 75\%$ & \textbf{100.0\%} (12/12 \& 5/5) \\
+Benign control FPR & $\le 15\%$ & \textbf{0.0\%} (0/3 \& 0/45) \\
+Live \texttt{py-evm} + Foundry + Halmos & $\ge 70\%$ & \textbf{12/12} PyEVM, \textbf{12/12} Forge, \textbf{12/12} Halmos \\
+Established Baselines (Part~A TPR) & Slither/Semg/LLM & \textbf{100\%} vs. 0\% / 0\% / 83.3\% / 91.7\% \\
+LLM Soundness (Stress + Live Gemini) & LEMUR+SpecGen & \textbf{7/7} stress + \textbf{15/15} live (\textbf{0\%} leakage) \\
+Z3 Arrays BMC ($k \le 3$) & SAT / Unsat Core & \textbf{15/15} (12 SAT, 3 UNSAT) \\
+4-Gate CEGIS Patching & ACFIX+AlphaRep & \textbf{100.0\%} (12/12 \& 6/6) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Static and Symbolic Smart Contract Analyzers:} Slither~\cite{feist2019slither} pioneered fast intermediate-representation (SlithIR) static analysis for Solidity, while AChecker~\cite{ghaleb2023achecker} applied static dataflow and symbolic reasoning specifically to access-control vulnerabilities in DeFi contracts. Halmos~\cite{halmos} and Foundry enable symbolic and fuzz-based EVM test verification. PrivilegeRWA extends these foundations to the multi-contract regulated RWA domain by combining Slither CFG dominance and transitive call resolution with Z3 Theory-of-Arrays BMC and automated Halmos/Foundry harness synthesis.
+
+\textbf{LLM-Assisted Graph Analysis and Verification:} LLMxCPG~\cite{lekssays2025llmxcpg} pairs code property graphs with LLMs to slice vulnerability-relevant contexts, while FM-Agent~\cite{ding2026fmagent} introduces compositional LLM-based Hoare-style reasoning and highlights the Implementation-Bias Trap when source implementations leak into specification inference. PrivilegeRWA directly operationalizes FM-Agent's implementation-blind insight over Slither privilege graphs, while eliminating FM-Agent's lack of formal soundness via Z3 SMT certification.
+
+\textbf{Neuro-Symbolic Specification Synthesis and Automated Repair:} Pei et~al.~\cite{pei2023invariants} demonstrated scratch-pad and few-shot prompting for invariant learning. LEMUR~\cite{barrett2024lemur} established a provably sound verification calculus treating LLM outputs strictly as untrusted candidate assumptions checked by SMT solvers. AutoSpec~\cite{zhang2024autospec} introduced hierarchical bottom-up call-graph decomposition, and SpecGen~\cite{wen2025specgen} achieved completeness via two-phase single-failure conversational repair plus heuristic-ranked mutation operators. In automated program repair, CEGIS~\cite{solarlezama2006sketching}, AlphaRepair~\cite{xia2022alpharepair}, AutoCodeRover~\cite{zhang2024autocoderover}, and ACFIX~\cite{zhang2024acfix} pioneered counterexample-guided synthesis, bidirectional infilling, AST fault localization, and Solidity role-based repair templates. PrivilegeRWA unifies these techniques into a cohesive, formally verified pipeline for regulated ERC-3643 platforms.
+
+\section{Limitations, Threats to Validity, and Conclusion}
+\label{sec:conclusion}
+
+\textbf{Limitations and Threats to Validity:} Four scope boundaries warrant discussion. First, our Z3 Theory-of-Arrays BMC checks bounded transaction horizons ($k \le 3$); while all ERC-3643 privilege escalations in our benchmarks occur within $k^* \in \{1,2,3\}$, unbounded safety proofs would require inductive invariant synthesis (e.g., IC3/PDR). Second, specification soundness via Axiom~Ax2 depends on the completeness of the user-supplied JSON governance policy; omitting a custom organizational role from the policy could mask a domain-specific violation. Third, inline guard detection currently matches canonical Solidity authorization expressions over CFG nodes; arbitrarily obfuscated arithmetic checks or assembly-level \texttt{caller()} guards would require full symbolic path-condition lifting from SlithIR. Fourth, live LLM baselines exhibit stochastic variance across model checkpoints and API runs (as observed between \texttt{gemini-3.5-flash-lite} and \texttt{gemini-3.6-flash} on \texttt{V05}); while PrivilegeRWA's Z3 certification neutralizes this variance to 0.0\% hallucination leakage, multi-seed evaluation across additional model families (e.g., GPT-4o, Claude, and open-weight models) remains valuable future work.
+
+\textbf{Conclusion:} Regulated RWA token standards invert standard DeFi assumptions by mandating privileged administrative controls alongside strict Separation-of-Duties and KYC/ONCHAINID invariants. We presented \textbf{PrivilegeRWA}, a six-module neuro-symbolic verification and repair framework combining dominance-aware Slither privilege graph extraction, implementation-blind AutoSpec/LEMUR/SpecGen Z3-certified reasoning, privilege graph BFS multi-transaction attack synthesis, Z3 Theory-of-Arrays BMC with 19-guard Unsat Cores, real Foundry/Halmos/PyEVM exploit validation, and 4-gate CEGIS automated patching. Across both our 15-variant reference suite and the unmodified official ERC-3643 v4.1.3 production standard, PrivilegeRWA achieves 100\% ground-truth recovery, 100\% true-positive detection with 0\% false positives, 100\% real Foundry, Halmos Z3, and PyEVM exploit confirmation, and 100\% verified CEGIS repair---outperforming stock Slither CLI, Semgrep CLI, syntactic Slither-modifier analysis, and live zero-shot Google Gemini while uncovering and automatically patching a real ONCHAINID-binding vulnerability in upstream ERC-3643 v4.1.3.
+
+\begin{thebibliography}{18}
+
+\bibitem{erc3643}
+J.~De~Bueger, A.~De~Bueger, and Tokeny Solutions, ``ERC-3643: T-REX --- Token for Regulated EXchanges,'' Ethereum Improvement Proposals, Final Standard, v4.1.3, 2023. [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-3643}
+
+\bibitem{feist2019slither}
+J.~Feist, G.~Grieco, and A.~Groce, ``Slither: A static analysis framework for smart contracts,'' in \emph{Proc. IEEE/ACM 2nd Int. Workshop on Emerging Trends in Software Engineering for Blockchain (WETSEB)}, 2019, pp. 8--15.
+
+\bibitem{zhang2024acfix}
+L.~Zhang, K.~Li, K.~Sun, D.~Wu, Y.~Liu, H.~Tian, and Y.~Liu, ``ACFix: Guiding LLMs with mined common RBAC practices for context-aware repair of access control vulnerabilities in smart contracts,'' in \emph{Proc. 33rd USENIX Security Symp.}, 2024.
+
+\bibitem{lekssays2025llmxcpg}
+A.~Lekssays, H.~Mouhcine, K.~Tran, T.~Yu, and I.~Khalil, ``LLMxCPG: Context-aware vulnerability detection through code property graph-guided large language models,'' in \emph{Proc. 34th USENIX Security Symp.}, 2025, arXiv:2507.16585.
+
+\bibitem{ding2026fmagent}
+H.~Ding, Z.~Wang, and H.~Chen, ``FM-Agent: Scaling formal methods to large systems via LLM-based Hoare-style reasoning,'' \emph{arXiv preprint arXiv:2604.11556}, 2026.
+
+\bibitem{zhang2024autospec}
+H.~Zhang \emph{et al.}, ``Enhancing program specification synthesis by LLMs using static analysis and program verification,'' in \emph{Proc. Int. Conf. Computer Aided Verification (CAV)}, 2024.
+
+\bibitem{barrett2024lemur}
+C.~Barrett, I.~Dillig, S.~Lahiri, S.~Seshia, S.~Sharma, A.~Solar-Lezama, K.~Sriram, and Y.~Wang, ``LEMUR: Integrating large language models in automated program verification,'' in \emph{Proc. Int. Conf. Learning Representations (ICLR)}, 2024.
+
+\bibitem{wen2025specgen}
+C.~Wen \emph{et al.}, ``SpecGen: Automated specification generation via large language models,'' in \emph{Proc. IEEE/ACM Int. Conf. Software Engineering (ICSE)}, 2025.
+
+\bibitem{pei2023invariants}
+K.~Pei, J.~Guan, D.~Hsu, and S.~Jana, ``Can large language models reason about program invariants?'' in \emph{Proc. Int. Conf. Learning Representations (ICLR)}, 2023.
+
+\bibitem{solarlezama2006sketching}
+A.~Solar-Lezama, L.~Tancau, R.~Bodik, S.~Seshia, and V.~Saraswat, ``Combinatorial sketching for finite programs,'' in \emph{Proc. ACM ASPLOS}, 2006, pp. 404--415.
+
+\bibitem{xia2022alpharepair}
+C.~S.~Xia and L.~Zhang, ``Less training, more repairing: Zero-shot automated program repair with pre-trained language models,'' in \emph{Proc. ACM ESEC/FSE}, 2022, pp. 959--971.
+
+\bibitem{zhang2024autocoderover}
+Y.~Zhang, H.~Ruan, Z.~Fan, and A.~Roychoudhury, ``AutoCodeRover: Autonomous program improvement,'' in \emph{Proc. ACM SIGSOFT Int. Symp. Software Testing and Analysis (ISSTA)}, 2024, pp. 1592--1604.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{Proc. Int. Conf. Tools and Algorithms for the Construction and Analysis of Systems (TACAS)}, 2008, pp. 337--340.
+
+\bibitem{ghaleb2023achecker}
+A.~Ghaleb, J.~Rubin, and K.~Pattabiraman, ``AChecker: Statically detecting smart contract access control vulnerabilities,'' in \emph{Proc. 32nd USENIX Security Symp.}, 2023, pp. 3337--3354.
+
+\bibitem{halmos}
+a16z Crypto, ``Halmos: Symbolic testing tool for EVM smart contracts,'' 2023. [Online]. Available: \url{https://github.com/a16z/halmos}
+
+\bibitem{fan2023apr}
+Z.~Fan, X.~Gao, M.~Mirchev, A.~Roychoudhury, and S.~H.~Tan, ``Automated repair of programs from large language models,'' in \emph{Proc. IEEE/ACM Int. Conf. Software Engineering (ICSE)}, 2023, pp. 1469--1481.
+
+\bibitem{semgrep}
+Semgrep Inc., ``Semgrep: Lightweight static analysis for smart contracts (\texttt{p/smart-contracts}),'' v1.187.0, 2025. [Online]. Available: \url{https://semgrep.dev/p/smart-contracts}
+
+\bibitem{foundry}
+Paradigm, ``Foundry: A blazing fast, portable and modular toolkit for Ethereum application development,'' v1.10.1, 2025. [Online]. Available: \url{https://github.com/foundry-rs/foundry}
+
+\end{thebibliography}
+
+\end{document}

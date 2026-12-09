@@ -1,0 +1,11 @@
+--- a/V02_UnprotectedAddAgent.sol
++++ b/V02_UnprotectedAddAgent_patched.sol
+@@ -58,7 +58,7 @@
+      * @notice Grants the Agent role to an account.
+      * @dev Can only be called by the contract Owner.
+      */
+-    function addAgent(address _agent) public virtual {
++    function addAgent(address _agent) public virtual onlyOwner {
+         require(_agent != address(0), "AgentRole: invalid agent address");
+         require(!_agents[_agent], "AgentRole: address is already an agent");
+         _agents[_agent] = true;

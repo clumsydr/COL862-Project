@@ -1,0 +1,11 @@
+--- a/V09_PublicRecoveryAddress.sol
++++ b/V09_PublicRecoveryAddress_patched.sol
+@@ -600,7 +600,7 @@
+         address _lostWallet,
+         address _newWallet,
+         address _investorOnchainID
+-    ) external returns (bool) {
++    ) external onlyAgent returns (bool) {
+         require(_balances[_lostWallet] > 0, "TREXToken: no tokens to recover");
+         require(_investorOnchainID != address(0), "TREXToken: invalid ONCHAINID");
+         require(

@@ -1,0 +1,288 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage[left=0.62in, right=0.62in, top=0.58in, bottom=0.58in, headheight=15pt, headsep=9pt, footskip=16pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\emergencystretch=1.5em
+
+% Clean slate & navy palette
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{tealaccent}{HTML}{0F766E}
+\definecolor{slate}{HTML}{475569}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{crimson}{HTML}{B91C1C}
+\definecolor{amberaccent}{HTML}{B45309}
+\definecolor{softblue}{HTML}{EFF6FF}
+\definecolor{softgreen}{HTML}{ECFDF5}
+\definecolor{softamber}{HTML}{FFFBEB}
+\definecolor{softgray}{HTML}{F8FAFC}
+\definecolor{rowtint}{HTML}{F1F5F9}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt}
+
+% Clean sans-serif section headers with subtle bottom rule
+\makeatletter
+\renewcommand{\section}[1]{%
+  \par\vspace{6pt}%
+  \refstepcounter{section}%
+  {\sffamily\normalsize\bfseries\color{navy}\thesection.\enspace #1}%
+  \par\vspace{1.4pt}{\color{bordergray}\hrule height 0.55pt}\vspace{3pt}%
+  \@afterheading
+}
+\renewcommand{\subsection}[1]{%
+  \par\vspace{3.8pt}%
+  \refstepcounter{subsection}%
+  {\sffamily\small\bfseries\color{tealaccent}\thesubsection\enspace #1}%
+  \par\vspace{1.2pt}%
+  \@afterheading
+}
+\makeatother
+
+\newenvironment{tightlist}{%
+  \begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1.5pt}%
+}{\end{itemize}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}\textbf{PrivilegeRWA} \enspace|\enspace Project Progress Report}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Ankit Yadav (2018CS50401)}
+\fancyfoot[C]{\sffamily\footnotesize\color{slate}Page \thepage\ of 3}
+
+\begin{document}
+\thispagestyle{empty}
+\fontsize{9.4}{11.6}\selectfont
+
+% ==================== TITLE BANNER ====================
+\noindent\begin{tikzpicture}
+  \node[rectangle, rounded corners=5pt, fill=navy, text=white, inner sep=9.5pt, text width=\dimexpr\textwidth-19pt\relax] (banner) {
+    {\sffamily\scriptsize\color{softblue} COL862 PROJECT PROGRESS REPORT \hfill IIT DELHI \textbullet\ DECEMBER 2026}\\[3pt]
+    {\sffamily\Large\bfseries PrivilegeRWA: Building an AI-Assisted Authorization\\[-1pt] Analysis \& Verification Pipeline for Regulated RWA Tokens}\\[4pt]
+    {\sffamily\footnotesize\color{softblue} Ankit Yadav \quad\textbullet\quad Entry No. 2018CS50401 \quad\textbullet\quad Department of Computer Science and Engineering}
+  };
+\end{tikzpicture}
+
+\vspace{4pt}
+
+% ==================== PHASE MILESTONE STRIP ====================
+\noindent\begin{tikzpicture}
+  \def\gap{0.014\textwidth}
+  \def\cardw{\dimexpr 0.25\textwidth - 0.75\dimexpr\gap\relax - 10.6pt\relax}
+  \node[rectangle, rounded corners=4pt, draw=bordergray, fill=softblue, text width=\cardw, align=center, inner sep=5pt] (k1) at (0,0) {
+    {\sffamily\small\bfseries\color{navy} Phase 1: Core Pipeline}\\[1.5pt]
+    {\sffamily\scriptsize 6 Integrated Modules}\\
+    {\sffamily\tiny\color{slate} Graph, AI+Z3, BFS, Validator, Patcher, UI}
+  };
+  \node[rectangle, rounded corners=4pt, draw=bordergray, fill=softgreen, text width=\cardw, align=center, inner sep=5pt, right=\gap of k1] (k2) {
+    {\sffamily\small\bfseries\color{tealaccent} Phase 2: Benchmark}\\[1.5pt]
+    {\sffamily\scriptsize 15 Controlled Test Cases}\\
+    {\sffamily\tiny\color{slate} 12 Seeded Bugs + 3 Safe Controls}
+  };
+  \node[rectangle, rounded corners=4pt, draw=bordergray, fill=softblue, text width=\cardw, align=center, inner sep=5pt, right=\gap of k2] (k3) {
+    {\sffamily\small\bfseries\color{navy} Phase 3: Real Standard}\\[1.5pt]
+    {\sffamily\scriptsize Official ERC-3643 v4.1.3}\\
+    {\sffamily\tiny\color{slate} 9 Contracts, 109 Functions + 5 Variants}
+  };
+  \node[rectangle, rounded corners=4pt, draw=bordergray, fill=softamber, text width=\cardw, align=center, inner sep=5pt, right=\gap of k3] (k4) {
+    {\sffamily\small\bfseries\color{amberaccent} Phase 4: Verification}\\[1.5pt]
+    {\sffamily\scriptsize End-to-End Audit Demo}\\
+    {\sffamily\tiny\color{slate} Live EVM Proofs, Patches \& Dashboard}
+  };
+\end{tikzpicture}
+
+\vspace{2pt}
+
+\section{Project Goal and Problem Context}
+
+Tokenized Real-World Assets (RWAs)---such as on-chain bonds, equities, and regulated funds built on the \textbf{ERC-3643 (T-REX)} standard---work very differently from ordinary crypto tokens. To meet financial regulations (KYC/AML, sanctions, and investor protection), ERC-3643 smart contracts deliberately give trusted administrators strong powers: freezing accounts, forcing asset transfers, recovering lost investor wallets, minting or burning tokens, and updating identity and compliance registries.
+
+Because these administrative powers are required by design rather than being accidental backdoors, conventional security scanners struggle to audit them accurately:
+\begin{tightlist}
+    \item \textbf{Standard static scanners miss the governance picture:} Off-the-shelf tools produce dozens of generic style warnings without knowing which role (e.g., an operational \emph{agent} vs. a root \emph{owner}) should be allowed to call each function, and simple modifier checks break when developers use inline checks or helper wrapper functions.
+    \item \textbf{Standalone AI audits are unreliable on their own:} When an LLM reads a contract directly, it can get misled by buggy permission checks already written in the code, invent non-existent roles, or flag safe administrative code without proving that an exploit is actually possible.
+\end{tightlist}
+
+Our goal in \textbf{PrivilegeRWA} was to design and build an end-to-end security workflow that maps out who can actually control what across an RWA contract suite, compares that against expected governance rules safely using AI backed by formal checks, proves whether flagged weaknesses are genuinely exploitable, synthesizes verified fixes, and presents everything in an interactive auditor dashboard.
+
+\section{How the PrivilegeRWA Workflow Operates}
+
+Rather than relying on a single analyzer, we structured PrivilegeRWA as a six-stage pipeline (Fig.~\ref{fig:workflow}). Each stage produces structured artifacts that feed directly into the next, with built-in verification loops to catch mistakes before they propagate.
+
+\begin{figure}[ht!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.36cm and 0.85cm,
+    stage/.style={rectangle, rounded corners=4pt, draw=navy, line width=0.85pt, fill=softblue, text width=2.85cm, align=center, minimum height=1.22cm, font=\sffamily\scriptsize},
+    oracle/.style={rectangle, rounded corners=4pt, draw=tealaccent, line width=0.85pt, fill=softgreen, text width=2.85cm, align=center, minimum height=1.22cm, font=\sffamily\scriptsize},
+    repair/.style={rectangle, rounded corners=4pt, draw=amberaccent, line width=0.85pt, fill=softamber, text width=2.85cm, align=center, minimum height=1.22cm, font=\sffamily\scriptsize},
+    input/.style={rectangle, rounded corners=3pt, draw=slate, line width=0.7pt, fill=softgray, text width=2.15cm, align=center, minimum height=0.52cm, font=\sffamily\scriptsize},
+    arrow/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.8pt, draw=navy},
+    feedback/.style={-{Stealth[length=1.9mm,width=1.35mm]}, line width=0.7pt, dashed, draw=crimson}
+]
+\node[input] (sol) {\textbf{Solidity Contracts}\\{\tiny Reference or v4.1.3}};
+\node[input, below=0.20cm of sol] (pol) {\textbf{Governance Policy}\\{\tiny Short JSON Rules}};
+
+\node[stage, right=0.55cm of sol, yshift=-0.10cm] (s1) {\textbf{1. Privilege Mapper}\\{\tiny Parse code via Slither\\Resolve inline \& call guards\\Build role--function graph}};
+\node[oracle, right=0.85cm of s1] (s2) {\textbf{2. AI + Policy Reasoner}\\{\tiny Hide buggy guards from AI\\Infer expected roles bottom-up\\Verify every rule with Z3}};
+\node[stage, right=0.85cm of s2] (s3) {\textbf{3. Attack Path Finder}\\{\tiny Compare actual vs. expected\\Search multi-step chains\\Flag escalation paths}};
+\node[oracle, right=0.85cm of s3] (s4a) {\textbf{4. Exploit Validator}\\{\tiny Check short attack sequences\\Generate Foundry/Halmos tests\\Run live attack on py-evm}};
+\node[repair, right=0.85cm of s4a] (s4b) {\textbf{5. Automated Patcher}\\{\tiny Locate root-cause lines\\Generate minimal code fix\\Verify security + regressions}};
+
+\node[stage, below=0.38cm of s3, text width=11.4cm, minimum height=0.48cm] (s5) {\textbf{6. Interactive Auditor Dashboard \& CLI:} {\tiny Visual privilege graph, flagged attack paths, live EVM receipts, downloadable patches \& reports}};
+
+\draw[arrow] (sol.east) -- ++(0.20,0) |- ($(s1.west)+(0,0.12)$);
+\draw[arrow] (pol.south) -- ++(0,-0.18) -| ($(s2.south)+(-0.6,0)$);
+\draw[arrow] (s1) -- node[above, align=center, font=\sffamily\tiny] {Graph} (s2);
+\draw[arrow] (s2) -- node[above, align=center, font=\sffamily\tiny] {Checked\\Rules} (s3);
+\draw[arrow] (s3) -- node[above, align=center, font=\sffamily\tiny] {Suspect\\Paths} (s4a);
+\draw[arrow] (s4a) -- node[above, align=center, font=\sffamily\tiny] {Confirmed\\Bugs} (s4b);
+\draw[arrow] ($(s2.south)+(0.45,0)$) |- (s5.west);
+\draw[arrow] (s3.south) -- (s5.north);
+\draw[arrow] (s4b.south) |- (s5.east);
+\draw[feedback] ($(s2.north)+(0.5,0)$) to[out=38,in=142,looseness=1.45] node[above, font=\sffamily\tiny, text=crimson] {Feedback \& Repair Loop} ($(s2.north)+(-0.5,0)$);
+\draw[feedback] ($(s4b.north)+(-0.35,0)$) to[out=145,in=35,looseness=0.58] node[above, font=\sffamily\tiny, text=crimson] {4-Gate Patch Check} ($(s4a.north)+(0.35,0)$);
+\end{tikzpicture}%
+}
+\vspace{-4pt}
+\caption{\sffamily\footnotesize End-to-end engineering workflow of PrivilegeRWA, from raw Solidity contracts and a compact governance policy to live-verified attack traces, tested patches, and an interactive web dashboard.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Development Process: Step-by-Step Engineering Decisions}
+
+Developing PrivilegeRWA was an iterative process: each stage started with a straightforward prototype and was hardened as we encountered realistic Solidity patterns, AI failure modes, and multi-contract edge cases.
+
+\subsection{Step 1: Mapping Effective Privileges Across Contracts (\texttt{extractor.py})}
+We started by using Slither to parse Solidity contracts and list which modifiers (like \texttt{onlyOwner} or \texttt{onlyAgent}) guarded each function. While this worked on clean textbook code, testing on realistic contracts quickly revealed three blind spots that we had to solve:
+\begin{tightlist}
+    \item \textbf{Inline checks and custom errors:} Developers often enforce permissions with inline \texttt{require(...)} statements or Solidity~0.8 \texttt{if (...) revert} errors instead of modifiers. We added control-flow analysis to recognize these guards---and made sure a guard only counts if it executes \emph{before} any state variables are modified.
+    \item \textbf{Wrapper functions calling guarded helpers:} In the official ERC-3643 standard, batch functions like \texttt{batchForcedTransfer} have no modifier of their own because they call \texttt{forcedTransfer}, which checks \texttt{onlyAgent}. We added internal-call tracking so permissions propagate cleanly from inner functions to outer wrappers.
+    \item \textbf{Cross-contract state links:} We connected roles, functions, and shared storage variables into a single privilege graph (exportable as JSON, Graphviz, and Mermaid) so downstream analysis can see how modifying an identity registry affects token transfers and wallet recovery in another contract.
+\end{tightlist}
+
+\subsection{Step 2: Making AI Permission Reasoning Reliable (\texttt{neurosymbolic.py}, \texttt{reasoner.py})}
+To infer who \emph{should} be allowed to call each function, we wanted to leverage an LLM's ability to read function names, documentation comments, and a compact governance policy. During development, we ran into two classic AI pitfalls and designed explicit safeguards for both:
+\begin{tightlist}
+    \item \textbf{Preventing implementation bias:} When we showed the LLM the raw Solidity code of a buggy contract (for example, an \texttt{owner}-only function accidentally guarded by \texttt{onlyAgent}), the model often rationalized the bug instead of questioning it. We solved this by stripping out the actual modifiers and permission guards before prompting the model, showing it only what the function does, what state it changes, and the governance policy.
+    \item \textbf{Working bottom-up and checking every AI answer:} We analyze lower-level helper functions first and pass their verified rules upward to caller functions. More importantly, we never trust raw LLM output directly. Every AI proposal is checked by a Z3 verifier against five consistency rules (valid role names, alignment with the governance policy, separation of duties between root owners and operational agents, mandatory KYC/identity checks, and documentation consistency). Whenever the AI slips up, our repair loop either sends back a single focused correction prompt or applies structured rule refinements until the specification passes verification.
+\end{tightlist}
+
+\subsection{Step 3: Discovering Single- and Multi-Transaction Attack Paths (\texttt{detector.py})}
+Once we have both the \emph{actual} privileges from Step~1 and the \emph{verified expected} rules from Step~2, finding direct bugs is a clear comparison: we check for extra unauthorized roles (such as an \texttt{agent} being allowed to call an \texttt{owner} governance setter, or a public caller accessing a restricted function) as well as missing compliance or identity checks.
+
+However, some of the most dangerous flaws in RWA platforms require multiple steps. For example, \texttt{forcedTransfer} itself may be properly protected by \texttt{onlyAgent}, yet an unprotected \texttt{addAgent} function inherited from a base contract lets any public user make themselves an agent in Transaction~1 and drain victim funds in Transaction~2. To catch these chains, we built a graph search that traces how an unprivileged user or rogue agent can move from a weak entry point---via role grants or shared storage mutations---all the way to high-impact asset functions.
+
+\subsection{Step 4: Proving Exploitability Automatically (\texttt{validator.py}, \texttt{official\_validator.py})}
+To avoid overwhelming auditors with theoretical false alarms, we built a three-layer validation process to prove whether each flagged path is genuinely reachable:
+\begin{tightlist}
+    \item \textbf{Bounded model checking (Z3):} Models key contract state (agent lists, token balances, freezes, identity mappings, and registry pointers) across up to three transactions. For vulnerable suites, it discovers the shortest working attack sequence; for safe suites, it produces a formal proof showing which guards block every attack path.
+    \item \textbf{Automated test generation (Foundry \& Halmos):} Automatically writes ready-to-run Solidity test files (\texttt{.t.sol}) containing both concrete Foundry exploit tests and symbolic Halmos checks that test arbitrary callers.
+    \item \textbf{Live local EVM execution (\texttt{py-evm}):} Compiles and deploys the full contract suite onto an in-memory Ethereum virtual machine, seeds a verified victim wallet with 1,000 tokens, runs the synthesized transactions, and records real transaction hashes, gas usage, and before/after token balances.
+\end{tightlist}
+
+\subsection{Step 5: Automated Patch Synthesis \& Four-Gate Verification (\texttt{patcher.py})}
+After confirming an exploit, we extended the project beyond detection into automated repair. The patcher traces each bug back to its exact declaring file and line range (so an inherited flaw like \texttt{AgentRole.addAgent} is patched once at the root rather than duplicated across child contracts), generates minimal candidate fixes (restoring a modifier, tightening a role check, or inserting a missing identity check), and filters every candidate through a strict \textbf{four-gate check}:
+\begin{center}
+\sffamily\scriptsize
+\begin{tikzpicture}[
+    gate/.style={rectangle, rounded corners=3pt, draw=tealaccent, fill=softgreen, inner sep=4.5pt, text width=3.45cm, align=center},
+    arr/.style={-{Stealth[length=1.8mm,width=1.3mm]}, draw=navy, line width=0.75pt}
+]
+\node[gate] (g1) {\textbf{Gate 1: Clean Build}\\Patched contracts compile via \texttt{solc} with zero errors};
+\node[gate, right=0.35cm of g1] (g2) {\textbf{Gate 2: Formal Re-Check}\\Static analysis clears \& Z3 proves path blocked};
+\node[gate, right=0.35cm of g2] (g3) {\textbf{Gate 3: Exploit Blocked}\\Replaying the live \texttt{py-evm} attack now reverts};
+\node[gate, right=0.35cm of g3] (g4) {\textbf{Gate 4: Normal Use Works}\\5 legitimate admin \& user workflows still pass};
+\draw[arr] (g1) -- (g2);
+\draw[arr] (g2) -- (g3);
+\draw[arr] (g3) -- (g4);
+\end{tikzpicture}
+\end{center}
+Gate~4 was a crucial design decision: without regression testing legitimate workflows (minting, verified transfers, authorized forced transfers, and valid wallet recovery), a naive patcher could ``fix'' a bug simply by making a function always revert.
+
+\subsection{Step 6: Building the Auditor Dashboard \& CLI (\texttt{dashboard.py}, \texttt{cli.py})}
+Finally, we tied every component into a single command-line tool and a FastAPI + Mermaid.js web dashboard. An auditor can pick any contract suite, explore the interactive color-coded privilege graph, click into flagged attack chains, inspect live EVM transaction receipts and generated Foundry/Halmos tests, review the verified patch diff, and export a full Markdown security report.
+
+\section{How We Tested, Benchmarked, and Hardened the System}
+
+To validate our workflow systematically rather than relying on ad-hoc examples, we executed a three-phase testing and evaluation process:
+
+\begin{tightlist}
+    \item \textbf{Phase A — Controlled Reference Benchmark:} We assembled a 6-contract ERC-3643 reference suite, manually annotated 26 security-sensitive functions as ground truth, and created a reproducible set of 15 variants: 12 seeded vulnerabilities spanning three core classes (unauthorized agent access, unsafe registry/compliance changes, and wallet-recovery errors) alongside \textbf{3 benign control suites} (using inline role guards and a policy-approved emergency pause) specifically designed to catch false-positive bugs in our own analyzer.
+    \item \textbf{Phase B — Stress-Testing on the Official Production Standard:} To verify that our pipeline generalizes beyond a clean reference suite, we ran it on the \textbf{unmodified official ERC-3643 v4.1.3 multi-file repository} (9 production contracts, 109 functions, vendored OpenZeppelin and ONCHAINID dependencies), annotated 45 ground-truth functions, and constructed 5 official multi-file variants (covering proxy upgrades and custom-error guards). This step was especially valuable: it forced us to handle real-world Solidity patterns (batch wrappers, upgradeable contracts, custom errors) and unexpectedly uncovered \textbf{two real upstream security issues} in unmodified ERC-3643 v4.1.3:
+    \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+        \item \emph{Wallet Recovery Identity Gap (\texttt{Token.recoveryAddress}):} The official contract checks that the new wallet has a key on the supplied ONCHAINID, but never checks that the \emph{lost} wallet actually belongs to that same ONCHAINID. We confirmed live on \texttt{py-evm} that a rogue agent can drain investor tokens into an unrelated identity, and our patcher automatically synthesized and verified a minimal fix passing all regression tests.
+        \item \emph{Uninitialized Bare Implementation Contracts:} Six upgradeable implementation contracts omit constructor initializer locks, allowing an unprivileged user to claim ownership on bare implementation deployments (also confirmed live on \texttt{py-evm}).
+    \end{enumerate}
+    \item \textbf{Phase C — External Baseline \& AI Reliability Testing:} We ran head-to-head comparisons against four practical baselines---stock Slither CLI, Semgrep's smart-contract ruleset, a modifier-only Slither checker, and a live zero-shot Gemini review---to understand exactly where each approach fails. We also built an adversarial fault-injection test (deliberately feeding broken AI answers into our reasoner) and ran live Gemini API trials to verify that our Z3 + feedback loop catches and corrects AI errors before they reach downstream detection.
+\end{tightlist}
+
+\section{Progress Summary and Current Status}
+
+Table~\ref{tab:progress} summarizes what has been built, how it was verified, and where each project milestone currently stands.
+
+\begin{table}[ht!]
+\centering
+\caption{\sffamily\footnotesize Summary of Completed Work, Verification Process, and Repository Deliverables.}
+\label{tab:progress}
+\vspace{1.5pt}
+\sffamily\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowcolor{navy}
+\textcolor{white}{\textbf{Project Area}} & \textcolor{white}{\textbf{Work Completed}} & \textcolor{white}{\textbf{Outcome / Verification}} & \textcolor{white}{\textbf{Key Files}} \\
+\midrule
+Privilege Graph Extractor & Slither parser, inline/custom-error & Recovered 26/26 Part~A \& 45/45 Official & \texttt{privilegerwa/extractor.py} \\
+& guards, internal-call tracing, ICFG & ground-truth roles (0 false positives) & \texttt{benchmark/*\_ground\_truth.json} \\
+\rowcolor{rowtint}
+AI + Z3 Policy Reasoner & Guard-hidden bottom-up prompting, & 100\% specs Z3-certified; caught 7/7 injected & \texttt{privilegerwa/neurosymbolic.py} \\
+\rowcolor{rowtint}
+& Z3 rule checks, 2-phase repair loop & faults + live Gemini error (0\% leakage) & \texttt{privilegerwa/reasoner.py} \\
+Attack Path Detector & Role/check diffing + multi-step graph & Detected 12/12 Part~A \& 5/5 Official bugs & \texttt{privilegerwa/detector.py} \\
+& search across contracts & with 0/3 false alarms on safe controls & \texttt{reports/evaluation\_results.json} \\
+\rowcolor{rowtint}
+Exploit Validation & Z3 bounded model checker, Foundry/ & Confirmed 12/12 Part~A exploits across & \texttt{privilegerwa/validator.py} \\
+\rowcolor{rowtint}
+& Halmos test generator, live \texttt{py-evm} & Z3, Foundry, Halmos \& \texttt{py-evm} (+ 5/5 Official) & \texttt{reports/exploits/*.t.sol} \\
+Automated CEGIS Patcher & Root-cause AST localization, minimal & Repaired all 12 Part~A, 5 Official \& 1 & \texttt{privilegerwa/patcher.py} \\
+& patching, 4-gate verification oracle & upstream bug (all passing 5/5 regressions) & \texttt{reports/patches*/} \\
+\rowcolor{rowtint}
+Baselines \& Real-World Audit & Compared vs. Slither CLI, Semgrep, & Outperformed all 4 baselines; confirmed 2 & \texttt{scripts/benchmark\_*.py} \\
+\rowcolor{rowtint}
+& modifier check \& live Gemini & live upstream ERC-3643 v4.1.3 findings & \texttt{reports/*\_benchmark.json} \\
+Interactive Dashboard & FastAPI + Mermaid.js web app \& CLI & Full select $\to$ inspect $\to$ export audit flow & \texttt{privilegerwa/dashboard.py}, \texttt{cli.py} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Key Takeaways and Next Steps}
+
+\begin{tightlist}
+    \item \textbf{Main engineering lesson:} Neither static analysis nor LLMs are sufficient alone for regulated RWA contracts. Static analysis provides accurate code structure, LLMs bridge documentation and governance intent, and formal checking plus live EVM execution eliminate guesswork from both.
+    \item \textbf{Current scope boundaries:} Our bounded model checker currently explores up to three transactions (which covered every benchmark attack), relies on a user-supplied governance policy for domain rules, and inspects standard Solidity checks rather than low-level inline assembly.
+    \item \textbf{Natural next steps:} Extending verification to unbounded transaction depths, evaluating additional LLM families across repeated runs, and adding policy templates for other regulated token standards (such as ERC-1400 or ERC-7518).
+\end{tightlist}
+
+\end{document}

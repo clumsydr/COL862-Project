@@ -1,0 +1,11 @@
+--- a/V12_UnprotectedModifyStoredIdentity.sol
++++ b/V12_UnprotectedModifyStoredIdentity_patched.sol
+@@ -219,7 +219,7 @@
+      * @notice Modifies an existing investor's ONCHAINID contract in storage.
+      * @dev Only callable by a bound IdentityRegistry contract.
+      */
+-    function modifyStoredIdentity(address _userAddress, address _identity) external {
++    function modifyStoredIdentity(address _userAddress, address _identity) external onlyBoundIdentityRegistry {
+         require(_identities[_userAddress] != address(0), "IdentityRegistryStorage: not stored");
+         address oldIdentity = _identities[_userAddress];
+         _identities[_userAddress] = _identity;

@@ -1,0 +1,258 @@
+flowchart LR
+  classDef role fill:#1e3a8a,stroke:#93c5fd,color:#ffffff,font-weight:bold;
+  classDef safeFunc fill:#065f46,stroke:#6ee7b7,color:#ffffff;
+  classDef vulnFunc fill:#991b1b,stroke:#fca5a5,color:#ffffff,stroke-width:3px;
+  ROLE_owner(["Role: owner"]):::role
+  ROLE_agent(["Role: agent"]):::role
+  ROLE_deployer(["Role: deployer"]):::role
+  ROLE_bound_token(["Role: bound_token"]):::role
+  ROLE_public(["Role: public"]):::role
+  F_ModularCompliance_renounceOwnership["ModularCompliance.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_renounceOwnership
+  F_ModularCompliance_transferOwnership["ModularCompliance.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_transferOwnership
+  F_ModularCompliance_transferOwnership -.->|grants_role| ROLE_owner
+  F_ModularCompliance_init["ModularCompliance.init()"]:::vulnFunc
+  ROLE_public -->|can_invoke| F_ModularCompliance_init
+  F_ModularCompliance_init -.->|grants_role| ROLE_owner
+  F_ModularCompliance_bindToken["ModularCompliance.bindToken()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_bindToken
+  ROLE_owner -->|can_invoke| F_ModularCompliance_bindToken
+  F_ModularCompliance_bindToken -.->|grants_role| ROLE_bound_token
+  F_ModularCompliance_unbindToken["ModularCompliance.unbindToken()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_unbindToken
+  ROLE_owner -->|can_invoke| F_ModularCompliance_unbindToken
+  F_ModularCompliance_addModule["ModularCompliance.addModule()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_addModule
+  F_ModularCompliance_removeModule["ModularCompliance.removeModule()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_removeModule
+  F_ModularCompliance_transferred["ModularCompliance.transferred()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_transferred
+  F_ModularCompliance_created["ModularCompliance.created()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_created
+  F_ModularCompliance_destroyed["ModularCompliance.destroyed()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_destroyed
+  F_ModularCompliance_callModuleFunction["ModularCompliance.callModuleFunction()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_callModuleFunction
+  F_TREXFactory_renounceOwnership["TREXFactory.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXFactory_renounceOwnership
+  F_TREXFactory_transferOwnership["TREXFactory.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXFactory_transferOwnership
+  F_TREXFactory_transferOwnership -.->|grants_role| ROLE_owner
+  F_TREXFactory_deployTREXSuite["TREXFactory.deployTREXSuite()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXFactory_deployTREXSuite
+  F_TREXFactory_recoverContractOwnership["TREXFactory.recoverContractOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXFactory_recoverContractOwnership
+  F_TREXFactory_setImplementationAuthority["TREXFactory.setImplementationAuthority()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXFactory_setImplementationAuthority
+  F_TREXFactory_setIdFactory["TREXFactory.setIdFactory()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXFactory_setIdFactory
+  F_TREXGateway_addAgent["TREXGateway.addAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_addAgent
+  F_TREXGateway_addAgent -.->|grants_role| ROLE_agent
+  F_TREXGateway_removeAgent["TREXGateway.removeAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_removeAgent
+  F_TREXGateway_renounceOwnership["TREXGateway.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_renounceOwnership
+  F_TREXGateway_transferOwnership["TREXGateway.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_transferOwnership
+  F_TREXGateway_transferOwnership -.->|grants_role| ROLE_owner
+  F_TREXGateway_setFactory["TREXGateway.setFactory()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_setFactory
+  F_TREXGateway_setPublicDeploymentStatus["TREXGateway.setPublicDeploymentStatus()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_setPublicDeploymentStatus
+  F_TREXGateway_transferFactoryOwnership["TREXGateway.transferFactoryOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_transferFactoryOwnership
+  F_TREXGateway_enableDeploymentFee["TREXGateway.enableDeploymentFee()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_enableDeploymentFee
+  F_TREXGateway_setDeploymentFee["TREXGateway.setDeploymentFee()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXGateway_setDeploymentFee
+  F_TREXGateway_batchAddDeployer["TREXGateway.batchAddDeployer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXGateway_batchAddDeployer
+  ROLE_owner -->|can_invoke| F_TREXGateway_batchAddDeployer
+  F_TREXGateway_batchAddDeployer -.->|grants_role| ROLE_deployer
+  F_TREXGateway_addDeployer["TREXGateway.addDeployer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXGateway_addDeployer
+  ROLE_owner -->|can_invoke| F_TREXGateway_addDeployer
+  F_TREXGateway_addDeployer -.->|grants_role| ROLE_deployer
+  F_TREXGateway_batchRemoveDeployer["TREXGateway.batchRemoveDeployer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXGateway_batchRemoveDeployer
+  ROLE_owner -->|can_invoke| F_TREXGateway_batchRemoveDeployer
+  F_TREXGateway_removeDeployer["TREXGateway.removeDeployer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXGateway_removeDeployer
+  ROLE_owner -->|can_invoke| F_TREXGateway_removeDeployer
+  F_TREXGateway_batchApplyFeeDiscount["TREXGateway.batchApplyFeeDiscount()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXGateway_batchApplyFeeDiscount
+  ROLE_owner -->|can_invoke| F_TREXGateway_batchApplyFeeDiscount
+  F_TREXGateway_applyFeeDiscount["TREXGateway.applyFeeDiscount()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXGateway_applyFeeDiscount
+  ROLE_owner -->|can_invoke| F_TREXGateway_applyFeeDiscount
+  F_TREXGateway_batchDeployTREXSuite["TREXGateway.batchDeployTREXSuite()"]:::safeFunc
+  ROLE_deployer -->|can_invoke| F_TREXGateway_batchDeployTREXSuite
+  F_TREXGateway_deployTREXSuite["TREXGateway.deployTREXSuite()"]:::safeFunc
+  ROLE_deployer -->|can_invoke| F_TREXGateway_deployTREXSuite
+  F_TREXImplementationAuthority_renounceOwnership["TREXImplementationAuthority.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_renounceOwnership
+  F_TREXImplementationAuthority_transferOwnership["TREXImplementationAuthority.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_transferOwnership
+  F_TREXImplementationAuthority_transferOwnership -.->|grants_role| ROLE_owner
+  F_TREXImplementationAuthority_setTREXFactory["TREXImplementationAuthority.setTREXFactory()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_setTREXFactory
+  F_TREXImplementationAuthority_setIAFactory["TREXImplementationAuthority.setIAFactory()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_setIAFactory
+  F_TREXImplementationAuthority_addAndUseTREXVersion["TREXImplementationAuthority.addAndUseTREXVersion()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_addAndUseTREXVersion
+  F_TREXImplementationAuthority_fetchVersion["TREXImplementationAuthority.fetchVersion()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_TREXImplementationAuthority_fetchVersion
+  F_TREXImplementationAuthority_changeImplementationAuthority["TREXImplementationAuthority.changeImplementationAuthority()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_changeImplementationAuthority
+  F_TREXImplementationAuthority_addTREXVersion["TREXImplementationAuthority.addTREXVersion()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_addTREXVersion
+  F_TREXImplementationAuthority_useTREXVersion["TREXImplementationAuthority.useTREXVersion()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXImplementationAuthority_useTREXVersion
+  F_ClaimTopicsRegistry_renounceOwnership["ClaimTopicsRegistry.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_renounceOwnership
+  F_ClaimTopicsRegistry_transferOwnership["ClaimTopicsRegistry.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_transferOwnership
+  F_ClaimTopicsRegistry_transferOwnership -.->|grants_role| ROLE_owner
+  F_ClaimTopicsRegistry_init["ClaimTopicsRegistry.init()"]:::vulnFunc
+  ROLE_public -->|can_invoke| F_ClaimTopicsRegistry_init
+  F_ClaimTopicsRegistry_init -.->|grants_role| ROLE_owner
+  F_ClaimTopicsRegistry_addClaimTopic["ClaimTopicsRegistry.addClaimTopic()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_addClaimTopic
+  F_ClaimTopicsRegistry_removeClaimTopic["ClaimTopicsRegistry.removeClaimTopic()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_removeClaimTopic
+  F_IdentityRegistry_addAgent["IdentityRegistry.addAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_addAgent
+  F_IdentityRegistry_addAgent -.->|grants_role| ROLE_agent
+  F_IdentityRegistry_removeAgent["IdentityRegistry.removeAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_removeAgent
+  F_IdentityRegistry_renounceOwnership["IdentityRegistry.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_renounceOwnership
+  F_IdentityRegistry_transferOwnership["IdentityRegistry.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_transferOwnership
+  F_IdentityRegistry_transferOwnership -.->|grants_role| ROLE_owner
+  F_IdentityRegistry_init["IdentityRegistry.init()"]:::vulnFunc
+  ROLE_public -->|can_invoke| F_IdentityRegistry_init
+  F_IdentityRegistry_init -.->|grants_role| ROLE_owner
+  F_IdentityRegistry_batchRegisterIdentity["IdentityRegistry.batchRegisterIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_batchRegisterIdentity
+  F_IdentityRegistry_updateIdentity["IdentityRegistry.updateIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_updateIdentity
+  F_IdentityRegistry_updateCountry["IdentityRegistry.updateCountry()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_updateCountry
+  F_IdentityRegistry_deleteIdentity["IdentityRegistry.deleteIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_deleteIdentity
+  F_IdentityRegistry_setIdentityRegistryStorage["IdentityRegistry.setIdentityRegistryStorage()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_setIdentityRegistryStorage
+  F_IdentityRegistry_setClaimTopicsRegistry["IdentityRegistry.setClaimTopicsRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_setClaimTopicsRegistry
+  F_IdentityRegistry_setTrustedIssuersRegistry["IdentityRegistry.setTrustedIssuersRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_setTrustedIssuersRegistry
+  F_IdentityRegistry_registerIdentity["IdentityRegistry.registerIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_registerIdentity
+  F_IdentityRegistryStorage_addAgent["IdentityRegistryStorage.addAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_addAgent
+  F_IdentityRegistryStorage_addAgent -.->|grants_role| ROLE_agent
+  F_IdentityRegistryStorage_removeAgent["IdentityRegistryStorage.removeAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_removeAgent
+  F_IdentityRegistryStorage_renounceOwnership["IdentityRegistryStorage.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_renounceOwnership
+  F_IdentityRegistryStorage_transferOwnership["IdentityRegistryStorage.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_transferOwnership
+  F_IdentityRegistryStorage_transferOwnership -.->|grants_role| ROLE_owner
+  F_IdentityRegistryStorage_init["IdentityRegistryStorage.init()"]:::vulnFunc
+  ROLE_public -->|can_invoke| F_IdentityRegistryStorage_init
+  F_IdentityRegistryStorage_init -.->|grants_role| ROLE_owner
+  F_IdentityRegistryStorage_addIdentityToStorage["IdentityRegistryStorage.addIdentityToStorage()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistryStorage_addIdentityToStorage
+  F_IdentityRegistryStorage_modifyStoredIdentity["IdentityRegistryStorage.modifyStoredIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistryStorage_modifyStoredIdentity
+  F_IdentityRegistryStorage_modifyStoredInvestorCountry["IdentityRegistryStorage.modifyStoredInvestorCountry()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistryStorage_modifyStoredInvestorCountry
+  F_IdentityRegistryStorage_removeIdentityFromStorage["IdentityRegistryStorage.removeIdentityFromStorage()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistryStorage_removeIdentityFromStorage
+  F_IdentityRegistryStorage_bindIdentityRegistry["IdentityRegistryStorage.bindIdentityRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_bindIdentityRegistry
+  F_IdentityRegistryStorage_bindIdentityRegistry -.->|grants_role| ROLE_agent
+  F_IdentityRegistryStorage_unbindIdentityRegistry["IdentityRegistryStorage.unbindIdentityRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_unbindIdentityRegistry
+  F_TrustedIssuersRegistry_renounceOwnership["TrustedIssuersRegistry.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_renounceOwnership
+  F_TrustedIssuersRegistry_transferOwnership["TrustedIssuersRegistry.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_transferOwnership
+  F_TrustedIssuersRegistry_transferOwnership -.->|grants_role| ROLE_owner
+  F_TrustedIssuersRegistry_init["TrustedIssuersRegistry.init()"]:::vulnFunc
+  ROLE_public -->|can_invoke| F_TrustedIssuersRegistry_init
+  F_TrustedIssuersRegistry_init -.->|grants_role| ROLE_owner
+  F_TrustedIssuersRegistry_addTrustedIssuer["TrustedIssuersRegistry.addTrustedIssuer()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_addTrustedIssuer
+  F_TrustedIssuersRegistry_removeTrustedIssuer["TrustedIssuersRegistry.removeTrustedIssuer()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_removeTrustedIssuer
+  F_TrustedIssuersRegistry_updateIssuerClaimTopics["TrustedIssuersRegistry.updateIssuerClaimTopics()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_updateIssuerClaimTopics
+  F_Token_addAgent["Token.addAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_addAgent
+  F_Token_addAgent -.->|grants_role| ROLE_agent
+  F_Token_removeAgent["Token.removeAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_removeAgent
+  F_Token_renounceOwnership["Token.renounceOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_renounceOwnership
+  F_Token_transferOwnership["Token.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_transferOwnership
+  F_Token_transferOwnership -.->|grants_role| ROLE_owner
+  F_Token_init["Token.init()"]:::vulnFunc
+  ROLE_public -->|can_invoke| F_Token_init
+  F_Token_init -.->|grants_role| ROLE_owner
+  F_Token_approve["Token.approve()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_Token_approve
+  F_Token_increaseAllowance["Token.increaseAllowance()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_Token_increaseAllowance
+  F_Token_decreaseAllowance["Token.decreaseAllowance()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_Token_decreaseAllowance
+  F_Token_setName["Token.setName()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_setName
+  F_Token_setSymbol["Token.setSymbol()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_setSymbol
+  F_Token_setOnchainID["Token.setOnchainID()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_setOnchainID
+  F_Token_pause["Token.pause()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_pause
+  F_Token_unpause["Token.unpause()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_unpause
+  F_Token_batchTransfer["Token.batchTransfer()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_Token_batchTransfer
+  F_Token_transferFrom["Token.transferFrom()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_Token_transferFrom
+  F_Token_batchForcedTransfer["Token.batchForcedTransfer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_batchForcedTransfer
+  F_Token_batchMint["Token.batchMint()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_batchMint
+  F_Token_batchBurn["Token.batchBurn()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_batchBurn
+  F_Token_batchSetAddressFrozen["Token.batchSetAddressFrozen()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_batchSetAddressFrozen
+  F_Token_batchFreezePartialTokens["Token.batchFreezePartialTokens()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_batchFreezePartialTokens
+  F_Token_batchUnfreezePartialTokens["Token.batchUnfreezePartialTokens()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_batchUnfreezePartialTokens
+  F_Token_recoveryAddress["Token.recoveryAddress()"]:::vulnFunc
+  ROLE_agent -->|can_invoke| F_Token_recoveryAddress
+  F_Token_transfer["Token.transfer()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_Token_transfer
+  F_Token_forcedTransfer["Token.forcedTransfer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_forcedTransfer
+  F_Token_mint["Token.mint()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_mint
+  F_Token_burn["Token.burn()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_burn
+  F_Token_setAddressFrozen["Token.setAddressFrozen()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_setAddressFrozen
+  F_Token_freezePartialTokens["Token.freezePartialTokens()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_freezePartialTokens
+  F_Token_unfreezePartialTokens["Token.unfreezePartialTokens()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_Token_unfreezePartialTokens
+  F_Token_setIdentityRegistry["Token.setIdentityRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_setIdentityRegistry
+  F_Token_setCompliance["Token.setCompliance()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_Token_setCompliance

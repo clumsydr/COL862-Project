@@ -1,0 +1,113 @@
+{
+  "policy_name": "ERC-3643 (T-REX) Standard Regulated RWA Governance Policy",
+  "version": "1.0",
+  "roles": {
+    "owner": {
+      "description": "Root governance administrator (typically a multi-sig or DAO timelock). Authorized to configure registries, compliance modules, and grant/revoke Agent roles.",
+      "trust_level": "HIGH_GOVERNANCE",
+      "grant_functions": ["Ownable.transferOwnership"]
+    },
+    "agent": {
+      "description": "Operational compliance/transfer agent appointed by Owner. Authorized to execute day-to-day regulated asset operations (mint, burn, forcedTransfer, freeze, pause, recoveryAddress, and KYC identity registration) subject to IdentityRegistry and ModularCompliance invariants.",
+      "trust_level": "OPERATIONAL_PRIVILEGED",
+      "grant_functions": ["AgentRole.addAgent", "TREXToken.addAgent", "IdentityRegistry.addAgent"]
+    },
+    "bound_identity_registry": {
+      "description": "Authorized IdentityRegistry contract bound to IdentityRegistryStorage. Only bound registries may write investor ONCHAINID records to storage.",
+      "trust_level": "SYSTEM_CONTRACT",
+      "grant_functions": ["IdentityRegistryStorage.bindIdentityRegistry"]
+    },
+    "bound_token": {
+      "description": "Authorized TREXToken contract bound to ModularCompliance.",
+      "trust_level": "SYSTEM_CONTRACT",
+      "grant_functions": ["ModularCompliance.bindToken"]
+    },
+    "public": {
+      "description": "Standard unprivileged caller or verified token holder.",
+      "trust_level": "UNPRIVILEGED",
+      "grant_functions": []
+    }
+  },
+  "security_rules": [
+    {
+      "rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "description": "Granting or revoking the Agent role (addAgent, removeAgent) or transferring contract ownership (transferOwnership) MUST be restricted strictly to the contract Owner (onlyOwner).",
+      "target_functions": ["addAgent", "removeAgent", "transferOwnership"],
+      "allowed_roles": ["owner"]
+    },
+    {
+      "rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "description": "Modifying critical registry bindings or compliance infrastructure (setIdentityRegistry, setCompliance, setIdentityRegistryStorage, setClaimTopicsRegistry, setTrustedIssuersRegistry, bindIdentityRegistry, unbindIdentityRegistry, addTrustedIssuer, removeTrustedIssuer, updateIssuerClaimTopics, addClaimTopic, removeClaimTopic, bindToken, addModule, removeModule, setMaxBalance) MUST be restricted strictly to the Owner (onlyOwner). Operational Agents must NEVER be able to swap out registries or compliance contracts.",
+      "target_functions": [
+        "setIdentityRegistry",
+        "setCompliance",
+        "setIdentityRegistryStorage",
+        "setClaimTopicsRegistry",
+        "setTrustedIssuersRegistry",
+        "bindIdentityRegistry",
+        "unbindIdentityRegistry",
+        "addTrustedIssuer",
+        "removeTrustedIssuer",
+        "updateIssuerClaimTopics",
+        "addClaimTopic",
+        "removeClaimTopic",
+        "bindToken",
+        "addModule",
+        "removeModule",
+        "setMaxBalance"
+      ],
+      "allowed_roles": ["owner"]
+    },
+    {
+      "rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "description": "Direct asset supply and seizure operations (forcedTransfer, mint, burn, setAddressFrozen, freezePartialTokens, unfreezePartialTokens) MUST be restricted to authorized Agents (onlyAgent) or Owner, and forcedTransfer/mint MUST verify recipient KYC status via IdentityRegistry.isVerified.",
+      "target_functions": [
+        "forcedTransfer",
+        "mint",
+        "burn",
+        "setAddressFrozen",
+        "freezePartialTokens",
+        "unfreezePartialTokens"
+      ],
+      "allowed_roles": ["agent"],
+      "required_checks": {
+        "forcedTransfer": ["identityRegistry.isVerified"],
+        "mint": ["identityRegistry.isVerified", "compliance.canTransfer"]
+      }
+    },
+    {
+      "rule_id": "POL-PAUSE-01",
+      "category": "EMERGENCY_CONTROL",
+      "description": "Pausing or unpausing token transfers (pause, unpause) MUST be restricted to authorized Agents (onlyAgent) or the contract Owner (onlyOwner).",
+      "target_functions": ["pause", "unpause"],
+      "allowed_roles": ["agent", "owner"]
+    },
+    {
+      "rule_id": "POL-REC-01",
+      "category": "WALLET_RECOVERY",
+      "description": "Wallet recovery (recoveryAddress) MUST be restricted to authorized Agents (onlyAgent) AND MUST verify that the lost wallet's stored ONCHAINID matches _investorOnchainID (identityRegistry.identity(_lostWallet) == _investorOnchainID).",
+      "target_functions": ["recoveryAddress"],
+      "allowed_roles": ["agent"],
+      "required_checks": {
+        "recoveryAddress": ["identityRegistry.identity"]
+      }
+    },
+    {
+      "rule_id": "POL-ID-01",
+      "category": "IDENTITY_MANAGEMENT",
+      "description": "High-level investor KYC mutations (registerIdentity, updateIdentity, deleteIdentity) MUST be restricted to authorized KYC Agents (onlyAgent).",
+      "target_functions": ["registerIdentity", "updateIdentity", "deleteIdentity"],
+      "allowed_roles": ["agent"]
+    },
+    {
+      "rule_id": "POL-ID-02",
+      "category": "IDENTITY_STORAGE",
+      "description": "Low-level identity storage mutations (addIdentityToStorage, modifyStoredIdentity, removeIdentityFromStorage) MUST be restricted to bound IdentityRegistry contracts (onlyBoundIdentityRegistry).",
+      "target_functions": ["addIdentityToStorage", "modifyStoredIdentity", "removeIdentityFromStorage"],
+      "allowed_roles": ["bound_identity_registry"]
+    }
+  ]
+}

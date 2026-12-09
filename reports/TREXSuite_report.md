@@ -1,0 +1,189 @@
+# PrivilegeRWA Security Verification Report: `TREXSuite.sol`
+
+## 1. Executive Summary
+- **Target Contract Suite:** `contracts/erc3643/TREXSuite.sol`
+- **Contracts Analyzed:** 6 (`ClaimTopicsRegistry, TrustedIssuersRegistry, IdentityRegistryStorage, IdentityRegistry, ModularCompliance, TREXToken`)
+- **Entry-Point Functions Reconstructed:** 45
+- **Privilege Graph Size:** 82 nodes, 109 edges
+- **Unauthorized-Control Paths / Findings Flagged:** **0**
+- **Formal Exploit Validation Verdict:** **VERIFIED SAFE** (`4/4` Unauthorized EVM Probes Reverted)
+- **Synthesized Foundry & Halmos Test Harness:** `/home/anyada/Documents/COL862-Project/reports/exploits/Exploit_TREXSuite.t.sol`
+
+## 2. Reconstructed Role-Permission Matrix
+
+| Contract.Function | Effective Roles (Slither) | Expected Roles (AI Reasoner) | Policy Rule | Risk Level | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `ClaimTopicsRegistry.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `ClaimTopicsRegistry.addClaimTopic` | `owner` | `owner` | `POL-REG-01` | HIGH | **VERIFIED** |
+| `ClaimTopicsRegistry.removeClaimTopic` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `TrustedIssuersRegistry.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `TrustedIssuersRegistry.addTrustedIssuer` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `TrustedIssuersRegistry.removeTrustedIssuer` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `TrustedIssuersRegistry.updateIssuerClaimTopics` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistryStorage.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistryStorage.bindIdentityRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistryStorage.unbindIdentityRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistryStorage.addIdentityToStorage` | `bound_identity_registry` | `bound_identity_registry` | `POL-ID-02` | CRITICAL | **VERIFIED** |
+| `IdentityRegistryStorage.modifyStoredIdentity` | `bound_identity_registry` | `bound_identity_registry` | `POL-ID-02` | CRITICAL | **VERIFIED** |
+| `IdentityRegistryStorage.removeIdentityFromStorage` | `bound_identity_registry` | `bound_identity_registry` | `POL-ID-02` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.addAgent` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.removeAgent` | `owner` | `owner` | `POL-ROLE-01` | HIGH | **VERIFIED** |
+| `IdentityRegistry.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.setIdentityRegistryStorage` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.setClaimTopicsRegistry` | `owner` | `owner` | `POL-REG-01` | HIGH | **VERIFIED** |
+| `IdentityRegistry.setTrustedIssuersRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.registerIdentity` | `agent` | `agent` | `POL-ID-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.updateIdentity` | `agent` | `agent` | `POL-ID-01` | CRITICAL | **VERIFIED** |
+| `IdentityRegistry.deleteIdentity` | `agent` | `agent` | `POL-ID-01` | HIGH | **VERIFIED** |
+| `ModularCompliance.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `ModularCompliance.bindToken` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `ModularCompliance.addModule` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `ModularCompliance.removeModule` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `ModularCompliance.setMaxBalance` | `owner` | `owner` | `POL-REG-01` | HIGH | **VERIFIED** |
+| `ModularCompliance.transferred` | `bound_token` | `bound_token` | `SYSTEM_CALLBACK` | LOW | **VERIFIED** |
+| `ModularCompliance.created` | `bound_token` | `bound_token` | `SYSTEM_CALLBACK` | LOW | **VERIFIED** |
+| `ModularCompliance.destroyed` | `bound_token` | `bound_token` | `SYSTEM_CALLBACK` | LOW | **VERIFIED** |
+| `TREXToken.addAgent` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.removeAgent` | `owner` | `owner` | `POL-ROLE-01` | HIGH | **VERIFIED** |
+| `TREXToken.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.setIdentityRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.setCompliance` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.pause` | `agent` | `agent` | `POL-PAUSE-01` | MEDIUM | **VERIFIED** |
+| `TREXToken.unpause` | `agent` | `agent` | `POL-PAUSE-01` | MEDIUM | **VERIFIED** |
+| `TREXToken.setAddressFrozen` | `agent` | `agent` | `POL-ASSET-01` | HIGH | **VERIFIED** |
+| `TREXToken.freezePartialTokens` | `agent` | `agent` | `POL-ASSET-01` | HIGH | **VERIFIED** |
+| `TREXToken.unfreezePartialTokens` | `agent` | `agent` | `POL-ASSET-01` | HIGH | **VERIFIED** |
+| `TREXToken.forcedTransfer` | `agent` | `agent` | `POL-ASSET-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.mint` | `agent` | `agent` | `POL-ASSET-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.burn` | `agent` | `agent` | `POL-ASSET-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.recoveryAddress` | `agent` | `agent` | `POL-REC-01` | CRITICAL | **VERIFIED** |
+| `TREXToken.transfer` | `public` | `public` | `INVESTOR_STANDARD` | LOW | **VERIFIED** |
+
+## 3. Detected Unauthorized-Control Paths & Mitigation Recommendations
+
+> No unauthorized privilege escalation paths or missing invariant checks detected. All sensitive entry points conform to the ERC-3643 governance policy.
+
+## 4. Formal Exploit Validation & Executable Transaction-Level Evidence
+
+All unauthorized probe transactions reverted on the Ethereum Virtual Machine (`py-evm`), confirming that access-control guards block unprivileged callers:
+
+| Probe ID | Caller | Target Entry Point | EVM Execution Outcome |
+| :--- | :--- | :--- | :--- |
+| Probe-1: Unprivileged forcedTransfer | `public (attacker)` | `TREXToken.forcedTransfer` | **REVERTED (Blocked as Expected)** |
+| Probe-2: Unprivileged setIdentityRegistry | `public (attacker)` | `TREXToken.setIdentityRegistry` | **REVERTED (Blocked as Expected)** |
+| Probe-3: Unprivileged pause | `public (attacker)` | `TREXToken.pause` | **REVERTED (Blocked as Expected)** |
+| Probe-4: Unprivileged registerIdentity | `public (attacker)` | `IdentityRegistry.registerIdentity` | **REVERTED (Blocked as Expected)** |
+
+## 5. Authorization & Privilege Graph Visualization
+
+```mermaid
+flowchart LR
+  classDef role fill:#1e3a8a,stroke:#93c5fd,color:#ffffff,font-weight:bold;
+  classDef safeFunc fill:#065f46,stroke:#6ee7b7,color:#ffffff;
+  classDef vulnFunc fill:#991b1b,stroke:#fca5a5,color:#ffffff,stroke-width:3px;
+  classDef stateVar fill:#374151,stroke:#d1d5db,color:#f3f4f6;
+  ROLE_owner(["Role: owner"]):::role
+  ROLE_agent(["Role: agent"]):::role
+  ROLE_bound_identity_registry(["Role: bound_identity_registry"]):::role
+  ROLE_public(["Role: public"]):::role
+  F_ClaimTopicsRegistry_transferOwnership["ClaimTopicsRegistry.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_transferOwnership
+  F_ClaimTopicsRegistry_transferOwnership -.->|grants_role| ROLE_owner
+  F_ClaimTopicsRegistry_addClaimTopic["ClaimTopicsRegistry.addClaimTopic()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_addClaimTopic
+  F_ClaimTopicsRegistry_removeClaimTopic["ClaimTopicsRegistry.removeClaimTopic()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_removeClaimTopic
+  F_TrustedIssuersRegistry_transferOwnership["TrustedIssuersRegistry.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_transferOwnership
+  F_TrustedIssuersRegistry_transferOwnership -.->|grants_role| ROLE_owner
+  F_TrustedIssuersRegistry_addTrustedIssuer["TrustedIssuersRegistry.addTrustedIssuer()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_addTrustedIssuer
+  F_TrustedIssuersRegistry_removeTrustedIssuer["TrustedIssuersRegistry.removeTrustedIssuer()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_removeTrustedIssuer
+  F_TrustedIssuersRegistry_updateIssuerClaimTopics["TrustedIssuersRegistry.updateIssuerClaimTopics()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_updateIssuerClaimTopics
+  F_IdentityRegistryStorage_transferOwnership["IdentityRegistryStorage.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_transferOwnership
+  F_IdentityRegistryStorage_transferOwnership -.->|grants_role| ROLE_owner
+  F_IdentityRegistryStorage_bindIdentityRegistry["IdentityRegistryStorage.bindIdentityRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_bindIdentityRegistry
+  F_IdentityRegistryStorage_bindIdentityRegistry -.->|grants_role| ROLE_bound_identity_registry
+  F_IdentityRegistryStorage_unbindIdentityRegistry["IdentityRegistryStorage.unbindIdentityRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_unbindIdentityRegistry
+  F_IdentityRegistryStorage_addIdentityToStorage["IdentityRegistryStorage.addIdentityToStorage()"]:::safeFunc
+  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_addIdentityToStorage
+  F_IdentityRegistryStorage_modifyStoredIdentity["IdentityRegistryStorage.modifyStoredIdentity()"]:::safeFunc
+  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_modifyStoredIdentity
+  F_IdentityRegistryStorage_removeIdentityFromStorage["IdentityRegistryStorage.removeIdentityFromStorage()"]:::safeFunc
+  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_removeIdentityFromStorage
+  F_IdentityRegistry_addAgent["IdentityRegistry.addAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_addAgent
+  F_IdentityRegistry_addAgent -.->|grants_role| ROLE_agent
+  F_IdentityRegistry_removeAgent["IdentityRegistry.removeAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_removeAgent
+  F_IdentityRegistry_transferOwnership["IdentityRegistry.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_transferOwnership
+  F_IdentityRegistry_transferOwnership -.->|grants_role| ROLE_owner
+  F_IdentityRegistry_setIdentityRegistryStorage["IdentityRegistry.setIdentityRegistryStorage()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_setIdentityRegistryStorage
+  F_IdentityRegistry_setClaimTopicsRegistry["IdentityRegistry.setClaimTopicsRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_setClaimTopicsRegistry
+  F_IdentityRegistry_setTrustedIssuersRegistry["IdentityRegistry.setTrustedIssuersRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_IdentityRegistry_setTrustedIssuersRegistry
+  F_IdentityRegistry_registerIdentity["IdentityRegistry.registerIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_registerIdentity
+  F_IdentityRegistry_updateIdentity["IdentityRegistry.updateIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_updateIdentity
+  F_IdentityRegistry_deleteIdentity["IdentityRegistry.deleteIdentity()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_IdentityRegistry_deleteIdentity
+  F_ModularCompliance_transferOwnership["ModularCompliance.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_transferOwnership
+  F_ModularCompliance_transferOwnership -.->|grants_role| ROLE_owner
+  F_ModularCompliance_bindToken["ModularCompliance.bindToken()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_bindToken
+  F_ModularCompliance_addModule["ModularCompliance.addModule()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_addModule
+  F_ModularCompliance_removeModule["ModularCompliance.removeModule()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_removeModule
+  F_ModularCompliance_setMaxBalance["ModularCompliance.setMaxBalance()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_ModularCompliance_setMaxBalance
+  F_ModularCompliance_transferred["ModularCompliance.transferred()"]:::safeFunc
+  ROLE_bound_token(["Role: bound_token"]):::role
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_transferred
+  F_ModularCompliance_created["ModularCompliance.created()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_created
+  F_ModularCompliance_destroyed["ModularCompliance.destroyed()"]:::safeFunc
+  ROLE_bound_token -->|can_invoke| F_ModularCompliance_destroyed
+  F_TREXToken_addAgent["TREXToken.addAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXToken_addAgent
+  F_TREXToken_addAgent -.->|grants_role| ROLE_agent
+  F_TREXToken_removeAgent["TREXToken.removeAgent()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXToken_removeAgent
+  F_TREXToken_transferOwnership["TREXToken.transferOwnership()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXToken_transferOwnership
+  F_TREXToken_transferOwnership -.->|grants_role| ROLE_owner
+  F_TREXToken_setIdentityRegistry["TREXToken.setIdentityRegistry()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXToken_setIdentityRegistry
+  F_TREXToken_setCompliance["TREXToken.setCompliance()"]:::safeFunc
+  ROLE_owner -->|can_invoke| F_TREXToken_setCompliance
+  F_TREXToken_pause["TREXToken.pause()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_pause
+  F_TREXToken_unpause["TREXToken.unpause()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_unpause
+  F_TREXToken_setAddressFrozen["TREXToken.setAddressFrozen()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_setAddressFrozen
+  F_TREXToken_freezePartialTokens["TREXToken.freezePartialTokens()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_freezePartialTokens
+  F_TREXToken_unfreezePartialTokens["TREXToken.unfreezePartialTokens()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_unfreezePartialTokens
+  F_TREXToken_forcedTransfer["TREXToken.forcedTransfer()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_forcedTransfer
+  F_TREXToken_mint["TREXToken.mint()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_mint
+  F_TREXToken_burn["TREXToken.burn()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_burn
+  F_TREXToken_recoveryAddress["TREXToken.recoveryAddress()"]:::safeFunc
+  ROLE_agent -->|can_invoke| F_TREXToken_recoveryAddress
+  F_TREXToken_transfer["TREXToken.transfer()"]:::safeFunc
+  ROLE_public -->|can_invoke| F_TREXToken_transfer
+```

@@ -1,0 +1,12 @@
+--- a/contracts/factory/TREXGateway.sol
++++ b/contracts/factory/TREXGateway.sol
+@@ -214,6 +214,9 @@
+      *  @dev See {ITREXGateway-addDeployer}.
+      */
+     function addDeployer(address deployer) external override {
++        if(!isAgent(msg.sender) && msg.sender != owner()) {
++            revert OnlyAdminCall();
++        }
+         // Vulnerability: missing OnlyAdminCall() inline admin guard
+         if(isDeployer(deployer)) {
+             revert DeployerAlreadyExists(deployer);

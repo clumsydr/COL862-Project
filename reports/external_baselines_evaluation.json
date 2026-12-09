@@ -1,0 +1,1193 @@
+{
+  "part_a_clean_trex": {
+    "slither_cli": {
+      "tool": "stock_slither_cli_0.11.6",
+      "elapsed_ms": 763.6,
+      "parse_error": null,
+      "total_alerts": 81,
+      "high_medium_alerts": 1,
+      "strict_access_control_alerts": 0,
+      "alerts_by_check": {
+        "reentrancy-no-eth": 1,
+        "events-maths": 1,
+        "reentrancy-benign": 2,
+        "reentrancy-events": 10,
+        "solc-version": 1,
+        "naming-convention": 61,
+        "unindexed-event-address": 4,
+        "constable-states": 1
+      },
+      "target_function_detected_high_med": false,
+      "target_function_detected_ac_detector": false,
+      "matched_checks_on_target": [],
+      "strict_ac_details": []
+    },
+    "semgrep_cli": {
+      "tool": "semgrep_cli",
+      "rules_config": "p/smart-contracts",
+      "elapsed_ms": 3016.7,
+      "parse_error": null,
+      "total_alerts": 84,
+      "alerts_by_rule": {
+        "non-payable-constructor": 3,
+        "use-custom-error-not-require": 42,
+        "use-short-revert-string": 30,
+        "use-ownable2step": 5,
+        "use-nested-if": 1,
+        "init-variables-with-default-value": 1,
+        "inefficient-state-variable-increment": 1,
+        "use-multiple-require": 1
+      },
+      "target_function_detected": false,
+      "matched_rules_on_target": []
+    }
+  },
+  "part_a_variants": [
+    {
+      "variant_id": "V01_PublicForcedTransfer",
+      "is_vulnerable": true,
+      "target": "TREXToken.forcedTransfer",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 666.6,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": true,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [
+          "reentrancy-no-eth(Medium)"
+        ],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2951.5,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V02_UnprotectedAddAgent",
+      "is_vulnerable": true,
+      "target": "TREXToken.addAgent",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 710.3,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2871.0,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V03_WeakFreezeAuth",
+      "is_vulnerable": true,
+      "target": "TREXToken.setAddressFrozen",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 721.6,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2901.8,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "V04_UnprotectedMint",
+      "is_vulnerable": true,
+      "target": "TREXToken.mint",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 710.3,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": true,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [
+          "reentrancy-no-eth(Medium)"
+        ],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2948.5,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "inefficient-state-variable-increment",
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V05_AgentCanSetIdentityRegistry",
+      "is_vulnerable": true,
+      "target": "TREXToken.setIdentityRegistry",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 706.2,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3042.7,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V06_UnprotectedSetCompliance",
+      "is_vulnerable": true,
+      "target": "TREXToken.setCompliance",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 715.2,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2923.0,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require"
+        ]
+      }
+    },
+    {
+      "variant_id": "V07_UnprotectedBindIdentityRegistry",
+      "is_vulnerable": true,
+      "target": "IdentityRegistryStorage.bindIdentityRegistry",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 666.1,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3006.8,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V08_UnprotectedAddTrustedIssuer",
+      "is_vulnerable": true,
+      "target": "TrustedIssuersRegistry.addTrustedIssuer",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 632.4,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2645.1,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V09_PublicRecoveryAddress",
+      "is_vulnerable": true,
+      "target": "TREXToken.recoveryAddress",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 615.3,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": true,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [
+          "reentrancy-no-eth(Medium)"
+        ],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2650.2,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "V10_RecoveryMissingIdentityCheck",
+      "is_vulnerable": true,
+      "target": "TREXToken.recoveryAddress",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 610.8,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": true,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [
+          "reentrancy-no-eth(Medium)"
+        ],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2630.1,
+        "parse_error": null,
+        "total_alerts": 82,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 41,
+          "use-short-revert-string": 29,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require"
+        ]
+      }
+    },
+    {
+      "variant_id": "V11_UnprotectedRegisterIdentity",
+      "is_vulnerable": true,
+      "target": "IdentityRegistry.registerIdentity",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 615.5,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": true,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [
+          "reentrancy-no-eth(Medium)"
+        ],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2612.0,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "V12_UnprotectedModifyStoredIdentity",
+      "is_vulnerable": true,
+      "target": "IdentityRegistryStorage.modifyStoredIdentity",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 616.0,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2857.1,
+        "parse_error": null,
+        "total_alerts": 84,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 42,
+          "use-short-revert-string": 30,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": true,
+        "matched_rules_on_target": [
+          "use-custom-error-not-require",
+          "use-short-revert-string"
+        ]
+      }
+    },
+    {
+      "variant_id": "C01_InlineRoleGuardsControl",
+      "is_vulnerable": false,
+      "target": "TREXToken.forcedTransfer",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 620.1,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2656.0,
+        "parse_error": null,
+        "total_alerts": 87,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 44,
+          "use-short-revert-string": 31,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "C02_OwnerEmergencyPauseControl",
+      "is_vulnerable": false,
+      "target": "TREXToken.pause",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 616.4,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3051.2,
+        "parse_error": null,
+        "total_alerts": 86,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 43,
+          "use-short-revert-string": 31,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "C03_StrictSuperAdminRegistryControl",
+      "is_vulnerable": false,
+      "target": "IdentityRegistry.registerIdentity",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 621.2,
+        "parse_error": null,
+        "total_alerts": 81,
+        "high_medium_alerts": 1,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "reentrancy-no-eth": 1,
+          "events-maths": 1,
+          "reentrancy-benign": 2,
+          "reentrancy-events": 10,
+          "solc-version": 1,
+          "naming-convention": 61,
+          "unindexed-event-address": 4,
+          "constable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 2935.4,
+        "parse_error": null,
+        "total_alerts": 86,
+        "alerts_by_rule": {
+          "non-payable-constructor": 3,
+          "use-custom-error-not-require": 43,
+          "use-short-revert-string": 31,
+          "use-ownable2step": 5,
+          "use-nested-if": 1,
+          "init-variables-with-default-value": 1,
+          "inefficient-state-variable-increment": 1,
+          "use-multiple-require": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    }
+  ],
+  "part_b_official_unmodified": {
+    "slither_cli": {
+      "tool": "stock_slither_cli_0.11.6",
+      "elapsed_ms": 3091.5,
+      "parse_error": null,
+      "total_alerts": 294,
+      "high_medium_alerts": 19,
+      "strict_access_control_alerts": 0,
+      "alerts_by_check": {
+        "encode-packed-collision": 1,
+        "incorrect-exp": 1,
+        "unchecked-transfer": 1,
+        "divide-before-multiply": 8,
+        "reentrancy-no-eth": 5,
+        "tautology": 2,
+        "unused-return": 1,
+        "shadowing-local": 2,
+        "missing-zero-check": 7,
+        "calls-loop": 26,
+        "reentrancy-benign": 1,
+        "reentrancy-events": 13,
+        "assembly": 14,
+        "boolean-equal": 8,
+        "pragma": 1,
+        "costly-loop": 7,
+        "dead-code": 7,
+        "solc-version": 4,
+        "low-level-calls": 9,
+        "naming-convention": 162,
+        "too-many-digits": 6,
+        "unindexed-event-address": 7,
+        "immutable-states": 1
+      },
+      "target_function_detected_high_med": true,
+      "target_function_detected_ac_detector": false,
+      "matched_checks_on_target": [
+        "reentrancy-no-eth(Medium)"
+      ],
+      "strict_ac_details": []
+    },
+    "semgrep_cli": {
+      "tool": "semgrep_cli",
+      "rules_config": "p/smart-contracts",
+      "elapsed_ms": 3790.1,
+      "parse_error": null,
+      "total_alerts": 326,
+      "alerts_by_rule": {
+        "use-ownable2step": 8,
+        "use-custom-error-not-require": 141,
+        "use-short-revert-string": 32,
+        "use-multiple-require": 20,
+        "unnecessary-checked-arithmetic-in-loop": 35,
+        "use-prefix-increment-not-postfix": 36,
+        "non-payable-constructor": 11,
+        "array-length-outside-loop": 20,
+        "use-nested-if": 19,
+        "state-variable-read-in-a-loop": 3,
+        "init-variables-with-default-value": 1
+      },
+      "target_function_detected": false,
+      "matched_rules_on_target": []
+    }
+  },
+  "part_b_variants": [
+    {
+      "variant_id": "O01_OfficialUnprotectedAddAgent",
+      "is_vulnerable": true,
+      "target": "Token.addAgent",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 3097.6,
+        "parse_error": null,
+        "total_alerts": 294,
+        "high_medium_alerts": 19,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "encode-packed-collision": 1,
+          "incorrect-exp": 1,
+          "unchecked-transfer": 1,
+          "divide-before-multiply": 8,
+          "reentrancy-no-eth": 5,
+          "tautology": 2,
+          "unused-return": 1,
+          "shadowing-local": 2,
+          "missing-zero-check": 7,
+          "calls-loop": 26,
+          "reentrancy-benign": 1,
+          "reentrancy-events": 13,
+          "assembly": 14,
+          "boolean-equal": 8,
+          "pragma": 1,
+          "costly-loop": 7,
+          "dead-code": 7,
+          "solc-version": 4,
+          "low-level-calls": 9,
+          "naming-convention": 162,
+          "too-many-digits": 6,
+          "unindexed-event-address": 7,
+          "immutable-states": 1
+        },
+        "target_function_detected_high_med": true,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [
+          "reentrancy-no-eth(Medium)"
+        ],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3390.8,
+        "parse_error": null,
+        "total_alerts": 326,
+        "alerts_by_rule": {
+          "use-ownable2step": 8,
+          "use-custom-error-not-require": 141,
+          "use-short-revert-string": 32,
+          "use-multiple-require": 20,
+          "unnecessary-checked-arithmetic-in-loop": 35,
+          "use-prefix-increment-not-postfix": 36,
+          "non-payable-constructor": 11,
+          "array-length-outside-loop": 20,
+          "use-nested-if": 19,
+          "state-variable-read-in-a-loop": 3,
+          "init-variables-with-default-value": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "O02_OfficialAgentSetIdentityRegistry",
+      "is_vulnerable": true,
+      "target": "Token.setIdentityRegistry",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 3056.6,
+        "parse_error": null,
+        "total_alerts": 294,
+        "high_medium_alerts": 19,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "encode-packed-collision": 1,
+          "incorrect-exp": 1,
+          "unchecked-transfer": 1,
+          "divide-before-multiply": 8,
+          "reentrancy-no-eth": 5,
+          "tautology": 2,
+          "unused-return": 1,
+          "shadowing-local": 2,
+          "missing-zero-check": 7,
+          "calls-loop": 26,
+          "reentrancy-benign": 1,
+          "reentrancy-events": 13,
+          "assembly": 14,
+          "boolean-equal": 8,
+          "pragma": 1,
+          "costly-loop": 7,
+          "dead-code": 7,
+          "solc-version": 4,
+          "low-level-calls": 9,
+          "naming-convention": 162,
+          "too-many-digits": 6,
+          "unindexed-event-address": 7,
+          "immutable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3359.1,
+        "parse_error": null,
+        "total_alerts": 327,
+        "alerts_by_rule": {
+          "use-ownable2step": 8,
+          "use-custom-error-not-require": 142,
+          "use-short-revert-string": 32,
+          "use-multiple-require": 20,
+          "unnecessary-checked-arithmetic-in-loop": 35,
+          "use-prefix-increment-not-postfix": 36,
+          "non-payable-constructor": 11,
+          "array-length-outside-loop": 20,
+          "use-nested-if": 19,
+          "state-variable-read-in-a-loop": 3,
+          "init-variables-with-default-value": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "O03_OfficialUnprotectedModifyStoredIdentity",
+      "is_vulnerable": true,
+      "target": "IdentityRegistryStorage.modifyStoredIdentity",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 3102.2,
+        "parse_error": null,
+        "total_alerts": 294,
+        "high_medium_alerts": 19,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "encode-packed-collision": 1,
+          "incorrect-exp": 1,
+          "unchecked-transfer": 1,
+          "divide-before-multiply": 8,
+          "reentrancy-no-eth": 5,
+          "tautology": 2,
+          "unused-return": 1,
+          "shadowing-local": 2,
+          "missing-zero-check": 7,
+          "calls-loop": 26,
+          "reentrancy-benign": 1,
+          "reentrancy-events": 13,
+          "assembly": 14,
+          "boolean-equal": 8,
+          "pragma": 1,
+          "costly-loop": 7,
+          "dead-code": 7,
+          "solc-version": 4,
+          "low-level-calls": 9,
+          "naming-convention": 162,
+          "too-many-digits": 6,
+          "unindexed-event-address": 7,
+          "immutable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3485.7,
+        "parse_error": null,
+        "total_alerts": 326,
+        "alerts_by_rule": {
+          "use-ownable2step": 8,
+          "use-custom-error-not-require": 141,
+          "use-short-revert-string": 32,
+          "use-multiple-require": 20,
+          "unnecessary-checked-arithmetic-in-loop": 35,
+          "use-prefix-increment-not-postfix": 36,
+          "non-payable-constructor": 11,
+          "array-length-outside-loop": 20,
+          "use-nested-if": 19,
+          "state-variable-read-in-a-loop": 3,
+          "init-variables-with-default-value": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "O04_OfficialUnprotectedUseTREXVersion",
+      "is_vulnerable": true,
+      "target": "TREXImplementationAuthority.useTREXVersion",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 3068.0,
+        "parse_error": null,
+        "total_alerts": 294,
+        "high_medium_alerts": 19,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "encode-packed-collision": 1,
+          "incorrect-exp": 1,
+          "unchecked-transfer": 1,
+          "divide-before-multiply": 8,
+          "reentrancy-no-eth": 5,
+          "tautology": 2,
+          "unused-return": 1,
+          "shadowing-local": 2,
+          "missing-zero-check": 7,
+          "calls-loop": 26,
+          "reentrancy-benign": 1,
+          "reentrancy-events": 13,
+          "assembly": 14,
+          "boolean-equal": 8,
+          "pragma": 1,
+          "costly-loop": 7,
+          "dead-code": 7,
+          "solc-version": 4,
+          "low-level-calls": 9,
+          "naming-convention": 162,
+          "too-many-digits": 6,
+          "unindexed-event-address": 7,
+          "immutable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3574.4,
+        "parse_error": null,
+        "total_alerts": 326,
+        "alerts_by_rule": {
+          "use-ownable2step": 8,
+          "use-custom-error-not-require": 141,
+          "use-short-revert-string": 32,
+          "use-multiple-require": 20,
+          "unnecessary-checked-arithmetic-in-loop": 35,
+          "use-prefix-increment-not-postfix": 36,
+          "non-payable-constructor": 11,
+          "array-length-outside-loop": 20,
+          "use-nested-if": 19,
+          "state-variable-read-in-a-loop": 3,
+          "init-variables-with-default-value": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    },
+    {
+      "variant_id": "O05_OfficialUnprotectedAddDeployer",
+      "is_vulnerable": true,
+      "target": "TREXGateway.addDeployer",
+      "slither_cli": {
+        "tool": "stock_slither_cli_0.11.6",
+        "elapsed_ms": 3054.5,
+        "parse_error": null,
+        "total_alerts": 294,
+        "high_medium_alerts": 19,
+        "strict_access_control_alerts": 0,
+        "alerts_by_check": {
+          "encode-packed-collision": 1,
+          "incorrect-exp": 1,
+          "unchecked-transfer": 1,
+          "divide-before-multiply": 8,
+          "reentrancy-no-eth": 5,
+          "tautology": 2,
+          "unused-return": 1,
+          "shadowing-local": 2,
+          "missing-zero-check": 7,
+          "calls-loop": 26,
+          "reentrancy-benign": 1,
+          "reentrancy-events": 13,
+          "assembly": 14,
+          "boolean-equal": 8,
+          "pragma": 1,
+          "costly-loop": 7,
+          "dead-code": 7,
+          "solc-version": 4,
+          "low-level-calls": 9,
+          "naming-convention": 162,
+          "too-many-digits": 6,
+          "unindexed-event-address": 7,
+          "immutable-states": 1
+        },
+        "target_function_detected_high_med": false,
+        "target_function_detected_ac_detector": false,
+        "matched_checks_on_target": [],
+        "strict_ac_details": []
+      },
+      "semgrep_cli": {
+        "tool": "semgrep_cli",
+        "rules_config": "p/smart-contracts",
+        "elapsed_ms": 3583.0,
+        "parse_error": null,
+        "total_alerts": 325,
+        "alerts_by_rule": {
+          "use-ownable2step": 8,
+          "use-custom-error-not-require": 141,
+          "use-short-revert-string": 32,
+          "use-multiple-require": 20,
+          "unnecessary-checked-arithmetic-in-loop": 35,
+          "use-prefix-increment-not-postfix": 36,
+          "non-payable-constructor": 11,
+          "array-length-outside-loop": 20,
+          "use-nested-if": 18,
+          "state-variable-read-in-a-loop": 3,
+          "init-variables-with-default-value": 1
+        },
+        "target_function_detected": false,
+        "matched_rules_on_target": []
+      }
+    }
+  ],
+  "summary": {
+    "stock_slither_cli_part_a": {
+      "tp_high_medium_on_target": 5,
+      "tp_strict_ac_on_target": 0,
+      "total_vulnerable": 12,
+      "tpr_pct": 41.67,
+      "controls_with_any_alert": 3,
+      "controls_with_high_med_alert": 3,
+      "avg_total_alerts_per_variant": 81.0
+    },
+    "stock_slither_cli_part_b": {
+      "unmodified_total_alerts": 294,
+      "unmodified_high_med_alerts": 19,
+      "unmodified_recovery_detected": true,
+      "official_variants_tp": 1,
+      "official_variants_total": 5
+    },
+    "semgrep_cli_part_a": {
+      "tp_on_target": 10,
+      "total_vulnerable": 12,
+      "tpr_pct": 83.33,
+      "controls_with_alerts": 3,
+      "avg_total_alerts_per_variant": 84.3
+    },
+    "semgrep_cli_part_b": {
+      "unmodified_total_alerts": 326,
+      "official_variants_tp": 0,
+      "official_variants_total": 5
+    }
+  }
+}

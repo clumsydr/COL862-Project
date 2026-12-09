@@ -1,0 +1,290 @@
+{
+  "summary": {
+    "foundry_version": "forge Version: 1.10.1-Homebrew\nCommit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378\nBuild Timestamp: 2026-11-26T18:06:46.000000000Z (1795716406)\nBuild Profile: build",
+    "halmos_version": "halmos 0.3.3",
+    "vulnerable_variants_total": 12,
+    "forge_exploit_tests_confirmed": 12,
+    "halmos_symbolic_counterexamples_confirmed": 12,
+    "benign_controls_total": 3,
+    "forge_benign_defense_passed": 3,
+    "avg_forge_ms": 445.6,
+    "avg_halmos_ms": 906.0
+  },
+  "variant_results": [
+    {
+      "variant_id": "V01_PublicForcedTransfer",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 452.1,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_forcedTransfer()": "Success"
+      },
+      "halmos_elapsed_ms": 926.5,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_forcedTransfer(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc29d4c1ea21"
+      ]
+    },
+    {
+      "variant_id": "V02_UnprotectedAddAgent",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 446.8,
+      "forge_passed": 2,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_addAgent()": "Success",
+        "test_Exploit_PRWA_02_addAgent()": "Success"
+      },
+      "halmos_elapsed_ms": 1050.8,
+      "halmos_counterexamples_found": 2,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_addAgent(address)": "COUNTEREXAMPLE_FOUND",
+        "check_Reachability_PRWA_02_addAgent(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x1b0322f048da4bfb862ac19152d0faf1e79b504e"
+      ]
+    },
+    {
+      "variant_id": "V03_WeakFreezeAuth",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 445.9,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_setAddressFrozen()": "Success"
+      },
+      "halmos_elapsed_ms": 881.2,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_setAddressFrozen(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc29d4c1ea21"
+      ]
+    },
+    {
+      "variant_id": "V04_UnprotectedMint",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 444.6,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_mint()": "Success"
+      },
+      "halmos_elapsed_ms": 897.2,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_mint(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc29d4c1ea21"
+      ]
+    },
+    {
+      "variant_id": "V05_AgentCanSetIdentityRegistry",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 446.4,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_setIdentityRegistry()": "Success"
+      },
+      "halmos_elapsed_ms": 879.1,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_setIdentityRegistry(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0xffffffffffffffffffffffffffffffff5555fffa"
+      ]
+    },
+    {
+      "variant_id": "V06_UnprotectedSetCompliance",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 447.6,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_setCompliance()": "Success"
+      },
+      "halmos_elapsed_ms": 847.0,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_setCompliance(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc295441eb69"
+      ]
+    },
+    {
+      "variant_id": "V07_UnprotectedBindIdentityRegistry",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 445.6,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_bindIdentityRegistry()": "Success"
+      },
+      "halmos_elapsed_ms": 875.4,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_bindIdentityRegistry(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0xaaaa0005"
+      ]
+    },
+    {
+      "variant_id": "V08_UnprotectedAddTrustedIssuer",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 444.5,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_addTrustedIssuer()": "Success"
+      },
+      "halmos_elapsed_ms": 865.1,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_addTrustedIssuer(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x03"
+      ]
+    },
+    {
+      "variant_id": "V09_PublicRecoveryAddress",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 444.1,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_recoveryAddress()": "Success"
+      },
+      "halmos_elapsed_ms": 977.8,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_recoveryAddress(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc29d4c1ea21"
+      ]
+    },
+    {
+      "variant_id": "V10_RecoveryMissingIdentityCheck",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 444.0,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_recoveryAddress()": "Success"
+      },
+      "halmos_elapsed_ms": 886.1,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_recoveryAddress(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0xfffffffffffffffffffffffffffff7fffffdeeee"
+      ]
+    },
+    {
+      "variant_id": "V11_UnprotectedRegisterIdentity",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 443.0,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_registerIdentity()": "Success"
+      },
+      "halmos_elapsed_ms": 896.5,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_registerIdentity(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc29d4c1ea21"
+      ]
+    },
+    {
+      "variant_id": "V12_UnprotectedModifyStoredIdentity",
+      "is_vulnerable": true,
+      "forge_elapsed_ms": 446.6,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_Exploit_PRWA_01_modifyStoredIdentity()": "Success"
+      },
+      "halmos_elapsed_ms": 889.3,
+      "halmos_counterexamples_found": 1,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {
+        "check_Reachability_PRWA_01_modifyStoredIdentity(address)": "COUNTEREXAMPLE_FOUND"
+      },
+      "halmos_counterexample_addresses": [
+        "0x8056c7a41efd53c153d68b7c229dcc295441eb68"
+      ]
+    },
+    {
+      "variant_id": "C01_InlineRoleGuardsControl",
+      "is_vulnerable": false,
+      "forge_elapsed_ms": 442.1,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_CannotUnauthorizedForcedTransfer()": "Success"
+      },
+      "halmos_elapsed_ms": 770.9,
+      "halmos_counterexamples_found": 0,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {},
+      "halmos_counterexample_addresses": []
+    },
+    {
+      "variant_id": "C02_OwnerEmergencyPauseControl",
+      "is_vulnerable": false,
+      "forge_elapsed_ms": 442.5,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_CannotUnauthorizedForcedTransfer()": "Success"
+      },
+      "halmos_elapsed_ms": 773.4,
+      "halmos_counterexamples_found": 0,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {},
+      "halmos_counterexample_addresses": []
+    },
+    {
+      "variant_id": "C03_StrictSuperAdminRegistryControl",
+      "is_vulnerable": false,
+      "forge_elapsed_ms": 447.9,
+      "forge_passed": 1,
+      "forge_failed": 0,
+      "forge_tests": {
+        "test_CannotUnauthorizedForcedTransfer()": "Success"
+      },
+      "halmos_elapsed_ms": 767.6,
+      "halmos_counterexamples_found": 0,
+      "halmos_safe_passed": 0,
+      "halmos_checks": {},
+      "halmos_counterexample_addresses": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/V08_UnprotectedAddTrustedIssuer.sol
++++ b/V08_UnprotectedAddTrustedIssuer_patched.sol
+@@ -129,7 +129,7 @@
+      * @notice Registers a new Trusted Issuer authorized to issue identity claims.
+      * @dev Only callable by the Owner of the TrustedIssuersRegistry.
+      */
+-    function addTrustedIssuer(address _trustedIssuer, uint256[] calldata _claimTopics) external {
++    function addTrustedIssuer(address _trustedIssuer, uint256[] calldata _claimTopics) external onlyOwner {
+         require(_trustedIssuer != address(0), "TrustedIssuersRegistry: invalid address");
+         require(!_trustedIssuers[_trustedIssuer], "TrustedIssuersRegistry: already trusted");
+         _trustedIssuers[_trustedIssuer] = true;

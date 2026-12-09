@@ -1,0 +1,13 @@
+--- a/contracts/token/Token.sol
++++ b/contracts/token/Token.sol
+@@ -299,6 +299,10 @@
+         address _newWallet,
+         address _investorOnchainID
+     ) external override onlyAgent returns (bool) {
++        require(
++            address(_tokenIdentityRegistry.identity(_lostWallet)) == _investorOnchainID,
++            "investor ONCHAINID does not match lost wallet"
++        );
+         require(balanceOf(_lostWallet) != 0, "no tokens to recover");
+         IIdentity _onchainID = IIdentity(_investorOnchainID);
+         bytes32 _key = keccak256(abi.encode(_newWallet));

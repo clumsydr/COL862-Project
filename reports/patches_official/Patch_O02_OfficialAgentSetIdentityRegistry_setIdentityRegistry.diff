@@ -1,0 +1,11 @@
+--- a/contracts/token/Token.sol
++++ b/contracts/token/Token.sol
+@@ -509,7 +509,7 @@
+     /**
+      *  @dev See {IToken-setIdentityRegistry}.
+      */
+-    function setIdentityRegistry(address _identityRegistry) public override onlyOwnerOrAgent {
++    function setIdentityRegistry(address _identityRegistry) public override onlyOwner {
+         _tokenIdentityRegistry = IIdentityRegistry(_identityRegistry);
+         emit IdentityRegistryAdded(_identityRegistry);
+     }

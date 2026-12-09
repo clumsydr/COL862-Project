@@ -1,0 +1,11 @@
+--- a/V01_PublicForcedTransfer.sol
++++ b/V01_PublicForcedTransfer_patched.sol
+@@ -539,7 +539,7 @@
+         address _from,
+         address _to,
+         uint256 _amount
+-    ) public returns (bool) {
++    ) public onlyAgent returns (bool) {
+         require(_balances[_from] >= _amount, "TREXToken: insufficient balance");
+         require(identityRegistry.isVerified(_to), "TREXToken: recipient is not verified");
+ 

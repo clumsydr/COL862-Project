@@ -1,0 +1,11 @@
+--- a/V06_UnprotectedSetCompliance.sol
++++ b/V06_UnprotectedSetCompliance_patched.sol
+@@ -477,7 +477,7 @@
+      * @notice Updates the ModularCompliance contract enforcing transfer rules.
+      * @dev High-risk governance operation: must ONLY be callable by the Token Owner.
+      */
+-    function setCompliance(address _compliance) external {
++    function setCompliance(address _compliance) external onlyOwner {
+         require(_compliance != address(0), "TREXToken: invalid Compliance");
+         compliance = ModularCompliance(_compliance);
+         emit ComplianceAdded(_compliance);

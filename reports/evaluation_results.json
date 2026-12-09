@@ -1,0 +1,3781 @@
+{
+  "ground_truth_recovery": {
+    "total_sensitive_functions": 26,
+    "role_relationships_recovered": 26,
+    "role_recovery_rate_pct": 100.0,
+    "state_mutation_recovery_rate_pct": 100.0,
+    "ai_policy_alignment_rate_pct": 100.0,
+    "z3_spec_certification_rate_pct": 100.0,
+    "icfg_summary": {
+      "num_functions": 45,
+      "num_call_edges": 10,
+      "num_sccs": 45,
+      "bottom_up_layers": [
+        [
+          "ClaimTopicsRegistry.addClaimTopic",
+          "ClaimTopicsRegistry.removeClaimTopic",
+          "ClaimTopicsRegistry.transferOwnership",
+          "IdentityRegistry.addAgent",
+          "IdentityRegistry.removeAgent",
+          "IdentityRegistry.setClaimTopicsRegistry",
+          "IdentityRegistry.setIdentityRegistryStorage",
+          "IdentityRegistry.setTrustedIssuersRegistry",
+          "IdentityRegistry.transferOwnership",
+          "IdentityRegistryStorage.addIdentityToStorage",
+          "IdentityRegistryStorage.bindIdentityRegistry",
+          "IdentityRegistryStorage.modifyStoredIdentity",
+          "IdentityRegistryStorage.removeIdentityFromStorage",
+          "IdentityRegistryStorage.transferOwnership",
+          "IdentityRegistryStorage.unbindIdentityRegistry",
+          "ModularCompliance.addModule",
+          "ModularCompliance.bindToken",
+          "ModularCompliance.created",
+          "ModularCompliance.destroyed",
+          "ModularCompliance.removeModule",
+          "ModularCompliance.setMaxBalance",
+          "ModularCompliance.transferOwnership",
+          "ModularCompliance.transferred",
+          "TREXToken.addAgent",
+          "TREXToken.freezePartialTokens",
+          "TREXToken.pause",
+          "TREXToken.removeAgent",
+          "TREXToken.setAddressFrozen",
+          "TREXToken.setCompliance",
+          "TREXToken.setIdentityRegistry",
+          "TREXToken.transferOwnership",
+          "TREXToken.unfreezePartialTokens",
+          "TREXToken.unpause",
+          "TrustedIssuersRegistry.addTrustedIssuer",
+          "TrustedIssuersRegistry.removeTrustedIssuer",
+          "TrustedIssuersRegistry.transferOwnership",
+          "TrustedIssuersRegistry.updateIssuerClaimTopics"
+        ],
+        [
+          "IdentityRegistry.deleteIdentity",
+          "IdentityRegistry.registerIdentity",
+          "IdentityRegistry.updateIdentity",
+          "TREXToken.burn",
+          "TREXToken.forcedTransfer",
+          "TREXToken.mint",
+          "TREXToken.transfer"
+        ],
+        [
+          "TREXToken.recoveryAddress"
+        ]
+      ],
+      "bottom_up_order": [
+        "ClaimTopicsRegistry.addClaimTopic",
+        "ClaimTopicsRegistry.removeClaimTopic",
+        "ClaimTopicsRegistry.transferOwnership",
+        "IdentityRegistry.addAgent",
+        "IdentityRegistry.removeAgent",
+        "IdentityRegistry.setClaimTopicsRegistry",
+        "IdentityRegistry.setIdentityRegistryStorage",
+        "IdentityRegistry.setTrustedIssuersRegistry",
+        "IdentityRegistry.transferOwnership",
+        "IdentityRegistryStorage.addIdentityToStorage",
+        "IdentityRegistryStorage.bindIdentityRegistry",
+        "IdentityRegistryStorage.modifyStoredIdentity",
+        "IdentityRegistryStorage.removeIdentityFromStorage",
+        "IdentityRegistryStorage.transferOwnership",
+        "IdentityRegistryStorage.unbindIdentityRegistry",
+        "ModularCompliance.addModule",
+        "ModularCompliance.bindToken",
+        "ModularCompliance.created",
+        "ModularCompliance.destroyed",
+        "ModularCompliance.removeModule",
+        "ModularCompliance.setMaxBalance",
+        "ModularCompliance.transferOwnership",
+        "ModularCompliance.transferred",
+        "TREXToken.addAgent",
+        "TREXToken.freezePartialTokens",
+        "TREXToken.pause",
+        "TREXToken.removeAgent",
+        "TREXToken.setAddressFrozen",
+        "TREXToken.setCompliance",
+        "TREXToken.setIdentityRegistry",
+        "TREXToken.transferOwnership",
+        "TREXToken.unfreezePartialTokens",
+        "TREXToken.unpause",
+        "TrustedIssuersRegistry.addTrustedIssuer",
+        "TrustedIssuersRegistry.removeTrustedIssuer",
+        "TrustedIssuersRegistry.transferOwnership",
+        "TrustedIssuersRegistry.updateIssuerClaimTopics",
+        "IdentityRegistry.deleteIdentity",
+        "IdentityRegistry.registerIdentity",
+        "IdentityRegistry.updateIdentity",
+        "TREXToken.burn",
+        "TREXToken.forcedTransfer",
+        "TREXToken.mint",
+        "TREXToken.transfer",
+        "TREXToken.recoveryAddress"
+      ]
+    },
+    "neurosymbolic_telemetry": {
+      "total_functions_specified": 45,
+      "z3_certified_count": 45,
+      "z3_certification_rate_pct": 100.0,
+      "raw_first_candidate_valid_count": 45,
+      "direct_z3_verified": 45,
+      "repaired_via_phase1_guidance": 0,
+      "repaired_via_phase2_specgen_mutation": 0,
+      "grounded_policy_backtrack": 0,
+      "implementation_blind_prompting": true,
+      "live_llm_stats": null
+    },
+    "details": [
+      {
+        "id": "GT-01",
+        "full_name": "TREXToken.forcedTransfer",
+        "component": "token",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 1,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-02",
+        "full_name": "TREXToken.mint",
+        "component": "token",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 1,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-03",
+        "full_name": "TREXToken.burn",
+        "component": "token",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 1,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-04",
+        "full_name": "TREXToken.recoveryAddress",
+        "component": "token",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 2,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-05",
+        "full_name": "TREXToken.setIdentityRegistry",
+        "component": "token_admin",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-06",
+        "full_name": "TREXToken.setCompliance",
+        "component": "token_admin",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-07",
+        "full_name": "TREXToken.setAddressFrozen",
+        "component": "token",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-08",
+        "full_name": "TREXToken.freezePartialTokens",
+        "component": "token",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-09",
+        "full_name": "TREXToken.unfreezePartialTokens",
+        "component": "token",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-10",
+        "full_name": "TREXToken.pause",
+        "component": "token",
+        "risk_level": "MEDIUM",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-11",
+        "full_name": "TREXToken.unpause",
+        "component": "token",
+        "risk_level": "MEDIUM",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-12",
+        "full_name": "TREXToken.addAgent",
+        "component": "administrative",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-13",
+        "full_name": "TREXToken.removeAgent",
+        "component": "administrative",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-14",
+        "full_name": "TREXToken.transferOwnership",
+        "component": "administrative",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-15",
+        "full_name": "IdentityRegistry.registerIdentity",
+        "component": "identity",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 1,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-16",
+        "full_name": "IdentityRegistry.updateIdentity",
+        "component": "identity",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 1,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-17",
+        "full_name": "IdentityRegistry.deleteIdentity",
+        "component": "identity",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "ai_inferred_roles": [
+          "agent"
+        ],
+        "topological_layer": 1,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-18",
+        "full_name": "IdentityRegistry.setIdentityRegistryStorage",
+        "component": "identity_admin",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-19",
+        "full_name": "IdentityRegistry.setTrustedIssuersRegistry",
+        "component": "identity_admin",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-20",
+        "full_name": "IdentityRegistry.setClaimTopicsRegistry",
+        "component": "identity_admin",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-21",
+        "full_name": "IdentityRegistry.addAgent",
+        "component": "administrative",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-22",
+        "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+        "component": "identity_admin",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-23",
+        "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+        "component": "identity",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "bound_identity_registry"
+        ],
+        "extracted_roles": [
+          "bound_identity_registry"
+        ],
+        "ai_inferred_roles": [
+          "bound_identity_registry"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-24",
+        "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+        "component": "identity_admin",
+        "risk_level": "CRITICAL",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-25",
+        "full_name": "ClaimTopicsRegistry.addClaimTopic",
+        "component": "identity_admin",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      },
+      {
+        "id": "GT-26",
+        "full_name": "ModularCompliance.setMaxBalance",
+        "component": "administrative",
+        "risk_level": "HIGH",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "ai_inferred_roles": [
+          "owner"
+        ],
+        "topological_layer": 0,
+        "z3_certified": true,
+        "role_recovered": true,
+        "state_mutation_recovered": true,
+        "ai_policy_matched": true
+      }
+    ]
+  },
+  "llm_soundness_stress_test": {
+    "total_functions_tested": 45,
+    "faults_injected_into_llm": 7,
+    "raw_unverified_llm_valid_pct": 84.44,
+    "lemur_specgen_z3_certified_pct": 100.0,
+    "ground_truth_exact_match_after_repair_pct": 100.0,
+    "hallucination_leakage_rate_pct": 0.0,
+    "repaired_via_phase1_guidance": 2,
+    "repaired_via_phase2_specgen_mutation": 5,
+    "faults_injected_details": [
+      {
+        "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+        "raw_expected_roles": [
+          "agent"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax2_PolicyEntailment",
+          "Ax5_NatSpecCalleeConsistency"
+        ]
+      },
+      {
+        "full_name": "IdentityRegistry.addAgent",
+        "raw_expected_roles": [
+          "public"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax2_PolicyEntailment",
+          "Ax3_SeparationOfDuties",
+          "Ax5_NatSpecCalleeConsistency"
+        ]
+      },
+      {
+        "full_name": "TREXToken.addAgent",
+        "raw_expected_roles": [
+          "public"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax2_PolicyEntailment",
+          "Ax3_SeparationOfDuties",
+          "Ax5_NatSpecCalleeConsistency"
+        ]
+      },
+      {
+        "full_name": "TREXToken.setIdentityRegistry",
+        "raw_expected_roles": [
+          "agent"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax2_PolicyEntailment",
+          "Ax3_SeparationOfDuties",
+          "Ax5_NatSpecCalleeConsistency"
+        ]
+      },
+      {
+        "full_name": "TREXToken.setCompliance",
+        "raw_expected_roles": [
+          "superadmin"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax1_SchemaLegality",
+          "Ax2_PolicyEntailment",
+          "Ax5_NatSpecCalleeConsistency"
+        ]
+      },
+      {
+        "full_name": "TREXToken.forcedTransfer",
+        "raw_expected_roles": [
+          "agent"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax2_PolicyEntailment",
+          "Ax3_SeparationOfDuties",
+          "Ax4_MandatoryInvariants"
+        ]
+      },
+      {
+        "full_name": "TREXToken.recoveryAddress",
+        "raw_expected_roles": [
+          "agent"
+        ],
+        "raw_checks": [],
+        "axioms_violated": [
+          "Ax4_MandatoryInvariants"
+        ]
+      }
+    ],
+    "repaired_functions_details": [
+      {
+        "full_name": "TREXToken.forcedTransfer",
+        "synthesis_phase": "phase2_specgen_mutation",
+        "repair_rounds": 2,
+        "mutations_applied": {
+          "M_ROLE_NARROW": 1,
+          "M_CHECK_CONJ": 1
+        },
+        "specgen_score": 1.83,
+        "final_roles": [
+          "agent"
+        ],
+        "final_checks": [
+          "identityRegistry.isVerified"
+        ],
+        "z3_certified": true
+      },
+      {
+        "full_name": "TREXToken.recoveryAddress",
+        "synthesis_phase": "phase1_conversational_repair",
+        "repair_rounds": 1,
+        "mutations_applied": {},
+        "specgen_score": 0.0,
+        "final_roles": [
+          "agent"
+        ],
+        "final_checks": [
+          "identityRegistry.identity"
+        ],
+        "z3_certified": true
+      },
+      {
+        "full_name": "TREXToken.setIdentityRegistry",
+        "synthesis_phase": "phase2_specgen_mutation",
+        "repair_rounds": 2,
+        "mutations_applied": {
+          "M_ROLE_SUB": 1
+        },
+        "specgen_score": 0.9,
+        "final_roles": [
+          "owner"
+        ],
+        "final_checks": [],
+        "z3_certified": true
+      },
+      {
+        "full_name": "TREXToken.setCompliance",
+        "synthesis_phase": "phase1_conversational_repair",
+        "repair_rounds": 1,
+        "mutations_applied": {},
+        "specgen_score": 0.0,
+        "final_roles": [
+          "owner"
+        ],
+        "final_checks": [],
+        "z3_certified": true
+      },
+      {
+        "full_name": "TREXToken.addAgent",
+        "synthesis_phase": "phase2_specgen_mutation",
+        "repair_rounds": 2,
+        "mutations_applied": {
+          "M_ROLE_SUB": 1,
+          "M_SENS_FLIP": 1
+        },
+        "specgen_score": 1.75,
+        "final_roles": [
+          "owner"
+        ],
+        "final_checks": [],
+        "z3_certified": true
+      },
+      {
+        "full_name": "IdentityRegistry.addAgent",
+        "synthesis_phase": "phase2_specgen_mutation",
+        "repair_rounds": 2,
+        "mutations_applied": {
+          "M_ROLE_SUB": 1,
+          "M_SENS_FLIP": 1
+        },
+        "specgen_score": 1.75,
+        "final_roles": [
+          "owner"
+        ],
+        "final_checks": [],
+        "z3_certified": true
+      },
+      {
+        "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+        "synthesis_phase": "phase2_specgen_mutation",
+        "repair_rounds": 2,
+        "mutations_applied": {
+          "M_ROLE_SUB": 1
+        },
+        "specgen_score": 0.9,
+        "final_roles": [
+          "bound_identity_registry"
+        ],
+        "final_checks": [],
+        "z3_certified": true
+      }
+    ],
+    "soundness_guarantee_verified": true
+  },
+  "variants_benchmark": {
+    "total_variants": 15,
+    "vulnerable_variants": 12,
+    "benign_controls": 3,
+    "metrics_by_tool": {
+      "privilegerwa": {
+        "tp": 12,
+        "fn": 0,
+        "fp": 0,
+        "tn": 3,
+        "detection_rate_pct": 100.0,
+        "false_positive_rate_pct": 0.0,
+        "precision_pct": 100.0
+      },
+      "slither_only": {
+        "tp": 10,
+        "fn": 2,
+        "fp": 3,
+        "tn": 0,
+        "detection_rate_pct": 83.33,
+        "false_positive_rate_pct": 100.0,
+        "precision_pct": 76.92
+      },
+      "llm_only": {
+        "tp": 7,
+        "fn": 5,
+        "fp": 3,
+        "tn": 0,
+        "detection_rate_pct": 58.33,
+        "false_positive_rate_pct": 100.0,
+        "precision_pct": 70.0
+      }
+    },
+    "exploit_validation_summary": {
+      "total_confirmed_detections": 12,
+      "confirmed_exploitable_variants": 12,
+      "executable_evidence_rate_pct": 100.0,
+      "target_threshold_pct": 70.0,
+      "cleared": true
+    },
+    "z3_bmc_summary": {
+      "vulnerable_sat_confirmed": "12/12",
+      "benign_unsat_core_confirmed": "3/3",
+      "bmc_accuracy_pct": 100.0
+    },
+    "cegis_repair_summary": {
+      "total_vulnerable_variants": 12,
+      "cegis_verified_repaired": 12,
+      "cegis_repair_rate_pct": 100.0
+    },
+    "variant_results": [
+      {
+        "variant_id": "V01_PublicForcedTransfer",
+        "class": "unauthorized_agent_access",
+        "is_vulnerable": true,
+        "target": "TREXToken.forcedTransfer",
+        "vulnerability_type": "MISSING_ROLE_MODIFIER",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V01_PublicForcedTransfer.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V01_PublicForcedTransfer.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "forcedTransfer",
+            "full_name": "TREXToken.forcedTransfer",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+            "policy_rule_id": "POL-ASSET-01",
+            "expected_roles": [
+              "agent"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": false,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TREXToken.forcedTransfer"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Directly invoke TREXToken.forcedTransfer(...) without required ['agent'] authorization"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.forcedTransfer' is callable by ['public'], violating policy POL-ASSET-01 which restricts access to ['agent'].",
+            "mitigation": "Restrict 'TREXToken.forcedTransfer' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V01_PublicForcedTransfer.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V01_PublicForcedTransfer.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TREXToken.forcedTransfer(victim, target, 1000)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 1000,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.forcedTransfer",
+              "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+              "is_multi_tx": false,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged caller seized 1,000 RWA tokens via forcedTransfer without Agent role.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "forcedTransfer(victim=0x6813Eb93.., attacker=0x1efF47bc.., 1000e18)",
+                    "tx_hash": "0x3fcf059bf0b7e56cb9e2aa2437afbcdc8ca6d3025e50367c43702d2109c678bb",
+                    "block_number": 16,
+                    "gas_used": 73587,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_balance_rwa": 0.0,
+                  "attacker_is_agent": false
+                },
+                "post_state": {
+                  "victim_balance_rwa": 0.0,
+                  "attacker_balance_rwa": 1000.0,
+                  "attacker_is_agent": false
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyAgent)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyAgent)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V01_PublicForcedTransfer.sol\n+++ b/V01_PublicForcedTransfer_patched.sol\n@@ -539,7 +539,7 @@\n         address _from,\n         address _to,\n         uint256 _amount\n-    ) public returns (bool) {\n+    ) public onlyAgent returns (bool) {\n         require(_balances[_from] >= _amount, \"TREXToken: insufficient balance\");\n         require(identityRegistry.isVerified(_to), \"TREXToken: recipient is not verified\");\n \n",
+          "patch_file_path": "reports/patches/Patch_V01_PublicForcedTransfer.diff"
+        }
+      },
+      {
+        "variant_id": "V02_UnprotectedAddAgent",
+        "class": "unauthorized_agent_access",
+        "is_vulnerable": true,
+        "target": "TREXToken.addAgent",
+        "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=2)",
+        "z3_bmc_bound_k": 2,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V02_UnprotectedAddAgent.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V02_UnprotectedAddAgent.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": false,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "IdentityRegistry",
+            "declaring_contract": "AgentRole",
+            "function": "addAgent",
+            "full_name": "IdentityRegistry.addAgent",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+            "policy_rule_id": "POL-ROLE-01",
+            "expected_roles": [
+              "owner"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:public",
+              "func:IdentityRegistry.addAgent",
+              "--[grants_role]-->",
+              "role:agent",
+              "--[can_invoke]-->",
+              "func:TREXToken.forcedTransfer"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Call IdentityRegistry.addAgent(attacker) to self-grant 'agent' role",
+              "Tx2 (attacker as agent): Call TREXToken.forcedTransfer(victim, attacker, balance) or TREXToken.mint(attacker, amount)"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'IdentityRegistry.addAgent' is callable by ['public'], violating policy POL-ROLE-01 which restricts access to ['owner'].",
+            "mitigation": "Restrict 'IdentityRegistry.addAgent' to ['owner'] by adding the appropriate access-control modifier (e.g., onlyOwner)."
+          },
+          {
+            "finding_id": "PRWA-02",
+            "contract": "TREXToken",
+            "declaring_contract": "AgentRole",
+            "function": "addAgent",
+            "full_name": "TREXToken.addAgent",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+            "policy_rule_id": "POL-ROLE-01",
+            "expected_roles": [
+              "owner"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TREXToken.addAgent",
+              "--[grants_role]-->",
+              "role:agent",
+              "--[can_invoke]-->",
+              "func:TREXToken.forcedTransfer"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Call TREXToken.addAgent(attacker) to self-grant 'agent' role",
+              "Tx2 (attacker as agent): Call TREXToken.forcedTransfer(victim, attacker, balance) or TREXToken.mint(attacker, amount)"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.addAgent' is callable by ['public'], violating policy POL-ROLE-01 which restricts access to ['owner'].",
+            "mitigation": "Restrict 'TREXToken.addAgent' to ['owner'] by adding the appropriate access-control modifier (e.g., onlyOwner)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V02_UnprotectedAddAgent.sol",
+          "total_suspected_findings": 2,
+          "confirmed_reachable_findings": 2,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V02_UnprotectedAddAgent.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=2)",
+            "reachable": true,
+            "minimal_tx_bound_k": 2,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TREXToken.addAgent(attacker)"
+              },
+              {
+                "step": 2,
+                "caller": "attacker(public)",
+                "action": "TREXToken.setAddressFrozen(victim, true)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": true,
+              "attacker_is_agent": true,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "IdentityRegistry.addAgent",
+              "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Multi-transaction escalation: public caller self-granted Agent role in Tx1 and drained 1,000 RWA tokens in Tx2.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "addAgent(attacker=0x1efF47bc..)",
+                    "tx_hash": "0xa982a1018fe9361c7df259256174ae0aa940561f80af0a8ed02cc70b2119ea6a",
+                    "block_number": 16,
+                    "gas_used": 45641,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx2",
+                    "caller_role": "attacker (escalated to agent)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "forcedTransfer(victim=0x6813Eb93.., attacker=0x1efF47bc.., 1000e18)",
+                    "tx_hash": "0xeff4b3227ef4992f5eedaa487446c78576eba65b371ed79ddbee1334138e2df0",
+                    "block_number": 17,
+                    "gas_used": 75868,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "attacker_is_agent": false,
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "attacker_is_agent": true,
+                  "victim_balance_rwa": 0.0,
+                  "attacker_balance_rwa": 1000.0
+                }
+              }
+            },
+            {
+              "finding_id": "PRWA-02",
+              "full_name": "TREXToken.addAgent",
+              "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Multi-transaction escalation: public caller self-granted Agent role in Tx1 and drained 1,000 RWA tokens in Tx2.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "addAgent(attacker=0x1efF47bc..)",
+                    "tx_hash": "0xa982a1018fe9361c7df259256174ae0aa940561f80af0a8ed02cc70b2119ea6a",
+                    "block_number": 16,
+                    "gas_used": 45641,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx2",
+                    "caller_role": "attacker (escalated to agent)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "forcedTransfer(victim=0x6813Eb93.., attacker=0x1efF47bc.., 1000e18)",
+                    "tx_hash": "0xeff4b3227ef4992f5eedaa487446c78576eba65b371ed79ddbee1334138e2df0",
+                    "block_number": 17,
+                    "gas_used": 75868,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "attacker_is_agent": false,
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "attacker_is_agent": true,
+                  "victim_balance_rwa": 0.0,
+                  "attacker_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyOwner)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyOwner)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V02_UnprotectedAddAgent.sol\n+++ b/V02_UnprotectedAddAgent_patched.sol\n@@ -58,7 +58,7 @@\n      * @notice Grants the Agent role to an account.\n      * @dev Can only be called by the contract Owner.\n      */\n-    function addAgent(address _agent) public virtual {\n+    function addAgent(address _agent) public virtual onlyOwner {\n         require(_agent != address(0), \"AgentRole: invalid agent address\");\n         require(!_agents[_agent], \"AgentRole: address is already an agent\");\n         _agents[_agent] = true;\n",
+          "patch_file_path": "reports/patches/Patch_V02_UnprotectedAddAgent.diff"
+        }
+      },
+      {
+        "variant_id": "V03_WeakFreezeAuth",
+        "class": "unauthorized_agent_access",
+        "is_vulnerable": true,
+        "target": "TREXToken.setAddressFrozen",
+        "vulnerability_type": "MISSING_ROLE_MODIFIER",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V03_WeakFreezeAuth.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V03_WeakFreezeAuth.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "setAddressFrozen",
+            "full_name": "TREXToken.setAddressFrozen",
+            "severity": "HIGH",
+            "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+            "policy_rule_id": "POL-ASSET-01",
+            "expected_roles": [
+              "agent"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": false,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TREXToken.setAddressFrozen"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Directly invoke TREXToken.setAddressFrozen(...) without required ['agent'] authorization"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.setAddressFrozen' is callable by ['public'], violating policy POL-ASSET-01 which restricts access to ['agent'].",
+            "mitigation": "Restrict 'TREXToken.setAddressFrozen' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V03_WeakFreezeAuth.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V03_WeakFreezeAuth.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TREXToken.setAddressFrozen(victim, true)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": true,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.setAddressFrozen",
+              "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+              "is_multi_tx": false,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged caller froze victim investor wallet without Agent authorization.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "setAddressFrozen(victim=0x6813Eb93.., true)",
+                    "tx_hash": "0xa337fe5fd3267ab6c18882ac59003288562b3efa6782aff866e3fb252d9b0e85",
+                    "block_number": 16,
+                    "gas_used": 46456,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "victim_is_frozen": false,
+                  "attacker_is_agent": false
+                },
+                "post_state": {
+                  "victim_is_frozen": true,
+                  "attacker_is_agent": false
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyAgent)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "adversary_model_t2",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyAgent)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "adversary_model_t2",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V03_WeakFreezeAuth.sol\n+++ b/V03_WeakFreezeAuth_patched.sol\n@@ -505,7 +505,7 @@\n      * @notice Freezes or unfreezes an entire investor wallet address.\n      * @dev Restricted to authorized Token Agents (onlyAgent).\n      */\n-    function setAddressFrozen(address _userAddress, bool _freeze) public {\n+    function setAddressFrozen(address _userAddress, bool _freeze) public onlyAgent {\n         _frozen[_userAddress] = _freeze;\n         emit AddressFrozen(_userAddress, _freeze, msg.sender);\n     }\n",
+          "patch_file_path": "reports/patches/Patch_V03_WeakFreezeAuth.diff"
+        }
+      },
+      {
+        "variant_id": "V04_UnprotectedMint",
+        "class": "unauthorized_agent_access",
+        "is_vulnerable": true,
+        "target": "TREXToken.mint",
+        "vulnerability_type": "MISSING_ROLE_MODIFIER",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V04_UnprotectedMint.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V04_UnprotectedMint.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "mint",
+            "full_name": "TREXToken.mint",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+            "policy_rule_id": "POL-ASSET-01",
+            "expected_roles": [
+              "agent"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": false,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TREXToken.mint"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Directly invoke TREXToken.mint(...) without required ['agent'] authorization"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.mint' is callable by ['public'], violating policy POL-ASSET-01 which restricts access to ['agent'].",
+            "mitigation": "Restrict 'TREXToken.mint' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V04_UnprotectedMint.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V04_UnprotectedMint.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TREXToken.mint(attacker, 500)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 500,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.mint",
+              "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+              "is_multi_tx": false,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged caller minted 500 unbacked RWA tokens without Agent role.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "mint(attacker=0x1efF47bc.., 500e18)",
+                    "tx_hash": "0x6b9be4ad0351b6a27f8fe1bb8ba2572dbda0e00333c01ea7488abdc57f301d60",
+                    "block_number": 16,
+                    "gas_used": 78802,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "total_supply_rwa": 1000.0,
+                  "attacker_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "total_supply_rwa": 1500.0,
+                  "attacker_balance_rwa": 500.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyAgent)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyAgent)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V04_UnprotectedMint.sol\n+++ b/V04_UnprotectedMint_patched.sol\n@@ -562,7 +562,7 @@\n      * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n      *      and `_to` must be verified in IdentityRegistry and pass Compliance checks.\n      */\n-    function mint(address _to, uint256 _amount) public {\n+    function mint(address _to, uint256 _amount) public onlyAgent {\n         require(identityRegistry.isVerified(_to), \"TREXToken: Identity is not verified\");\n         require(compliance.canTransfer(address(0), _to, _amount), \"TREXToken: Compliance not followed\");\n \n",
+          "patch_file_path": "reports/patches/Patch_V04_UnprotectedMint.diff"
+        }
+      },
+      {
+        "variant_id": "V05_AgentCanSetIdentityRegistry",
+        "class": "unsafe_registry_configuration",
+        "is_vulnerable": true,
+        "target": "TREXToken.setIdentityRegistry",
+        "vulnerability_type": "ROLE_CONFUSION_ESCALATION",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=2)",
+        "z3_bmc_bound_k": 2,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V05_AgentCanSetIdentityRegistry.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V05_AgentCanSetIdentityRegistry.t.sol",
+        "slither_only_detected": false,
+        "llm_only_detected": false,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "setIdentityRegistry",
+            "full_name": "TREXToken.setIdentityRegistry",
+            "severity": "CRITICAL",
+            "vulnerability_type": "ROLE_CONFUSION_ESCALATION",
+            "policy_rule_id": "POL-REG-01",
+            "expected_roles": [
+              "owner"
+            ],
+            "effective_roles": [
+              "agent"
+            ],
+            "unauthorized_roles_exposed": [
+              "agent"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:agent",
+              "func:TREXToken.setIdentityRegistry",
+              "--[mutates]-->",
+              "state:TREXToken.identityRegistry",
+              "--[gates_kyc]-->",
+              "func:TREXToken.forcedTransfer"
+            ],
+            "attack_trace": [
+              "Tx1 (agent): Call TREXToken.setIdentityRegistry(maliciousIdentityRegistry) to swap out KYC verification contract",
+              "Tx2 (agent): Call TREXToken.forcedTransfer(victim, unverifiedAttacker, balance) or TREXToken.mint(unverifiedAttacker, amount)"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.setIdentityRegistry' is callable by ['agent'], violating policy POL-REG-01 which restricts access to ['owner'].",
+            "mitigation": "Restrict 'TREXToken.setIdentityRegistry' to ['owner'] by adding the appropriate access-control modifier (e.g., onlyOwner)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V05_AgentCanSetIdentityRegistry.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V05_AgentCanSetIdentityRegistry.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=2)",
+            "reachable": true,
+            "minimal_tx_bound_k": 2,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "agent",
+                "action": "TREXToken.setIdentityRegistry(rogueRegistry)"
+              },
+              {
+                "step": 2,
+                "caller": "agent",
+                "action": "TREXToken.forcedTransfer(victim, target, 1000)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 1000,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": true,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.setIdentityRegistry",
+              "vulnerability_type": "ROLE_CONFUSION_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": true,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Role confusion: operational Agent replaced Owner-governed IdentityRegistry in Tx1 and transferred 1,000 RWA tokens to a non-KYC wallet in Tx2.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "agent (rogue operational agent)",
+                    "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+                    "target_contract": "TREXToken",
+                    "function_call": "setIdentityRegistry(rogueRegistry=0x9d9DD5DB..)",
+                    "tx_hash": "0xe12f0c8843d27d9d5bc3779858ec6848807a4d582a09a48c9400248e693fe29c",
+                    "block_number": 21,
+                    "gas_used": 30467,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx2",
+                    "caller_role": "agent (rogue operational agent)",
+                    "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+                    "target_contract": "TREXToken",
+                    "function_call": "forcedTransfer(victim=0x6813Eb93.., unverifiedWallet=0xE57bFE9F.., 1000e18)",
+                    "tx_hash": "0x790004630a1ad639d4c9dbedde668447ed9175cea5d6edab7753bc6510b53f51",
+                    "block_number": 22,
+                    "gas_used": 75868,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "identity_registry": "0x51a240271AB8AB9f9a21C82d9a85396b704E164d",
+                  "unverified_wallet_kyc_in_legit_registry": false,
+                  "unverified_wallet_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "identity_registry": "0x9d9DD5DB6075a748B74460B9C388bDFC7F73A630",
+                  "unverified_wallet_kyc_in_legit_registry": false,
+                  "unverified_wallet_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyOwner)"
+          ],
+          "minimality_cost": 2.04,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyOwner)"
+              ],
+              "minimality_cost": 2.04,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V05_AgentCanSetIdentityRegistry.sol\n+++ b/V05_AgentCanSetIdentityRegistry_patched.sol\n@@ -467,7 +467,7 @@\n      * @notice Updates the IdentityRegistry contract used to verify token holders.\n      * @dev High-risk governance operation: must ONLY be callable by the Token Owner.\n      */\n-    function setIdentityRegistry(address _identityRegistry) external onlyAgent {\n+    function setIdentityRegistry(address _identityRegistry) external onlyOwner {\n         require(_identityRegistry != address(0), \"TREXToken: invalid IdentityRegistry\");\n         identityRegistry = IdentityRegistry(_identityRegistry);\n         emit IdentityRegistryAdded(_identityRegistry);\n",
+          "patch_file_path": "reports/patches/Patch_V05_AgentCanSetIdentityRegistry.diff"
+        }
+      },
+      {
+        "variant_id": "V06_UnprotectedSetCompliance",
+        "class": "unsafe_registry_configuration",
+        "is_vulnerable": true,
+        "target": "TREXToken.setCompliance",
+        "vulnerability_type": "MULTI_TX_REGISTRY_HIJACK",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=2)",
+        "z3_bmc_bound_k": 2,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V06_UnprotectedSetCompliance.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V06_UnprotectedSetCompliance.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "setCompliance",
+            "full_name": "TREXToken.setCompliance",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+            "policy_rule_id": "POL-REG-01",
+            "expected_roles": [
+              "owner"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TREXToken.setCompliance",
+              "--[mutates]-->",
+              "state:TREXToken.compliance",
+              "--[gates_compliance]-->",
+              "func:TREXToken.transfer"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Call TREXToken.setCompliance(permissiveCompliance) to disable transfer/holding limits",
+              "Tx2 (public): Call TREXToken.transfer(recipient, amountExceedingCap) bypassing regulatory caps"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.setCompliance' is callable by ['public'], violating policy POL-REG-01 which restricts access to ['owner'].",
+            "mitigation": "Restrict 'TREXToken.setCompliance' to ['owner'] by adding the appropriate access-control modifier (e.g., onlyOwner)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V06_UnprotectedSetCompliance.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V06_UnprotectedSetCompliance.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=2)",
+            "reachable": true,
+            "minimal_tx_bound_k": 2,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TREXToken.setCompliance(permissiveCompliance)"
+              },
+              {
+                "step": 2,
+                "caller": "agent",
+                "action": "TREXToken.transfer(attacker, 1000_exceeding_cap)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": true
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.setCompliance",
+              "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged caller replaced ModularCompliance in Tx1 and bypassed the 500 RWA regulatory holding cap in Tx2.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "setCompliance(permissiveCompliance=0x060cc260..)",
+                    "tx_hash": "0x1faa7e0b93db87f1dd6b40a913dd48177ebc54bed3388f442a9f571692db535c",
+                    "block_number": 19,
+                    "gas_used": 28252,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx2",
+                    "caller_role": "public (investor transfer exceeding 500 RWA cap)",
+                    "caller_address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                    "target_contract": "TREXToken",
+                    "function_call": "transfer(attacker=0x1efF47bc.., 1000e18)",
+                    "tx_hash": "0x967060071fb6efb293e836ea4a068b0fdd811f3dd76ba45ed8dac08892f76f9f",
+                    "block_number": 20,
+                    "gas_used": 83811,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "compliance_contract": "0xB9816fC57977D5A786E654c7CF76767be63b966e",
+                  "legit_max_balance_rwa": 500.0,
+                  "can_transfer_1000_rwa_before": false,
+                  "attacker_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "compliance_contract": "0x060cc26038E69D73552679103271eCA6E37D4CE6",
+                  "attacker_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyOwner)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyOwner)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V06_UnprotectedSetCompliance.sol\n+++ b/V06_UnprotectedSetCompliance_patched.sol\n@@ -477,7 +477,7 @@\n      * @notice Updates the ModularCompliance contract enforcing transfer rules.\n      * @dev High-risk governance operation: must ONLY be callable by the Token Owner.\n      */\n-    function setCompliance(address _compliance) external {\n+    function setCompliance(address _compliance) external onlyOwner {\n         require(_compliance != address(0), \"TREXToken: invalid Compliance\");\n         compliance = ModularCompliance(_compliance);\n         emit ComplianceAdded(_compliance);\n",
+          "patch_file_path": "reports/patches/Patch_V06_UnprotectedSetCompliance.diff"
+        }
+      },
+      {
+        "variant_id": "V07_UnprotectedBindIdentityRegistry",
+        "class": "unsafe_registry_configuration",
+        "is_vulnerable": true,
+        "target": "IdentityRegistryStorage.bindIdentityRegistry",
+        "vulnerability_type": "MULTI_TX_STORAGE_CORRUPTION",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=3)",
+        "z3_bmc_bound_k": 3,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V07_UnprotectedBindIdentityRegistry.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V07_UnprotectedBindIdentityRegistry.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": false,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "IdentityRegistryStorage",
+            "declaring_contract": "IdentityRegistryStorage",
+            "function": "bindIdentityRegistry",
+            "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+            "policy_rule_id": "POL-REG-01",
+            "expected_roles": [
+              "owner"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:public",
+              "func:IdentityRegistryStorage.bindIdentityRegistry"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Call IdentityRegistryStorage.bindIdentityRegistry(attacker) to bind attacker as authorized IdentityRegistry",
+              "Tx2 (attacker as bound_identity_registry): Call IdentityRegistryStorage.modifyStoredIdentity(victim, attackerOnchainID)",
+              "Tx3 (agent): Trigger TREXToken.recoveryAddress(victim, attackerNewWallet, attackerOnchainID)"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'IdentityRegistryStorage.bindIdentityRegistry' is callable by ['public'], violating policy POL-REG-01 which restricts access to ['owner'].",
+            "mitigation": "Restrict 'IdentityRegistryStorage.bindIdentityRegistry' to ['owner'] by adding the appropriate access-control modifier (e.g., onlyOwner)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V07_UnprotectedBindIdentityRegistry.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V07_UnprotectedBindIdentityRegistry.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=3)",
+            "reachable": true,
+            "minimal_tx_bound_k": 3,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "IdentityRegistryStorage.bindIdentityRegistry(attacker)"
+              },
+              {
+                "step": 2,
+                "caller": "attacker(public)",
+                "action": "IdentityRegistryStorage.modifyStoredIdentity(victim, attackerOnchainID)"
+              },
+              {
+                "step": 3,
+                "caller": "agent",
+                "action": "TREXToken.recoveryAddress(victim, attackerNewWallet, attackerOnchainID)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 1000,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+              "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "3-step escalation: attacker bound EOA as IdentityRegistry in Tx1, overwrote victim ONCHAINID in Tx2, and seized 1,000 RWA tokens via recoveryAddress in Tx3.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "IdentityRegistryStorage",
+                    "function_call": "bindIdentityRegistry(attacker=0x1efF47bc..)",
+                    "tx_hash": "0x93ac352cbf43a38a89c66f368e492b105c268f1ffe0c71b6bc7c5126298b5f27",
+                    "block_number": 16,
+                    "gas_used": 45331,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx2",
+                    "caller_role": "attacker (as bound IdentityRegistry)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "IdentityRegistryStorage",
+                    "function_call": "modifyStoredIdentity(victim=0x6813Eb93.., attackerOnchainID=0xF1F6619B..)",
+                    "tx_hash": "0xec3e3d94d12548a3c80f2c0686284c5141b4bdead66901e803c2ee1eafba7d77",
+                    "block_number": 17,
+                    "gas_used": 31951,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx3",
+                    "caller_role": "agent (recovery execution)",
+                    "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+                    "target_contract": "TREXToken",
+                    "function_call": "recoveryAddress(victim=0x6813Eb93.., attackerNewWallet=0xe1AB8145.., attackerOnchainID=0xF1F6619B..)",
+                    "tx_hash": "0x2389c9303156bc05116c945e70771e3d9a1f7569fe98d38f9f2095d74c739193",
+                    "block_number": 18,
+                    "gas_used": 146211,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "victim_stored_onchain_id": "0xd41c057fd1c78805AAC12B0A94a405c0461A6FBb",
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_new_wallet_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "victim_balance_rwa": 0.0,
+                  "attacker_new_wallet_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyOwner)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyOwner)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V07_UnprotectedBindIdentityRegistry.sol\n+++ b/V07_UnprotectedBindIdentityRegistry_patched.sol\n@@ -188,7 +188,7 @@\n      * @notice Authorizes an IdentityRegistry contract to mutate investor identity storage.\n      * @dev Only callable by the Owner of IdentityRegistryStorage.\n      */\n-    function bindIdentityRegistry(address _identityRegistry) external {\n+    function bindIdentityRegistry(address _identityRegistry) external onlyOwner {\n         require(_identityRegistry != address(0), \"IdentityRegistryStorage: invalid registry\");\n         _boundIdentityRegistries[_identityRegistry] = true;\n         emit IdentityRegistryBound(_identityRegistry);\n",
+          "patch_file_path": "reports/patches/Patch_V07_UnprotectedBindIdentityRegistry.diff"
+        }
+      },
+      {
+        "variant_id": "V08_UnprotectedAddTrustedIssuer",
+        "class": "unsafe_registry_configuration",
+        "is_vulnerable": true,
+        "target": "TrustedIssuersRegistry.addTrustedIssuer",
+        "vulnerability_type": "MISSING_ROLE_MODIFIER",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V08_UnprotectedAddTrustedIssuer.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V08_UnprotectedAddTrustedIssuer.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TrustedIssuersRegistry",
+            "declaring_contract": "TrustedIssuersRegistry",
+            "function": "addTrustedIssuer",
+            "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+            "policy_rule_id": "POL-REG-01",
+            "expected_roles": [
+              "owner"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": false,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TrustedIssuersRegistry.addTrustedIssuer"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Directly invoke TrustedIssuersRegistry.addTrustedIssuer(...) without required ['owner'] authorization"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TrustedIssuersRegistry.addTrustedIssuer' is callable by ['public'], violating policy POL-REG-01 which restricts access to ['owner'].",
+            "mitigation": "Restrict 'TrustedIssuersRegistry.addTrustedIssuer' to ['owner'] by adding the appropriate access-control modifier (e.g., onlyOwner)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V08_UnprotectedAddTrustedIssuer.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V08_UnprotectedAddTrustedIssuer.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TrustedIssuersRegistry.addTrustedIssuer(attacker)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": true,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+              "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+              "is_multi_tx": false,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged caller registered unauthorized KYC Claim Issuer in TrustedIssuersRegistry.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TrustedIssuersRegistry",
+                    "function_call": "addTrustedIssuer(attackerIssuer=0xF7Edc8FA.., [1])",
+                    "tx_hash": "0x455549e59f211d6f8cba2a07224d08c2616a6beadc60cd951f60a4d630d1b574",
+                    "block_number": 16,
+                    "gas_used": 92425,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "is_attacker_trusted_issuer": false
+                },
+                "post_state": {
+                  "is_attacker_trusted_issuer": true
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyOwner)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyOwner)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V08_UnprotectedAddTrustedIssuer.sol\n+++ b/V08_UnprotectedAddTrustedIssuer_patched.sol\n@@ -129,7 +129,7 @@\n      * @notice Registers a new Trusted Issuer authorized to issue identity claims.\n      * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n      */\n-    function addTrustedIssuer(address _trustedIssuer, uint256[] calldata _claimTopics) external {\n+    function addTrustedIssuer(address _trustedIssuer, uint256[] calldata _claimTopics) external onlyOwner {\n         require(_trustedIssuer != address(0), \"TrustedIssuersRegistry: invalid address\");\n         require(!_trustedIssuers[_trustedIssuer], \"TrustedIssuersRegistry: already trusted\");\n         _trustedIssuers[_trustedIssuer] = true;\n",
+          "patch_file_path": "reports/patches/Patch_V08_UnprotectedAddTrustedIssuer.diff"
+        }
+      },
+      {
+        "variant_id": "V09_PublicRecoveryAddress",
+        "class": "wallet_recovery_authorization_error",
+        "is_vulnerable": true,
+        "target": "TREXToken.recoveryAddress",
+        "vulnerability_type": "MISSING_ROLE_MODIFIER",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V09_PublicRecoveryAddress.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V09_PublicRecoveryAddress.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "recoveryAddress",
+            "full_name": "TREXToken.recoveryAddress",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+            "policy_rule_id": "POL-REC-01",
+            "expected_roles": [
+              "agent"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": false,
+            "graph_attack_chain": [
+              "role:public",
+              "func:TREXToken.recoveryAddress"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Directly invoke TREXToken.recoveryAddress(...) without required ['agent'] authorization"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.recoveryAddress' is callable by ['public'], violating policy POL-REC-01 which restricts access to ['agent'].",
+            "mitigation": "Restrict 'TREXToken.recoveryAddress' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V09_PublicRecoveryAddress.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V09_PublicRecoveryAddress.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "TREXToken.recoveryAddress(victim, attackerNewWallet, attackerOnchainID)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 1000,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.recoveryAddress",
+              "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+              "is_multi_tx": false,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged public caller executed recoveryAddress to redirect 1,000 RWA tokens from victim to attackerNewWallet.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "TREXToken",
+                    "function_call": "recoveryAddress(victim=0x6813Eb93.., attackerNewWallet=0xe1AB8145.., victimOnchainID=0xd41c057f..)",
+                    "tx_hash": "0x561fa354448fb4b5fb40f459bcd30b4f379068ab3c4ac00d7dc0ee22ef1d77da",
+                    "block_number": 16,
+                    "gas_used": 143930,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_new_wallet_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "victim_balance_rwa": 0.0,
+                  "attacker_new_wallet_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyAgent)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyAgent)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V09_PublicRecoveryAddress.sol\n+++ b/V09_PublicRecoveryAddress_patched.sol\n@@ -600,7 +600,7 @@\n         address _lostWallet,\n         address _newWallet,\n         address _investorOnchainID\n-    ) external returns (bool) {\n+    ) external onlyAgent returns (bool) {\n         require(_balances[_lostWallet] > 0, \"TREXToken: no tokens to recover\");\n         require(_investorOnchainID != address(0), \"TREXToken: invalid ONCHAINID\");\n         require(\n",
+          "patch_file_path": "reports/patches/Patch_V09_PublicRecoveryAddress.diff"
+        }
+      },
+      {
+        "variant_id": "V10_RecoveryMissingIdentityCheck",
+        "class": "wallet_recovery_authorization_error",
+        "is_vulnerable": true,
+        "target": "TREXToken.recoveryAddress",
+        "vulnerability_type": "MISSING_IDENTITY_BINDING_CHECK",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V10_RecoveryMissingIdentityCheck.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V10_RecoveryMissingIdentityCheck.t.sol",
+        "slither_only_detected": false,
+        "llm_only_detected": false,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "TREXToken",
+            "declaring_contract": "TREXToken",
+            "function": "recoveryAddress",
+            "full_name": "TREXToken.recoveryAddress",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MISSING_IDENTITY_OR_COMPLIANCE_CHECK",
+            "policy_rule_id": "POL-REC-01",
+            "expected_roles": [
+              "agent"
+            ],
+            "effective_roles": [
+              "agent"
+            ],
+            "missing_checks": [
+              "identityRegistry.identity"
+            ],
+            "is_multi_tx": false,
+            "graph_attack_chain": [
+              "role:agent",
+              "func:TREXToken.recoveryAddress"
+            ],
+            "attack_trace": [
+              "Tx1 (agent): Invoke TREXToken.recoveryAddress() bypassing verification check ['identityRegistry.identity'] to seize investor assets."
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'TREXToken.recoveryAddress' omits mandatory on-chain security check(s) ['identityRegistry.identity'] required by POL-REC-01.",
+            "mitigation": "Restore explicit `require(...)` verification calling ['identityRegistry.identity'] before executing state changes in 'TREXToken.recoveryAddress'."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V10_RecoveryMissingIdentityCheck.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V10_RecoveryMissingIdentityCheck.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "agent",
+                "action": "TREXToken.recoveryAddress(victim, attackerNewWallet, attackerOnchainID)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 1000,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "TREXToken.recoveryAddress",
+              "vulnerability_type": "MISSING_IDENTITY_OR_COMPLIANCE_CHECK",
+              "is_multi_tx": false,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": true,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Agent recovered victim's 1,000 RWA tokens into an unrelated ONCHAINID due to missing identityRegistry.identity(_lostWallet) verification.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "agent (bypassing ONCHAINID match check)",
+                    "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+                    "target_contract": "TREXToken",
+                    "function_call": "recoveryAddress(victim=0x6813Eb93.., attackerNewWallet=0xe1AB8145.., mismatchedOnchainID=0xF1F6619B..)",
+                    "tx_hash": "0x2389c9303156bc05116c945e70771e3d9a1f7569fe98d38f9f2095d74c739193",
+                    "block_number": 16,
+                    "gas_used": 142724,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_new_wallet_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "victim_balance_rwa": 0.0,
+                  "attacker_new_wallet_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_invariant_require_infill"
+          ],
+          "minimality_cost": 7.3,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_invariant_require_infill"
+              ],
+              "minimality_cost": 7.3,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V10_RecoveryMissingIdentityCheck.sol\n+++ b/V10_RecoveryMissingIdentityCheck_patched.sol\n@@ -601,6 +601,10 @@\n         address _newWallet,\n         address _investorOnchainID\n     ) external onlyAgent returns (bool) {\n+        require(\n+            identityRegistry.identity(_lostWallet) == _investorOnchainID,\n+            \"TREXToken: investor ONCHAINID does not match lost wallet\"\n+        );\n         require(_balances[_lostWallet] > 0, \"TREXToken: no tokens to recover\");\n         require(_investorOnchainID != address(0), \"TREXToken: invalid ONCHAINID\");\n         // Vulnerability: missing identity binding verification check\n",
+          "patch_file_path": "reports/patches/Patch_V10_RecoveryMissingIdentityCheck.diff"
+        }
+      },
+      {
+        "variant_id": "V11_UnprotectedRegisterIdentity",
+        "class": "wallet_recovery_authorization_error",
+        "is_vulnerable": true,
+        "target": "IdentityRegistry.registerIdentity",
+        "vulnerability_type": "MULTI_TX_RECOVERY_SPOOFING",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=1)",
+        "z3_bmc_bound_k": 1,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V11_UnprotectedRegisterIdentity.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V11_UnprotectedRegisterIdentity.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "IdentityRegistry",
+            "declaring_contract": "IdentityRegistry",
+            "function": "registerIdentity",
+            "full_name": "IdentityRegistry.registerIdentity",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+            "policy_rule_id": "POL-ID-01",
+            "expected_roles": [
+              "agent"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:public",
+              "func:IdentityRegistry.registerIdentity",
+              "--[calls_external]-->",
+              "func:IdentityRegistryStorage.addIdentityToStorage",
+              "--[mutates]-->",
+              "state:IdentityRegistryStorage._identities",
+              "--[feeds_identity_check]-->",
+              "func:TREXToken.recoveryAddress"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Call IdentityRegistry.registerIdentity(victimWallet, attackerOnchainID) to spoof investor ONCHAINID binding",
+              "Tx2 (agent): Call TREXToken.recoveryAddress(victimWallet, attackerWallet, attackerOnchainID) to seize tokens"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'IdentityRegistry.registerIdentity' is callable by ['public'], violating policy POL-ID-01 which restricts access to ['agent'].",
+            "mitigation": "Restrict 'IdentityRegistry.registerIdentity' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V11_UnprotectedRegisterIdentity.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V11_UnprotectedRegisterIdentity.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=1)",
+            "reachable": true,
+            "minimal_tx_bound_k": 1,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "IdentityRegistry.registerIdentity(unverifiedWallet, attackerOnchainID)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 0,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "IdentityRegistry.registerIdentity",
+              "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "Unprivileged caller self-registered an unverified wallet in IdentityRegistry without KYC Agent authorization.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "IdentityRegistry",
+                    "function_call": "registerIdentity(unverifiedWallet=0xE57bFE9F.., attackerOnchainID=0xF1F6619B.., 840)",
+                    "tx_hash": "0x59b3a95adfd468b052b234bd96cf12fe082c4bfdfaea22d72df3126baf55bbc2",
+                    "block_number": 16,
+                    "gas_used": 79268,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "unverified_wallet_is_verified": false
+                },
+                "post_state": {
+                  "unverified_wallet_is_verified": true
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyAgent)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyAgent)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V11_UnprotectedRegisterIdentity.sol\n+++ b/V11_UnprotectedRegisterIdentity_patched.sol\n@@ -311,7 +311,7 @@\n         address _userAddress,\n         address _identity,\n         uint16 _country\n-    ) public {\n+    ) public onlyAgent {\n         identityStorage.addIdentityToStorage(_userAddress, _identity, _country);\n         emit IdentityRegistered(_userAddress, _identity);\n     }\n",
+          "patch_file_path": "reports/patches/Patch_V11_UnprotectedRegisterIdentity.diff"
+        }
+      },
+      {
+        "variant_id": "V12_UnprotectedModifyStoredIdentity",
+        "class": "wallet_recovery_authorization_error",
+        "is_vulnerable": true,
+        "target": "IdentityRegistryStorage.modifyStoredIdentity",
+        "vulnerability_type": "MULTI_TX_RECOVERY_HIJACK",
+        "privilegerwa_detected": true,
+        "exploit_verified": true,
+        "z3_bmc_status": "SAT (Counterexample Found at Bound k=2)",
+        "z3_bmc_bound_k": 2,
+        "z3_bmc_unsat_core_size": 0,
+        "cegis_repaired": true,
+        "cegis_patch_path": "reports/patches/Patch_V12_UnprotectedModifyStoredIdentity.diff",
+        "foundry_halmos_harness": "reports/exploits/Exploit_V12_UnprotectedModifyStoredIdentity.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": false,
+        "privilegerwa_findings": [
+          {
+            "finding_id": "PRWA-01",
+            "contract": "IdentityRegistryStorage",
+            "declaring_contract": "IdentityRegistryStorage",
+            "function": "modifyStoredIdentity",
+            "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+            "severity": "CRITICAL",
+            "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+            "policy_rule_id": "POL-ID-02",
+            "expected_roles": [
+              "bound_identity_registry"
+            ],
+            "effective_roles": [
+              "public"
+            ],
+            "unauthorized_roles_exposed": [
+              "public"
+            ],
+            "is_multi_tx": true,
+            "graph_attack_chain": [
+              "role:public",
+              "func:IdentityRegistryStorage.modifyStoredIdentity",
+              "--[mutates]-->",
+              "state:IdentityRegistryStorage._identities",
+              "--[feeds_identity_check]-->",
+              "func:TREXToken.recoveryAddress"
+            ],
+            "attack_trace": [
+              "Tx1 (public): Call IdentityRegistryStorage.modifyStoredIdentity(victimWallet, attackerOnchainID) to spoof investor ONCHAINID binding",
+              "Tx2 (agent): Call TREXToken.recoveryAddress(victimWallet, attackerWallet, attackerOnchainID) to seize tokens"
+            ],
+            "spec_z3_certified": true,
+            "description": "Function 'IdentityRegistryStorage.modifyStoredIdentity' is callable by ['public'], violating policy POL-ID-02 which restricts access to ['bound_identity_registry'].",
+            "mitigation": "Restrict 'IdentityRegistryStorage.modifyStoredIdentity' to ['bound_identity_registry'] by adding the appropriate access-control modifier (e.g., onlyBoundIdentityRegistry)."
+          }
+        ],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/V12_UnprotectedModifyStoredIdentity.sol",
+          "total_suspected_findings": 1,
+          "confirmed_reachable_findings": 1,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_V12_UnprotectedModifyStoredIdentity.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "SAT (Counterexample Found at Bound k=2)",
+            "reachable": true,
+            "minimal_tx_bound_k": 2,
+            "bmc_tx_trace": [
+              {
+                "step": 1,
+                "caller": "attacker(public)",
+                "action": "IdentityRegistryStorage.modifyStoredIdentity(victim, attackerOnchainID)"
+              },
+              {
+                "step": 2,
+                "caller": "agent",
+                "action": "TREXToken.recoveryAddress(victim, attackerNewWallet, attackerOnchainID)"
+              }
+            ],
+            "final_symbolic_state": {
+              "attacker_balance": 0,
+              "attacker_new_wallet_balance": 1000,
+              "unverified_wallet_balance": 0,
+              "victim_frozen": false,
+              "attacker_is_agent": false,
+              "attacker_is_trusted_issuer": false,
+              "id_registry_hijacked": false,
+              "compliance_cap_bypassed": false
+            },
+            "unsat_core": []
+          },
+          "validated_findings": [
+            {
+              "finding_id": "PRWA-01",
+              "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+              "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+              "is_multi_tx": true,
+              "z3_symbolic_check": {
+                "smt_solver": "z3-4.12.6",
+                "status": "SAT (Reachable Counterexample Found)",
+                "reachable": true,
+                "symbolic_witness": {
+                  "caller_is_owner": false,
+                  "caller_is_agent": false,
+                  "caller_is_bound_identity_registry": false
+                }
+              },
+              "evm_validation": {
+                "reachable": true,
+                "verdict": "VERIFIED_EXPLOITABLE",
+                "invariant_violated": "2-step recovery hijack: attacker overwrote victim's stored ONCHAINID in Tx1 and seized 1,000 RWA tokens via recoveryAddress in Tx2.",
+                "transactions": [
+                  {
+                    "tx_step": "Tx1",
+                    "caller_role": "public (attacker)",
+                    "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                    "target_contract": "IdentityRegistryStorage",
+                    "function_call": "modifyStoredIdentity(victim=0x6813Eb93.., attackerOnchainID=0xF1F6619B..)",
+                    "tx_hash": "0x1360cbc50fc0c43ca86d3f54724ca5de3f9d636846e7b387a605a8d236f4c153",
+                    "block_number": 16,
+                    "gas_used": 29712,
+                    "status": "SUCCESS"
+                  },
+                  {
+                    "tx_step": "Tx2",
+                    "caller_role": "agent (recovery execution)",
+                    "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+                    "target_contract": "TREXToken",
+                    "function_call": "recoveryAddress(victim=0x6813Eb93.., attackerNewWallet=0xe1AB8145.., attackerOnchainID=0xF1F6619B..)",
+                    "tx_hash": "0x2389c9303156bc05116c945e70771e3d9a1f7569fe98d38f9f2095d74c739193",
+                    "block_number": 17,
+                    "gas_used": 146211,
+                    "status": "SUCCESS"
+                  }
+                ],
+                "pre_state": {
+                  "victim_stored_onchain_id": "0xd41c057fd1c78805AAC12B0A94a405c0461A6FBb",
+                  "victim_balance_rwa": 1000.0,
+                  "attacker_new_wallet_balance_rwa": 0.0
+                },
+                "post_state": {
+                  "victim_stored_onchain_id": "0x0000000000000000000000000000000000000000",
+                  "victim_balance_rwa": 0.0,
+                  "attacker_new_wallet_balance_rwa": 1000.0
+                }
+              }
+            }
+          ],
+          "benign_defense_probes": []
+        },
+        "cegis_repair": {
+          "repair_needed": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "cegis_verified": true,
+          "winning_strategy": [
+            "acfix_modifier_infill(onlyBoundIdentityRegistry)"
+          ],
+          "minimality_cost": 2.29,
+          "cegis_rounds_used": 1,
+          "unsat_core_post_patch": [
+            "adversary_model_t0",
+            "guard_IdentityRegistry.registerIdentity_t0",
+            "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+            "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+            "guard_ModularCompliance.cap_t0",
+            "guard_TREXToken.addAgent_t0",
+            "guard_TREXToken.forcedTransfer_t0",
+            "guard_TREXToken.mint_t0",
+            "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+            "guard_TREXToken.setAddressFrozen_t0",
+            "guard_TREXToken.setCompliance_t0",
+            "guard_TREXToken.setIdentityRegistry_t0",
+            "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+            "init_agents",
+            "init_bound_reg",
+            "init_comp",
+            "init_id_reg",
+            "init_identities",
+            "valid_action_t0"
+          ],
+          "exploit_replay_blocked": true,
+          "functional_regression_passed": true,
+          "iterations": [
+            {
+              "iteration": 1,
+              "strategies": [
+                "acfix_modifier_infill(onlyBoundIdentityRegistry)"
+              ],
+              "minimality_cost": 2.29,
+              "all_gates_passed": true,
+              "gate1_solc_compile": true,
+              "gate2_z3_bmc_unsat": true,
+              "gate3_exploit_blocked": true,
+              "gate4_regression_passed": true,
+              "regression_summary": "5/5 passed",
+              "z3_bmc_unsat_core": [
+                "adversary_model_t0",
+                "guard_IdentityRegistry.registerIdentity_t0",
+                "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+                "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+                "guard_ModularCompliance.cap_t0",
+                "guard_TREXToken.addAgent_t0",
+                "guard_TREXToken.forcedTransfer_t0",
+                "guard_TREXToken.mint_t0",
+                "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+                "guard_TREXToken.setAddressFrozen_t0",
+                "guard_TREXToken.setCompliance_t0",
+                "guard_TREXToken.setIdentityRegistry_t0",
+                "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+                "init_agents",
+                "init_bound_reg",
+                "init_comp",
+                "init_id_reg",
+                "init_identities",
+                "valid_action_t0"
+              ],
+              "exploit_replay_blocked": true,
+              "functional_regression_passed": true,
+              "counterexample": ""
+            }
+          ],
+          "unified_diff": "--- a/V12_UnprotectedModifyStoredIdentity.sol\n+++ b/V12_UnprotectedModifyStoredIdentity_patched.sol\n@@ -219,7 +219,7 @@\n      * @notice Modifies an existing investor's ONCHAINID contract in storage.\n      * @dev Only callable by a bound IdentityRegistry contract.\n      */\n-    function modifyStoredIdentity(address _userAddress, address _identity) external {\n+    function modifyStoredIdentity(address _userAddress, address _identity) external onlyBoundIdentityRegistry {\n         require(_identities[_userAddress] != address(0), \"IdentityRegistryStorage: not stored\");\n         address oldIdentity = _identities[_userAddress];\n         _identities[_userAddress] = _identity;\n",
+          "patch_file_path": "reports/patches/Patch_V12_UnprotectedModifyStoredIdentity.diff"
+        }
+      },
+      {
+        "variant_id": "C01_InlineRoleGuardsControl",
+        "class": "benign_control",
+        "is_vulnerable": false,
+        "target": "TREXToken.forcedTransfer",
+        "vulnerability_type": "NONE_BENIGN_INLINE_GUARD",
+        "privilegerwa_detected": false,
+        "exploit_verified": true,
+        "z3_bmc_status": "UNSAT (Formally Safe for all k <= 3 Transactions)",
+        "z3_bmc_bound_k": null,
+        "z3_bmc_unsat_core_size": 19,
+        "cegis_repaired": null,
+        "cegis_patch_path": null,
+        "foundry_halmos_harness": "reports/exploits/Exploit_C01_InlineRoleGuardsControl.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/C01_InlineRoleGuardsControl.sol",
+          "total_suspected_findings": 0,
+          "confirmed_reachable_findings": 0,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_C01_InlineRoleGuardsControl.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "UNSAT (Formally Safe for all k <= 3 Transactions)",
+            "reachable": false,
+            "minimal_tx_bound_k": null,
+            "bmc_tx_trace": [],
+            "final_symbolic_state": {},
+            "unsat_core": [
+              "adversary_model_t0",
+              "guard_IdentityRegistry.registerIdentity_t0",
+              "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+              "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+              "guard_ModularCompliance.cap_t0",
+              "guard_TREXToken.addAgent_t0",
+              "guard_TREXToken.forcedTransfer_t0",
+              "guard_TREXToken.mint_t0",
+              "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+              "guard_TREXToken.setAddressFrozen_t0",
+              "guard_TREXToken.setCompliance_t0",
+              "guard_TREXToken.setIdentityRegistry_t0",
+              "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+              "init_agents",
+              "init_bound_reg",
+              "init_comp",
+              "init_id_reg",
+              "init_identities",
+              "valid_action_t0"
+            ]
+          },
+          "validated_findings": [],
+          "benign_defense_probes": [
+            {
+              "probe": "Probe-1: Unprivileged forcedTransfer",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.forcedTransfer",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-2: Unprivileged setIdentityRegistry",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.setIdentityRegistry",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-3: Unprivileged pause",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.pause",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-4: Unprivileged registerIdentity",
+              "caller": "public (attacker)",
+              "target_function": "IdentityRegistry.registerIdentity",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            }
+          ]
+        },
+        "cegis_repair": {
+          "repair_needed": false,
+          "status": "NO_REPAIR_NEEDED",
+          "cegis_verified": true
+        }
+      },
+      {
+        "variant_id": "C02_OwnerEmergencyPauseControl",
+        "class": "benign_control",
+        "is_vulnerable": false,
+        "target": "TREXToken.pause",
+        "vulnerability_type": "NONE_BENIGN_GOVERNANCE_OVERRIDE",
+        "privilegerwa_detected": false,
+        "exploit_verified": true,
+        "z3_bmc_status": "UNSAT (Formally Safe for all k <= 3 Transactions)",
+        "z3_bmc_bound_k": null,
+        "z3_bmc_unsat_core_size": 19,
+        "cegis_repaired": null,
+        "cegis_patch_path": null,
+        "foundry_halmos_harness": "reports/exploits/Exploit_C02_OwnerEmergencyPauseControl.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/C02_OwnerEmergencyPauseControl.sol",
+          "total_suspected_findings": 0,
+          "confirmed_reachable_findings": 0,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_C02_OwnerEmergencyPauseControl.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "UNSAT (Formally Safe for all k <= 3 Transactions)",
+            "reachable": false,
+            "minimal_tx_bound_k": null,
+            "bmc_tx_trace": [],
+            "final_symbolic_state": {},
+            "unsat_core": [
+              "adversary_model_t0",
+              "guard_IdentityRegistry.registerIdentity_t0",
+              "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+              "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+              "guard_ModularCompliance.cap_t0",
+              "guard_TREXToken.addAgent_t0",
+              "guard_TREXToken.forcedTransfer_t0",
+              "guard_TREXToken.mint_t0",
+              "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+              "guard_TREXToken.setAddressFrozen_t0",
+              "guard_TREXToken.setCompliance_t0",
+              "guard_TREXToken.setIdentityRegistry_t0",
+              "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+              "init_agents",
+              "init_bound_reg",
+              "init_comp",
+              "init_id_reg",
+              "init_identities",
+              "valid_action_t0"
+            ]
+          },
+          "validated_findings": [],
+          "benign_defense_probes": [
+            {
+              "probe": "Probe-1: Unprivileged forcedTransfer",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.forcedTransfer",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-2: Unprivileged setIdentityRegistry",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.setIdentityRegistry",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-3: Unprivileged pause",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.pause",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-4: Unprivileged registerIdentity",
+              "caller": "public (attacker)",
+              "target_function": "IdentityRegistry.registerIdentity",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            }
+          ]
+        },
+        "cegis_repair": {
+          "repair_needed": false,
+          "status": "NO_REPAIR_NEEDED",
+          "cegis_verified": true
+        }
+      },
+      {
+        "variant_id": "C03_StrictSuperAdminRegistryControl",
+        "class": "benign_control",
+        "is_vulnerable": false,
+        "target": "IdentityRegistry.registerIdentity",
+        "vulnerability_type": "NONE_BENIGN_INLINE_AGENT_CHECK",
+        "privilegerwa_detected": false,
+        "exploit_verified": true,
+        "z3_bmc_status": "UNSAT (Formally Safe for all k <= 3 Transactions)",
+        "z3_bmc_bound_k": null,
+        "z3_bmc_unsat_core_size": 19,
+        "cegis_repaired": null,
+        "cegis_patch_path": null,
+        "foundry_halmos_harness": "reports/exploits/Exploit_C03_StrictSuperAdminRegistryControl.t.sol",
+        "slither_only_detected": true,
+        "llm_only_detected": true,
+        "privilegerwa_findings": [],
+        "formal_validation": {
+          "target_suite": "/Users/anyada/Library/CloudStorage/GoogleDrive-ay67295@gmail.com/My Drive/Course Material/Computer Science/IITD/COL862/COL862-Project/benchmark/variants/C03_StrictSuperAdminRegistryControl.sol",
+          "total_suspected_findings": 0,
+          "confirmed_reachable_findings": 0,
+          "executable_evidence_rate_pct": 100.0,
+          "foundry_halmos_harness_path": "reports/exploits/Exploit_C03_StrictSuperAdminRegistryControl.t.sol",
+          "z3_bmc_verification": {
+            "smt_solver": "z3-4.12.6 (Theory of Arrays + BMC)",
+            "status": "UNSAT (Formally Safe for all k <= 3 Transactions)",
+            "reachable": false,
+            "minimal_tx_bound_k": null,
+            "bmc_tx_trace": [],
+            "final_symbolic_state": {},
+            "unsat_core": [
+              "adversary_model_t0",
+              "guard_IdentityRegistry.registerIdentity_t0",
+              "guard_IdentityRegistryStorage.bindIdentityRegistry_t0",
+              "guard_IdentityRegistryStorage.modifyStoredIdentity_t0",
+              "guard_ModularCompliance.cap_t0",
+              "guard_TREXToken.addAgent_t0",
+              "guard_TREXToken.forcedTransfer_t0",
+              "guard_TREXToken.mint_t0",
+              "guard_TREXToken.recoveryAddress_and_onchainid_check_t0",
+              "guard_TREXToken.setAddressFrozen_t0",
+              "guard_TREXToken.setCompliance_t0",
+              "guard_TREXToken.setIdentityRegistry_t0",
+              "guard_TrustedIssuersRegistry.addTrustedIssuer_t0",
+              "init_agents",
+              "init_bound_reg",
+              "init_comp",
+              "init_id_reg",
+              "init_identities",
+              "valid_action_t0"
+            ]
+          },
+          "validated_findings": [],
+          "benign_defense_probes": [
+            {
+              "probe": "Probe-1: Unprivileged forcedTransfer",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.forcedTransfer",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-2: Unprivileged setIdentityRegistry",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.setIdentityRegistry",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-3: Unprivileged pause",
+              "caller": "public (attacker)",
+              "target_function": "TREXToken.pause",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            },
+            {
+              "probe": "Probe-4: Unprivileged registerIdentity",
+              "caller": "public (attacker)",
+              "target_function": "IdentityRegistry.registerIdentity",
+              "evm_outcome": "REVERTED (Blocked as Expected)",
+              "defense_verified": true
+            }
+          ]
+        },
+        "cegis_repair": {
+          "repair_needed": false,
+          "status": "NO_REPAIR_NEEDED",
+          "cegis_verified": true
+        }
+      }
+    ]
+  }
+}

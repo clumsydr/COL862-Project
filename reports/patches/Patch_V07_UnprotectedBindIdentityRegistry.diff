@@ -1,0 +1,11 @@
+--- a/V07_UnprotectedBindIdentityRegistry.sol
++++ b/V07_UnprotectedBindIdentityRegistry_patched.sol
+@@ -188,7 +188,7 @@
+      * @notice Authorizes an IdentityRegistry contract to mutate investor identity storage.
+      * @dev Only callable by the Owner of IdentityRegistryStorage.
+      */
+-    function bindIdentityRegistry(address _identityRegistry) external {
++    function bindIdentityRegistry(address _identityRegistry) external onlyOwner {
+         require(_identityRegistry != address(0), "IdentityRegistryStorage: invalid registry");
+         _boundIdentityRegistries[_identityRegistry] = true;
+         emit IdentityRegistryBound(_identityRegistry);

@@ -1,0 +1,11 @@
+--- a/V05_AgentCanSetIdentityRegistry.sol
++++ b/V05_AgentCanSetIdentityRegistry_patched.sol
+@@ -467,7 +467,7 @@
+      * @notice Updates the IdentityRegistry contract used to verify token holders.
+      * @dev High-risk governance operation: must ONLY be callable by the Token Owner.
+      */
+-    function setIdentityRegistry(address _identityRegistry) external onlyAgent {
++    function setIdentityRegistry(address _identityRegistry) external onlyOwner {
+         require(_identityRegistry != address(0), "TREXToken: invalid IdentityRegistry");
+         identityRegistry = IdentityRegistry(_identityRegistry);
+         emit IdentityRegistryAdded(_identityRegistry);

@@ -1,0 +1,11 @@
+--- a/contracts/proxy/authority/TREXImplementationAuthority.sol
++++ b/contracts/proxy/authority/TREXImplementationAuthority.sol
+@@ -299,7 +299,7 @@
+     /**
+      *  @dev See {ITREXImplementationAuthority-useTREXVersion}.
+      */
+-    function useTREXVersion(Version calldata _version) public override {
++    function useTREXVersion(Version calldata _version) public override onlyOwner {
+         if (_versionToBytes(_version) == _versionToBytes(_currentVersion)) {
+             revert("version already in use");
+         }

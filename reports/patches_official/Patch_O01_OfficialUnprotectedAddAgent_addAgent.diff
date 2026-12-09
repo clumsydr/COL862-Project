@@ -1,0 +1,11 @@
+--- a/contracts/roles/AgentRoleUpgradeable.sol
++++ b/contracts/roles/AgentRoleUpgradeable.sol
+@@ -80,7 +80,7 @@
+         _;
+     }
+ 
+-    function addAgent(address _agent) public {
++    function addAgent(address _agent) public onlyOwner {
+         require(_agent != address(0), "invalid argument - zero address");
+         _agents.add(_agent);
+         emit AgentAdded(_agent);

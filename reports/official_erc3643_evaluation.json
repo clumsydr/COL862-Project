@@ -1,0 +1,1319 @@
+{
+  "standard_version": "ERC-3643 (T-REX) v4.1.3 (commit b6c5fabf86e733ede017fef754d59eeb8f80e3f4)",
+  "contracts_analyzed": [
+    "ClaimTopicsRegistry",
+    "IdentityRegistry",
+    "IdentityRegistryStorage",
+    "ModularCompliance",
+    "TREXFactory",
+    "TREXGateway",
+    "TREXImplementationAuthority",
+    "Token",
+    "TrustedIssuersRegistry"
+  ],
+  "total_functions_extracted": 109,
+  "icfg_summary": {
+    "num_functions": 109,
+    "num_call_edges": 20,
+    "num_sccs": 109,
+    "bottom_up_layers": [
+      [
+        "ClaimTopicsRegistry.addClaimTopic",
+        "ClaimTopicsRegistry.init",
+        "ClaimTopicsRegistry.removeClaimTopic",
+        "ClaimTopicsRegistry.renounceOwnership",
+        "ClaimTopicsRegistry.transferOwnership",
+        "IdentityRegistry.addAgent",
+        "IdentityRegistry.batchRegisterIdentity",
+        "IdentityRegistry.init",
+        "IdentityRegistry.removeAgent",
+        "IdentityRegistry.renounceOwnership",
+        "IdentityRegistry.setClaimTopicsRegistry",
+        "IdentityRegistry.setIdentityRegistryStorage",
+        "IdentityRegistry.setTrustedIssuersRegistry",
+        "IdentityRegistry.transferOwnership",
+        "IdentityRegistryStorage.addAgent",
+        "IdentityRegistryStorage.addIdentityToStorage",
+        "IdentityRegistryStorage.bindIdentityRegistry",
+        "IdentityRegistryStorage.init",
+        "IdentityRegistryStorage.modifyStoredIdentity",
+        "IdentityRegistryStorage.modifyStoredInvestorCountry",
+        "IdentityRegistryStorage.removeAgent",
+        "IdentityRegistryStorage.removeIdentityFromStorage",
+        "IdentityRegistryStorage.renounceOwnership",
+        "IdentityRegistryStorage.transferOwnership",
+        "IdentityRegistryStorage.unbindIdentityRegistry",
+        "ModularCompliance.addModule",
+        "ModularCompliance.bindToken",
+        "ModularCompliance.callModuleFunction",
+        "ModularCompliance.created",
+        "ModularCompliance.destroyed",
+        "ModularCompliance.init",
+        "ModularCompliance.removeModule",
+        "ModularCompliance.renounceOwnership",
+        "ModularCompliance.transferOwnership",
+        "ModularCompliance.transferred",
+        "ModularCompliance.unbindToken",
+        "TREXFactory.recoverContractOwnership",
+        "TREXFactory.renounceOwnership",
+        "TREXFactory.setIdFactory",
+        "TREXFactory.setImplementationAuthority",
+        "TREXFactory.transferOwnership",
+        "TREXGateway.addAgent",
+        "TREXGateway.addDeployer",
+        "TREXGateway.applyFeeDiscount",
+        "TREXGateway.batchAddDeployer",
+        "TREXGateway.batchApplyFeeDiscount",
+        "TREXGateway.batchDeployTREXSuite",
+        "TREXGateway.batchRemoveDeployer",
+        "TREXGateway.enableDeploymentFee",
+        "TREXGateway.removeAgent",
+        "TREXGateway.removeDeployer",
+        "TREXGateway.renounceOwnership",
+        "TREXGateway.setDeploymentFee",
+        "TREXGateway.setFactory",
+        "TREXGateway.setPublicDeploymentStatus",
+        "TREXGateway.transferFactoryOwnership",
+        "TREXGateway.transferOwnership",
+        "TREXImplementationAuthority.addAndUseTREXVersion",
+        "TREXImplementationAuthority.addTREXVersion",
+        "TREXImplementationAuthority.changeImplementationAuthority",
+        "TREXImplementationAuthority.fetchVersion",
+        "TREXImplementationAuthority.renounceOwnership",
+        "TREXImplementationAuthority.setIAFactory",
+        "TREXImplementationAuthority.setTREXFactory",
+        "TREXImplementationAuthority.transferOwnership",
+        "TREXImplementationAuthority.useTREXVersion",
+        "Token.addAgent",
+        "Token.approve",
+        "Token.batchBurn",
+        "Token.batchForcedTransfer",
+        "Token.batchFreezePartialTokens",
+        "Token.batchMint",
+        "Token.batchSetAddressFrozen",
+        "Token.batchTransfer",
+        "Token.batchUnfreezePartialTokens",
+        "Token.decreaseAllowance",
+        "Token.freezePartialTokens",
+        "Token.increaseAllowance",
+        "Token.init",
+        "Token.pause",
+        "Token.removeAgent",
+        "Token.renounceOwnership",
+        "Token.setAddressFrozen",
+        "Token.setIdentityRegistry",
+        "Token.setName",
+        "Token.setOnchainID",
+        "Token.setSymbol",
+        "Token.transferOwnership",
+        "Token.unfreezePartialTokens",
+        "Token.unpause",
+        "TrustedIssuersRegistry.addTrustedIssuer",
+        "TrustedIssuersRegistry.init",
+        "TrustedIssuersRegistry.removeTrustedIssuer",
+        "TrustedIssuersRegistry.renounceOwnership",
+        "TrustedIssuersRegistry.transferOwnership",
+        "TrustedIssuersRegistry.updateIssuerClaimTopics"
+      ],
+      [
+        "IdentityRegistry.deleteIdentity",
+        "IdentityRegistry.registerIdentity",
+        "IdentityRegistry.updateCountry",
+        "IdentityRegistry.updateIdentity",
+        "TREXFactory.deployTREXSuite",
+        "Token.burn",
+        "Token.forcedTransfer",
+        "Token.mint",
+        "Token.setCompliance",
+        "Token.transfer",
+        "Token.transferFrom"
+      ],
+      [
+        "TREXGateway.deployTREXSuite",
+        "Token.recoveryAddress"
+      ]
+    ],
+    "bottom_up_order": [
+      "ClaimTopicsRegistry.addClaimTopic",
+      "ClaimTopicsRegistry.init",
+      "ClaimTopicsRegistry.removeClaimTopic",
+      "ClaimTopicsRegistry.renounceOwnership",
+      "ClaimTopicsRegistry.transferOwnership",
+      "IdentityRegistry.addAgent",
+      "IdentityRegistry.batchRegisterIdentity",
+      "IdentityRegistry.init",
+      "IdentityRegistry.removeAgent",
+      "IdentityRegistry.renounceOwnership",
+      "IdentityRegistry.setClaimTopicsRegistry",
+      "IdentityRegistry.setIdentityRegistryStorage",
+      "IdentityRegistry.setTrustedIssuersRegistry",
+      "IdentityRegistry.transferOwnership",
+      "IdentityRegistryStorage.addAgent",
+      "IdentityRegistryStorage.addIdentityToStorage",
+      "IdentityRegistryStorage.bindIdentityRegistry",
+      "IdentityRegistryStorage.init",
+      "IdentityRegistryStorage.modifyStoredIdentity",
+      "IdentityRegistryStorage.modifyStoredInvestorCountry",
+      "IdentityRegistryStorage.removeAgent",
+      "IdentityRegistryStorage.removeIdentityFromStorage",
+      "IdentityRegistryStorage.renounceOwnership",
+      "IdentityRegistryStorage.transferOwnership",
+      "IdentityRegistryStorage.unbindIdentityRegistry",
+      "ModularCompliance.addModule",
+      "ModularCompliance.bindToken",
+      "ModularCompliance.callModuleFunction",
+      "ModularCompliance.created",
+      "ModularCompliance.destroyed",
+      "ModularCompliance.init",
+      "ModularCompliance.removeModule",
+      "ModularCompliance.renounceOwnership",
+      "ModularCompliance.transferOwnership",
+      "ModularCompliance.transferred",
+      "ModularCompliance.unbindToken",
+      "TREXFactory.recoverContractOwnership",
+      "TREXFactory.renounceOwnership",
+      "TREXFactory.setIdFactory",
+      "TREXFactory.setImplementationAuthority",
+      "TREXFactory.transferOwnership",
+      "TREXGateway.addAgent",
+      "TREXGateway.addDeployer",
+      "TREXGateway.applyFeeDiscount",
+      "TREXGateway.batchAddDeployer",
+      "TREXGateway.batchApplyFeeDiscount",
+      "TREXGateway.batchDeployTREXSuite",
+      "TREXGateway.batchRemoveDeployer",
+      "TREXGateway.enableDeploymentFee",
+      "TREXGateway.removeAgent",
+      "TREXGateway.removeDeployer",
+      "TREXGateway.renounceOwnership",
+      "TREXGateway.setDeploymentFee",
+      "TREXGateway.setFactory",
+      "TREXGateway.setPublicDeploymentStatus",
+      "TREXGateway.transferFactoryOwnership",
+      "TREXGateway.transferOwnership",
+      "TREXImplementationAuthority.addAndUseTREXVersion",
+      "TREXImplementationAuthority.addTREXVersion",
+      "TREXImplementationAuthority.changeImplementationAuthority",
+      "TREXImplementationAuthority.fetchVersion",
+      "TREXImplementationAuthority.renounceOwnership",
+      "TREXImplementationAuthority.setIAFactory",
+      "TREXImplementationAuthority.setTREXFactory",
+      "TREXImplementationAuthority.transferOwnership",
+      "TREXImplementationAuthority.useTREXVersion",
+      "Token.addAgent",
+      "Token.approve",
+      "Token.batchBurn",
+      "Token.batchForcedTransfer",
+      "Token.batchFreezePartialTokens",
+      "Token.batchMint",
+      "Token.batchSetAddressFrozen",
+      "Token.batchTransfer",
+      "Token.batchUnfreezePartialTokens",
+      "Token.decreaseAllowance",
+      "Token.freezePartialTokens",
+      "Token.increaseAllowance",
+      "Token.init",
+      "Token.pause",
+      "Token.removeAgent",
+      "Token.renounceOwnership",
+      "Token.setAddressFrozen",
+      "Token.setIdentityRegistry",
+      "Token.setName",
+      "Token.setOnchainID",
+      "Token.setSymbol",
+      "Token.transferOwnership",
+      "Token.unfreezePartialTokens",
+      "Token.unpause",
+      "TrustedIssuersRegistry.addTrustedIssuer",
+      "TrustedIssuersRegistry.init",
+      "TrustedIssuersRegistry.removeTrustedIssuer",
+      "TrustedIssuersRegistry.renounceOwnership",
+      "TrustedIssuersRegistry.transferOwnership",
+      "TrustedIssuersRegistry.updateIssuerClaimTopics",
+      "IdentityRegistry.deleteIdentity",
+      "IdentityRegistry.registerIdentity",
+      "IdentityRegistry.updateCountry",
+      "IdentityRegistry.updateIdentity",
+      "TREXFactory.deployTREXSuite",
+      "Token.burn",
+      "Token.forcedTransfer",
+      "Token.mint",
+      "Token.setCompliance",
+      "Token.transfer",
+      "Token.transferFrom",
+      "TREXGateway.deployTREXSuite",
+      "Token.recoveryAddress"
+    ]
+  },
+  "neurosymbolic_telemetry": {
+    "total_functions_specified": 109,
+    "z3_certified_count": 109,
+    "z3_certification_rate_pct": 100.0,
+    "raw_first_candidate_valid_count": 109,
+    "direct_z3_verified": 109,
+    "repaired_via_phase1_guidance": 0,
+    "repaired_via_phase2_specgen_mutation": 0,
+    "grounded_policy_backtrack": 0,
+    "implementation_blind_prompting": true,
+    "live_llm_stats": null
+  },
+  "ground_truth_recovery": {
+    "total_sensitive_functions": 45,
+    "role_relationships_recovered": 45,
+    "role_recovery_rate_pct": 100.0,
+    "z3_spec_certification_rate_pct": 100.0,
+    "privilegerwa_false_positives_on_safe_official_gt": 0,
+    "slither_only_false_positives_on_safe_official_gt": 11,
+    "details": [
+      {
+        "id": "OGT-01",
+        "full_name": "Token.forcedTransfer",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-02",
+        "full_name": "Token.batchForcedTransfer",
+        "component": "token_batch",
+        "auth_mechanism": "transitive:forcedTransfer",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-03",
+        "full_name": "Token.mint",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-04",
+        "full_name": "Token.batchMint",
+        "component": "token_batch",
+        "auth_mechanism": "transitive:mint",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-05",
+        "full_name": "Token.burn",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-06",
+        "full_name": "Token.batchBurn",
+        "component": "token_batch",
+        "auth_mechanism": "transitive:burn",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-07",
+        "full_name": "Token.recoveryAddress",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-08",
+        "full_name": "Token.setAddressFrozen",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-09",
+        "full_name": "Token.batchSetAddressFrozen",
+        "component": "token_batch",
+        "auth_mechanism": "transitive:setAddressFrozen",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-10",
+        "full_name": "Token.freezePartialTokens",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-11",
+        "full_name": "Token.batchFreezePartialTokens",
+        "component": "token_batch",
+        "auth_mechanism": "transitive:freezePartialTokens",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-12",
+        "full_name": "Token.unfreezePartialTokens",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-13",
+        "full_name": "Token.batchUnfreezePartialTokens",
+        "component": "token_batch",
+        "auth_mechanism": "transitive:unfreezePartialTokens",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-14",
+        "full_name": "Token.pause",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-15",
+        "full_name": "Token.unpause",
+        "component": "token",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-16",
+        "full_name": "Token.setIdentityRegistry",
+        "component": "token_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-17",
+        "full_name": "Token.setCompliance",
+        "component": "token_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-18",
+        "full_name": "Token.setOnchainID",
+        "component": "token_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-19",
+        "full_name": "Token.addAgent",
+        "component": "administrative",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-20",
+        "full_name": "Token.removeAgent",
+        "component": "administrative",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-21",
+        "full_name": "Token.transferOwnership",
+        "component": "administrative",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-22",
+        "full_name": "IdentityRegistry.registerIdentity",
+        "component": "identity",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-23",
+        "full_name": "IdentityRegistry.batchRegisterIdentity",
+        "component": "identity_batch",
+        "auth_mechanism": "transitive:registerIdentity",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-24",
+        "full_name": "IdentityRegistry.updateIdentity",
+        "component": "identity",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-25",
+        "full_name": "IdentityRegistry.deleteIdentity",
+        "component": "identity",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-26",
+        "full_name": "IdentityRegistry.setIdentityRegistryStorage",
+        "component": "identity_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-27",
+        "full_name": "IdentityRegistry.setTrustedIssuersRegistry",
+        "component": "identity_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-28",
+        "full_name": "IdentityRegistry.setClaimTopicsRegistry",
+        "component": "identity_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-29",
+        "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+        "component": "identity_admin",
+        "auth_mechanism": "transitive:addAgent",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-30",
+        "full_name": "IdentityRegistryStorage.unbindIdentityRegistry",
+        "component": "identity_admin",
+        "auth_mechanism": "transitive:removeAgent",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-31",
+        "full_name": "IdentityRegistryStorage.addIdentityToStorage",
+        "component": "identity_storage",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-32",
+        "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+        "component": "identity_storage",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-33",
+        "full_name": "IdentityRegistryStorage.removeIdentityFromStorage",
+        "component": "identity_storage",
+        "auth_mechanism": "modifier:onlyAgent",
+        "ground_truth_roles": [
+          "agent"
+        ],
+        "extracted_roles": [
+          "agent"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-34",
+        "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+        "component": "identity_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-35",
+        "full_name": "ClaimTopicsRegistry.addClaimTopic",
+        "component": "identity_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-36",
+        "full_name": "ModularCompliance.bindToken",
+        "component": "compliance_admin",
+        "auth_mechanism": "inline:require",
+        "ground_truth_roles": [
+          "bound_token",
+          "owner"
+        ],
+        "extracted_roles": [
+          "bound_token",
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-37",
+        "full_name": "ModularCompliance.addModule",
+        "component": "compliance_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-38",
+        "full_name": "ModularCompliance.callModuleFunction",
+        "component": "compliance_admin",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-39",
+        "full_name": "TREXImplementationAuthority.addTREXVersion",
+        "component": "proxy_upgrade",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-40",
+        "full_name": "TREXImplementationAuthority.useTREXVersion",
+        "component": "proxy_upgrade",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-41",
+        "full_name": "TREXImplementationAuthority.addAndUseTREXVersion",
+        "component": "proxy_upgrade",
+        "auth_mechanism": "transitive:addTREXVersion",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-42",
+        "full_name": "TREXImplementationAuthority.changeImplementationAuthority",
+        "component": "proxy_upgrade",
+        "auth_mechanism": "inline:Ownable_suite_check",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-43",
+        "full_name": "TREXFactory.deployTREXSuite",
+        "component": "factory",
+        "auth_mechanism": "modifier:onlyOwner",
+        "ground_truth_roles": [
+          "owner"
+        ],
+        "extracted_roles": [
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      },
+      {
+        "id": "OGT-44",
+        "full_name": "TREXGateway.addDeployer",
+        "component": "gateway",
+        "auth_mechanism": "inline:OnlyAdminCall",
+        "ground_truth_roles": [
+          "agent",
+          "owner"
+        ],
+        "extracted_roles": [
+          "agent",
+          "owner"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": true
+      },
+      {
+        "id": "OGT-45",
+        "full_name": "TREXGateway.deployTREXSuite",
+        "component": "gateway",
+        "auth_mechanism": "inline:isDeployer",
+        "ground_truth_roles": [
+          "deployer"
+        ],
+        "extracted_roles": [
+          "deployer"
+        ],
+        "role_recovered": true,
+        "z3_certified": true,
+        "slither_only_false_positive": false
+      }
+    ]
+  },
+  "upstream_unmodified_audit": {
+    "total_findings_flagged": 7,
+    "flagged_functions": [
+      "ClaimTopicsRegistry.init",
+      "IdentityRegistry.init",
+      "IdentityRegistryStorage.init",
+      "ModularCompliance.init",
+      "Token.init",
+      "Token.recoveryAddress",
+      "TrustedIssuersRegistry.init"
+    ],
+    "real_finding_1_recovery_missing_onchainid_binding": {
+      "detected": true,
+      "pyevm_poc": {
+        "reachable": true,
+        "verdict": "VERIFIED_EXPLOITABLE",
+        "invariant_violated": "REAL UPSTREAM ERC-3643 v4.1.3 FINDING: Token.recoveryAddress verified keyHasPurpose(newWallet, 1) on attackerOnchainID but NEVER verified identityRegistry.identity(victim) == _investorOnchainID, allowing a rogue Agent to drain 1,000 real tokens into a completely unrelated ONCHAINID!",
+        "transactions": [
+          {
+            "tx_step": "Tx1",
+            "caller_role": "agent (rogue operational agent)",
+            "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "target_contract": "Token",
+            "function_call": "recoveryAddress(victim=0x6813Eb93.., attackerNewWallet=0xe1AB8145.., attackerOnchainID=0x060cc260..)",
+            "tx_hash": "0xb8dfcd39fc1df28ee302d8990a82a4634c182770d5d46efe850d76b686b93a26",
+            "block_number": 28,
+            "gas_used": 141359,
+            "status": "SUCCESS"
+          }
+        ],
+        "pre_state": {
+          "victim_stored_onchain_id": "0x82c839Fa4a41E158f613EC8A1A84Be3c816D370F",
+          "attacker_onchain_id": "0x060cc26038E69D73552679103271eCA6E37D4CE6",
+          "onchain_ids_match": false,
+          "victim_balance_rwa": 1000.0,
+          "attacker_new_wallet_balance_rwa": 0.0
+        },
+        "post_state": {
+          "victim_balance_rwa": 0.0,
+          "attacker_new_wallet_balance_rwa": 1000.0
+        }
+      },
+      "cegis_patch": {
+        "cegis_verified": true,
+        "status": "CEGIS_VERIFIED_REPAIRED",
+        "target_function": "Token.recoveryAddress",
+        "patched_source_file": "contracts/token/Token.sol",
+        "strategy": "acfix_official_onchainid_binding_infill",
+        "gate1_solc_0817_compile": true,
+        "gate2_slither_violation_eliminated": true,
+        "gate3_pyevm_exploit_reverted": true,
+        "gate4_official_regression_passed": "5/5",
+        "unified_diff": "--- a/contracts/token/Token.sol\n+++ b/contracts/token/Token.sol\n@@ -299,6 +299,10 @@\n         address _newWallet,\n         address _investorOnchainID\n     ) external override onlyAgent returns (bool) {\n+        require(\n+            address(_tokenIdentityRegistry.identity(_lostWallet)) == _investorOnchainID,\n+            \"investor ONCHAINID does not match lost wallet\"\n+        );\n         require(balanceOf(_lostWallet) != 0, \"no tokens to recover\");\n         IIdentity _onchainID = IIdentity(_investorOnchainID);\n         bytes32 _key = keccak256(abi.encode(_newWallet));\n",
+        "patch_file_path": "reports/patches_official/Patch_OfficialERC3643Suite_recoveryAddress.diff"
+      }
+    },
+    "real_finding_2_bare_implementation_init_frontrun": {
+      "detected": true,
+      "pyevm_poc": {
+        "reachable": true,
+        "verdict": "VERIFIED_EXPLOITABLE",
+        "invariant_violated": "Bare official Token implementation omits _disableInitializers(), allowing any caller to call init() and seize owner().",
+        "transactions": [
+          {
+            "tx_step": "Tx1",
+            "caller_role": "public (attacker front-running bare implementation)",
+            "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+            "target_contract": "Token",
+            "function_call": "init(idReg, attackerCompliance, 'Hijacked', 'HJK', 18, attacker)",
+            "tx_hash": "0xb3a6a607d7be5fddd48be94ff1a085a20d99ddc837ef889d643b826194393b7f",
+            "block_number": 31,
+            "gas_used": 222026,
+            "status": "SUCCESS"
+          }
+        ],
+        "pre_state": {
+          "bare_implementation_owner": "0x0000000000000000000000000000000000000000",
+          "attacker": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718"
+        },
+        "post_state": {
+          "bare_implementation_owner": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718"
+        }
+      }
+    }
+  },
+  "official_variants_benchmark": {
+    "total_variants": 5,
+    "privilegerwa_detected": 5,
+    "privilegerwa_tpr_pct": 100.0,
+    "slither_only_detected": 4,
+    "slither_only_tpr_pct": 80.0,
+    "pyevm_exploits_verified": 5,
+    "cegis_verified_repaired": 5,
+    "cegis_repair_rate_pct": 100.0,
+    "variant_results": [
+      {
+        "variant_id": "O01_OfficialUnprotectedAddAgent",
+        "class": "unauthorized_agent_access",
+        "target": "Token.addAgent",
+        "mutated_file": "contracts/roles/AgentRoleUpgradeable.sol",
+        "privilegerwa_detected": true,
+        "slither_only_detected": true,
+        "pyevm_exploit_verified": true,
+        "cegis_repaired": true,
+        "pyevm_poc": {
+          "reachable": true,
+          "verdict": "VERIFIED_EXPLOITABLE",
+          "invariant_violated": "2-Tx escalation on official ERC-3643 AgentRoleUpgradeable: attacker self-granted Agent in Tx1 and drained 1,000 real tokens in Tx2.",
+          "transactions": [
+            {
+              "tx_step": "Tx1",
+              "caller_role": "public (attacker)",
+              "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+              "target_contract": "Token",
+              "function_call": "addAgent(attacker=0x1efF47bc..)",
+              "tx_hash": "0x287e44ca707882d7f913f63dd567b23580f8c4fe958122c3d2b04a1099ac7a6f",
+              "block_number": 28,
+              "gas_used": 45561,
+              "status": "SUCCESS"
+            },
+            {
+              "tx_step": "Tx2",
+              "caller_role": "attacker (escalated to agent)",
+              "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+              "target_contract": "Token",
+              "function_call": "forcedTransfer(victim=0x6813Eb93.., attacker=0x1efF47bc.., 1000e18)",
+              "tx_hash": "0x94e8a3eaa39c607492c81c27b230c646274a26ed985eb0d819b2b68d35331e7c",
+              "block_number": 29,
+              "gas_used": 83730,
+              "status": "SUCCESS"
+            }
+          ],
+          "pre_state": {
+            "attacker_is_agent": false,
+            "victim_balance_rwa": 1000.0,
+            "attacker_balance_rwa": 0.0
+          },
+          "post_state": {
+            "attacker_is_agent": true,
+            "victim_balance_rwa": 0.0,
+            "attacker_balance_rwa": 1000.0
+          }
+        },
+        "cegis_repair": {
+          "cegis_verified": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "target_function": "Token.addAgent",
+          "patched_source_file": "contracts/roles/AgentRoleUpgradeable.sol",
+          "strategy": "acfix_official_modifier_infill(onlyOwner)",
+          "gate1_solc_0817_compile": true,
+          "gate2_slither_violation_eliminated": true,
+          "gate3_pyevm_exploit_reverted": true,
+          "gate4_official_regression_passed": "5/5",
+          "unified_diff": "--- a/contracts/roles/AgentRoleUpgradeable.sol\n+++ b/contracts/roles/AgentRoleUpgradeable.sol\n@@ -80,7 +80,7 @@\n         _;\n     }\n \n-    function addAgent(address _agent) public {\n+    function addAgent(address _agent) public onlyOwner {\n         require(_agent != address(0), \"invalid argument - zero address\");\n         _agents.add(_agent);\n         emit AgentAdded(_agent);\n",
+          "patch_file_path": "reports/patches_official/Patch_O01_OfficialUnprotectedAddAgent_addAgent.diff"
+        }
+      },
+      {
+        "variant_id": "O02_OfficialAgentSetIdentityRegistry",
+        "class": "unsafe_registry_configuration",
+        "target": "Token.setIdentityRegistry",
+        "mutated_file": "contracts/token/Token.sol",
+        "privilegerwa_detected": true,
+        "slither_only_detected": false,
+        "pyevm_exploit_verified": true,
+        "cegis_repaired": true,
+        "pyevm_poc": {
+          "reachable": true,
+          "verdict": "VERIFIED_EXPLOITABLE",
+          "invariant_violated": "Role confusion on official Token.setIdentityRegistry: operational Agent replaced Owner-governed KYC registry in Tx1 and drained 1,000 tokens to non-KYC wallet in Tx2.",
+          "transactions": [
+            {
+              "tx_step": "Tx1",
+              "caller_role": "agent (rogue operational agent)",
+              "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+              "target_contract": "Token",
+              "function_call": "setIdentityRegistry(rogueIR=0x865a3C78..)",
+              "tx_hash": "0x9b04615b6dbbdd771628f8ded47c8d3cbf9a5f51d0cb82622dc712c437dfb8a6",
+              "block_number": 35,
+              "gas_used": 32583,
+              "status": "SUCCESS"
+            },
+            {
+              "tx_step": "Tx2",
+              "caller_role": "agent (rogue operational agent)",
+              "caller_address": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+              "target_contract": "Token",
+              "function_call": "forcedTransfer(victim=0x6813Eb93.., unverifiedWallet=0xE57bFE9F.., 1000e18)",
+              "tx_hash": "0x941f886d88a68ebe1f826d001e65ceaa8d8dfc4f393cce26615352c0aa517e8a",
+              "block_number": 36,
+              "gas_used": 83730,
+              "status": "SUCCESS"
+            }
+          ],
+          "pre_state": {
+            "token_identity_registry": "0x51a240271AB8AB9f9a21C82d9a85396b704E164d",
+            "unverified_in_legit_registry": false,
+            "unverified_balance_rwa": 0.0
+          },
+          "post_state": {
+            "token_identity_registry": "0x865a3C7824F32ce33E688249beBe405a96cb2219",
+            "unverified_balance_rwa": 1000.0
+          }
+        },
+        "cegis_repair": {
+          "cegis_verified": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "target_function": "Token.setIdentityRegistry",
+          "patched_source_file": "contracts/token/Token.sol",
+          "strategy": "acfix_official_modifier_infill(onlyOwner)",
+          "gate1_solc_0817_compile": true,
+          "gate2_slither_violation_eliminated": true,
+          "gate3_pyevm_exploit_reverted": true,
+          "gate4_official_regression_passed": "5/5",
+          "unified_diff": "--- a/contracts/token/Token.sol\n+++ b/contracts/token/Token.sol\n@@ -509,7 +509,7 @@\n     /**\n      *  @dev See {IToken-setIdentityRegistry}.\n      */\n-    function setIdentityRegistry(address _identityRegistry) public override onlyOwnerOrAgent {\n+    function setIdentityRegistry(address _identityRegistry) public override onlyOwner {\n         _tokenIdentityRegistry = IIdentityRegistry(_identityRegistry);\n         emit IdentityRegistryAdded(_identityRegistry);\n     }\n",
+          "patch_file_path": "reports/patches_official/Patch_O02_OfficialAgentSetIdentityRegistry_setIdentityRegistry.diff"
+        }
+      },
+      {
+        "variant_id": "O03_OfficialUnprotectedModifyStoredIdentity",
+        "class": "wallet_recovery_authorization_error",
+        "target": "IdentityRegistryStorage.modifyStoredIdentity",
+        "mutated_file": "contracts/registry/implementation/IdentityRegistryStorage.sol",
+        "privilegerwa_detected": true,
+        "slither_only_detected": true,
+        "pyevm_exploit_verified": true,
+        "cegis_repaired": true,
+        "pyevm_poc": {
+          "reachable": true,
+          "verdict": "VERIFIED_EXPLOITABLE",
+          "invariant_violated": "Unprivileged caller directly overwrote victim's ONCHAINID in official IdentityRegistryStorage.",
+          "transactions": [
+            {
+              "tx_step": "Tx1",
+              "caller_role": "public (attacker)",
+              "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+              "target_contract": "IdentityRegistryStorage",
+              "function_call": "modifyStoredIdentity(victim=0x6813Eb93.., attackerOnchainID=0x060cc260..)",
+              "tx_hash": "0x72222ee7ab16f80fe8cc37b419005a55832faa178e1ca1edccf23c62ac4120cb",
+              "block_number": 28,
+              "gas_used": 29240,
+              "status": "SUCCESS"
+            }
+          ],
+          "pre_state": {
+            "victim_stored_onchain_id": "0x82c839Fa4a41E158f613EC8A1A84Be3c816D370F",
+            "attacker_onchain_id": "0x060cc26038E69D73552679103271eCA6E37D4CE6"
+          },
+          "post_state": {
+            "victim_stored_onchain_id": "0x060cc26038E69D73552679103271eCA6E37D4CE6"
+          }
+        },
+        "cegis_repair": {
+          "cegis_verified": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "target_function": "IdentityRegistryStorage.modifyStoredIdentity",
+          "patched_source_file": "contracts/registry/implementation/IdentityRegistryStorage.sol",
+          "strategy": "acfix_official_modifier_infill(onlyAgent)",
+          "gate1_solc_0817_compile": true,
+          "gate2_slither_violation_eliminated": true,
+          "gate3_pyevm_exploit_reverted": true,
+          "gate4_official_regression_passed": "5/5",
+          "unified_diff": "--- a/contracts/registry/implementation/IdentityRegistryStorage.sol\n+++ b/contracts/registry/implementation/IdentityRegistryStorage.sol\n@@ -95,7 +95,7 @@\n     /**\n      *  @dev See {IIdentityRegistryStorage-modifyStoredIdentity}.\n      */\n-    function modifyStoredIdentity(address _userAddress, IIdentity _identity) external override {\n+    function modifyStoredIdentity(address _userAddress, IIdentity _identity) external override onlyAgent {\n         require(\n             _userAddress != address(0)\n             && address(_identity) != address(0)\n",
+          "patch_file_path": "reports/patches_official/Patch_O03_OfficialUnprotectedModifyStoredIdentity_modifyStoredIdentity.diff"
+        }
+      },
+      {
+        "variant_id": "O04_OfficialUnprotectedUseTREXVersion",
+        "class": "proxy_upgrade_takeover",
+        "target": "TREXImplementationAuthority.useTREXVersion",
+        "mutated_file": "contracts/proxy/authority/TREXImplementationAuthority.sol",
+        "privilegerwa_detected": true,
+        "slither_only_detected": true,
+        "pyevm_exploit_verified": true,
+        "cegis_repaired": true,
+        "pyevm_poc": {
+          "reachable": true,
+          "verdict": "VERIFIED_EXPLOITABLE",
+          "invariant_violated": "Unprivileged caller hijacked active proxy implementation version in official TREXImplementationAuthority!",
+          "transactions": [
+            {
+              "tx_step": "Tx1",
+              "caller_role": "public (attacker)",
+              "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+              "target_contract": "TREXImplementationAuthority",
+              "function_call": "useTREXVersion((4, 1, 4))",
+              "tx_hash": "0x824c67d5a2eba6efae636b6c21acc982fe279f616049f42df75707f5cb742c0c",
+              "block_number": 28,
+              "gas_used": 33084,
+              "status": "SUCCESS"
+            }
+          ],
+          "pre_state": {
+            "current_trex_version": [
+              4,
+              1,
+              3
+            ]
+          },
+          "post_state": {
+            "current_trex_version": [
+              4,
+              1,
+              4
+            ]
+          }
+        },
+        "cegis_repair": {
+          "cegis_verified": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "target_function": "TREXImplementationAuthority.useTREXVersion",
+          "patched_source_file": "contracts/proxy/authority/TREXImplementationAuthority.sol",
+          "strategy": "acfix_official_modifier_infill(onlyOwner)",
+          "gate1_solc_0817_compile": true,
+          "gate2_slither_violation_eliminated": true,
+          "gate3_pyevm_exploit_reverted": true,
+          "gate4_official_regression_passed": "5/5",
+          "unified_diff": "--- a/contracts/proxy/authority/TREXImplementationAuthority.sol\n+++ b/contracts/proxy/authority/TREXImplementationAuthority.sol\n@@ -299,7 +299,7 @@\n     /**\n      *  @dev See {ITREXImplementationAuthority-useTREXVersion}.\n      */\n-    function useTREXVersion(Version calldata _version) public override {\n+    function useTREXVersion(Version calldata _version) public override onlyOwner {\n         if (_versionToBytes(_version) == _versionToBytes(_currentVersion)) {\n             revert(\"version already in use\");\n         }\n",
+          "patch_file_path": "reports/patches_official/Patch_O04_OfficialUnprotectedUseTREXVersion_useTREXVersion.diff"
+        }
+      },
+      {
+        "variant_id": "O05_OfficialUnprotectedAddDeployer",
+        "class": "gateway_inline_guard_omission",
+        "target": "TREXGateway.addDeployer",
+        "mutated_file": "contracts/factory/TREXGateway.sol",
+        "privilegerwa_detected": true,
+        "slither_only_detected": true,
+        "pyevm_exploit_verified": true,
+        "cegis_repaired": true,
+        "pyevm_poc": {
+          "reachable": true,
+          "verdict": "VERIFIED_EXPLOITABLE",
+          "invariant_violated": "Unprivileged caller self-registered as institutional deployer in official TREXGateway after inline OnlyAdminCall() guard removal.",
+          "transactions": [
+            {
+              "tx_step": "Tx1",
+              "caller_role": "public (attacker)",
+              "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+              "target_contract": "TREXGateway",
+              "function_call": "addDeployer(attacker=0x1efF47bc..)",
+              "tx_hash": "0x09c8c3913e996b507b03b23c5253d9fa26d5328a85e1aa3cad3826c0ca8203f3",
+              "block_number": 28,
+              "gas_used": 45372,
+              "status": "SUCCESS"
+            }
+          ],
+          "pre_state": {
+            "attacker_is_deployer": false
+          },
+          "post_state": {
+            "attacker_is_deployer": true
+          }
+        },
+        "cegis_repair": {
+          "cegis_verified": true,
+          "status": "CEGIS_VERIFIED_REPAIRED",
+          "target_function": "TREXGateway.addDeployer",
+          "patched_source_file": "contracts/factory/TREXGateway.sol",
+          "strategy": "acfix_official_custom_error_guard_infill",
+          "gate1_solc_0817_compile": true,
+          "gate2_slither_violation_eliminated": true,
+          "gate3_pyevm_exploit_reverted": true,
+          "gate4_official_regression_passed": "5/5",
+          "unified_diff": "--- a/contracts/factory/TREXGateway.sol\n+++ b/contracts/factory/TREXGateway.sol\n@@ -214,6 +214,9 @@\n      *  @dev See {ITREXGateway-addDeployer}.\n      */\n     function addDeployer(address deployer) external override {\n+        if(!isAgent(msg.sender) && msg.sender != owner()) {\n+            revert OnlyAdminCall();\n+        }\n         // Vulnerability: missing OnlyAdminCall() inline admin guard\n         if(isDeployer(deployer)) {\n             revert DeployerAlreadyExists(deployer);\n",
+          "patch_file_path": "reports/patches_official/Patch_O05_OfficialUnprotectedAddDeployer_addDeployer.diff"
+        }
+      }
+    ]
+  }
+}

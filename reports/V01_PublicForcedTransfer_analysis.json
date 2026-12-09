@@ -1,0 +1,3434 @@
+{
+  "suite_name": "V01_PublicForcedTransfer",
+  "file": "benchmark/variants/V01_PublicForcedTransfer.sol",
+  "extracted": {
+    "target_path": "/home/anyada/Documents/COL862-Project/benchmark/variants/V01_PublicForcedTransfer.sol",
+    "contracts": {
+      "ClaimTopicsRegistry": {
+        "name": "ClaimTopicsRegistry",
+        "inheritance": [
+          "Ownable"
+        ],
+        "state_variables": [
+          "_claimTopics",
+          "_hasTopic"
+        ],
+        "functions": [
+          {
+            "contract": "ClaimTopicsRegistry",
+            "function": "transferOwnership",
+            "full_name": "ClaimTopicsRegistry.transferOwnership",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_owner"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "owner"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+          },
+          {
+            "contract": "ClaimTopicsRegistry",
+            "function": "addClaimTopic",
+            "full_name": "ClaimTopicsRegistry.addClaimTopic",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_claimTopics",
+              "_hasTopic",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_claimTopics",
+              "_hasTopic"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Add a trusted claim topic required for investor verification.\n     * @dev Only callable by the Owner of the ClaimTopicsRegistry.\n     */"
+          },
+          {
+            "contract": "ClaimTopicsRegistry",
+            "function": "removeClaimTopic",
+            "full_name": "ClaimTopicsRegistry.removeClaimTopic",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_hasTopic",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_hasTopic"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Remove a required claim topic from the registry.\n     * @dev Only callable by the Owner of the ClaimTopicsRegistry.\n     */"
+          }
+        ]
+      },
+      "TrustedIssuersRegistry": {
+        "name": "TrustedIssuersRegistry",
+        "inheritance": [
+          "Ownable"
+        ],
+        "state_variables": [
+          "_trustedIssuers",
+          "_issuerClaimTopics"
+        ],
+        "functions": [
+          {
+            "contract": "TrustedIssuersRegistry",
+            "function": "transferOwnership",
+            "full_name": "TrustedIssuersRegistry.transferOwnership",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_owner"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "owner"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+          },
+          {
+            "contract": "TrustedIssuersRegistry",
+            "function": "addTrustedIssuer",
+            "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner",
+              "_trustedIssuers"
+            ],
+            "state_variables_written": [
+              "_issuerClaimTopics",
+              "_trustedIssuers"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "trusted_issuer"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Registers a new Trusted Issuer authorized to issue identity claims.\n     * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n     */"
+          },
+          {
+            "contract": "TrustedIssuersRegistry",
+            "function": "removeTrustedIssuer",
+            "full_name": "TrustedIssuersRegistry.removeTrustedIssuer",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_issuerClaimTopics",
+              "_owner",
+              "_trustedIssuers"
+            ],
+            "state_variables_written": [
+              "_issuerClaimTopics",
+              "_trustedIssuers"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "trusted_issuer"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Removes a Trusted Issuer from the registry.\n     * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n     */"
+          },
+          {
+            "contract": "TrustedIssuersRegistry",
+            "function": "updateIssuerClaimTopics",
+            "full_name": "TrustedIssuersRegistry.updateIssuerClaimTopics",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner",
+              "_trustedIssuers"
+            ],
+            "state_variables_written": [
+              "_issuerClaimTopics"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Updates the claim topics a Trusted Issuer is allowed to sign.\n     * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n     */"
+          }
+        ]
+      },
+      "IdentityRegistryStorage": {
+        "name": "IdentityRegistryStorage",
+        "inheritance": [
+          "Ownable"
+        ],
+        "state_variables": [
+          "_identities",
+          "_investorCountries",
+          "_boundIdentityRegistries"
+        ],
+        "functions": [
+          {
+            "contract": "IdentityRegistryStorage",
+            "function": "transferOwnership",
+            "full_name": "IdentityRegistryStorage.transferOwnership",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_owner"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "owner"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistryStorage",
+            "function": "bindIdentityRegistry",
+            "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_boundIdentityRegistries"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "bound_identity_registry"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Authorizes an IdentityRegistry contract to mutate investor identity storage.\n     * @dev Only callable by the Owner of IdentityRegistryStorage.\n     */"
+          },
+          {
+            "contract": "IdentityRegistryStorage",
+            "function": "unbindIdentityRegistry",
+            "full_name": "IdentityRegistryStorage.unbindIdentityRegistry",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_boundIdentityRegistries",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_boundIdentityRegistries"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "bound_identity_registry"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Revokes an IdentityRegistry contract's permission to mutate storage.\n     * @dev Only callable by the Owner of IdentityRegistryStorage.\n     */"
+          },
+          {
+            "contract": "IdentityRegistryStorage",
+            "function": "addIdentityToStorage",
+            "full_name": "IdentityRegistryStorage.addIdentityToStorage",
+            "visibility": "external",
+            "modifiers": [
+              "onlyBoundIdentityRegistry"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "bound_identity_registry"
+            ],
+            "state_variables_read": [
+              "_boundIdentityRegistries",
+              "_identities"
+            ],
+            "state_variables_written": [
+              "_identities",
+              "_investorCountries"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Stores a new investor wallet-to-identity mapping in storage.\n     * @dev Only callable by a bound IdentityRegistry contract.\n     */"
+          },
+          {
+            "contract": "IdentityRegistryStorage",
+            "function": "modifyStoredIdentity",
+            "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+            "visibility": "external",
+            "modifiers": [
+              "onlyBoundIdentityRegistry"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "bound_identity_registry"
+            ],
+            "state_variables_read": [
+              "_boundIdentityRegistries",
+              "_identities"
+            ],
+            "state_variables_written": [
+              "_identities"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Modifies an existing investor's ONCHAINID contract in storage.\n     * @dev Only callable by a bound IdentityRegistry contract.\n     */"
+          },
+          {
+            "contract": "IdentityRegistryStorage",
+            "function": "removeIdentityFromStorage",
+            "full_name": "IdentityRegistryStorage.removeIdentityFromStorage",
+            "visibility": "external",
+            "modifiers": [
+              "onlyBoundIdentityRegistry"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "bound_identity_registry"
+            ],
+            "state_variables_read": [
+              "_boundIdentityRegistries",
+              "_identities",
+              "_investorCountries"
+            ],
+            "state_variables_written": [
+              "_identities",
+              "_investorCountries"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Removes an investor's identity record from storage.\n     * @dev Only callable by a bound IdentityRegistry contract.\n     */"
+          }
+        ]
+      },
+      "IdentityRegistry": {
+        "name": "IdentityRegistry",
+        "inheritance": [
+          "AgentRole",
+          "Ownable"
+        ],
+        "state_variables": [
+          "identityStorage",
+          "issuersRegistry",
+          "topicsRegistry"
+        ],
+        "functions": [
+          {
+            "contract": "IdentityRegistry",
+            "function": "addAgent",
+            "full_name": "IdentityRegistry.addAgent",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_agents"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "agent"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Grants the Agent role to an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "removeAgent",
+            "full_name": "IdentityRegistry.removeAgent",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_agents"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "agent"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Revokes the Agent role from an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "transferOwnership",
+            "full_name": "IdentityRegistry.transferOwnership",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_owner"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "owner"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "setIdentityRegistryStorage",
+            "full_name": "IdentityRegistry.setIdentityRegistryStorage",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "identityStorage"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "identityStorage"
+            ],
+            "natspec": "/**\n     * @notice Replaces the underlying IdentityRegistryStorage reference.\n     * @dev Critical administrative action: only callable by Owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "setClaimTopicsRegistry",
+            "full_name": "IdentityRegistry.setClaimTopicsRegistry",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "topicsRegistry"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "topicsRegistry"
+            ],
+            "natspec": "/**\n     * @notice Replaces the ClaimTopicsRegistry reference.\n     * @dev Critical administrative action: only callable by Owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "setTrustedIssuersRegistry",
+            "full_name": "IdentityRegistry.setTrustedIssuersRegistry",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "issuersRegistry"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "issuersRegistry"
+            ],
+            "natspec": "/**\n     * @notice Replaces the TrustedIssuersRegistry reference.\n     * @dev Critical administrative action: only callable by Owner.\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "registerIdentity",
+            "full_name": "IdentityRegistry.registerIdentity",
+            "visibility": "public",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "identityStorage"
+            ],
+            "state_variables_written": [
+              "identityStorage"
+            ],
+            "external_calls": [
+              "IdentityRegistryStorage.addIdentityToStorage"
+            ],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "identityStorage"
+            ],
+            "natspec": "/**\n     * @notice Registers an investor's wallet address, ONCHAINID, and jurisdiction country code.\n     * @dev Restricted to authorized KYC Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "updateIdentity",
+            "full_name": "IdentityRegistry.updateIdentity",
+            "visibility": "external",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "identityStorage"
+            ],
+            "state_variables_written": [
+              "identityStorage"
+            ],
+            "external_calls": [
+              "IdentityRegistryStorage.modifyStoredIdentity",
+              "IdentityRegistryStorage.storedIdentity"
+            ],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "identityStorage"
+            ],
+            "natspec": "/**\n     * @notice Updates the ONCHAINID contract linked to an existing investor wallet.\n     * @dev Restricted to authorized KYC Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "IdentityRegistry",
+            "function": "deleteIdentity",
+            "full_name": "IdentityRegistry.deleteIdentity",
+            "visibility": "external",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "identityStorage"
+            ],
+            "state_variables_written": [
+              "identityStorage"
+            ],
+            "external_calls": [
+              "IdentityRegistryStorage.removeIdentityFromStorage",
+              "IdentityRegistryStorage.storedIdentity"
+            ],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "identityStorage"
+            ],
+            "natspec": "/**\n     * @notice Deletes an investor's identity registration, revoking their ability to receive tokens.\n     * @dev Restricted to authorized KYC Agents (onlyAgent).\n     */"
+          }
+        ]
+      },
+      "ModularCompliance": {
+        "name": "ModularCompliance",
+        "inheritance": [
+          "Ownable"
+        ],
+        "state_variables": [
+          "tokenBound",
+          "_modules",
+          "maxBalancePerHolder"
+        ],
+        "functions": [
+          {
+            "contract": "ModularCompliance",
+            "function": "transferOwnership",
+            "full_name": "ModularCompliance.transferOwnership",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_owner"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "owner"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "bindToken",
+            "full_name": "ModularCompliance.bindToken",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "tokenBound"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "bound_token"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Binds the compliance contract to a specific ERC-3643 token.\n     * @dev Only callable by the compliance Owner.\n     */"
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "addModule",
+            "full_name": "ModularCompliance.addModule",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_modules"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Adds a compliance module that restricts token transfers.\n     * @dev Only callable by the compliance Owner.\n     */"
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "removeModule",
+            "full_name": "ModularCompliance.removeModule",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_modules",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_modules"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Removes an active compliance module.\n     * @dev Only callable by the compliance Owner.\n     */"
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "setMaxBalance",
+            "full_name": "ModularCompliance.setMaxBalance",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "maxBalancePerHolder"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Sets the maximum token balance any single investor can hold.\n     * @dev Only callable by the compliance Owner.\n     */"
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "transferred",
+            "full_name": "ModularCompliance.transferred",
+            "visibility": "external",
+            "modifiers": [
+              "onlyToken"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "bound_token"
+            ],
+            "state_variables_read": [
+              "tokenBound"
+            ],
+            "state_variables_written": [],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": ""
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "created",
+            "full_name": "ModularCompliance.created",
+            "visibility": "external",
+            "modifiers": [
+              "onlyToken"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "bound_token"
+            ],
+            "state_variables_read": [
+              "tokenBound"
+            ],
+            "state_variables_written": [],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": ""
+          },
+          {
+            "contract": "ModularCompliance",
+            "function": "destroyed",
+            "full_name": "ModularCompliance.destroyed",
+            "visibility": "external",
+            "modifiers": [
+              "onlyToken"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "bound_token"
+            ],
+            "state_variables_read": [
+              "tokenBound"
+            ],
+            "state_variables_written": [],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": ""
+          }
+        ]
+      },
+      "TREXToken": {
+        "name": "TREXToken",
+        "inheritance": [
+          "AgentRole",
+          "Ownable"
+        ],
+        "state_variables": [
+          "name",
+          "symbol",
+          "decimals",
+          "totalSupply",
+          "paused",
+          "_balances",
+          "_frozen",
+          "_frozenTokens",
+          "identityRegistry",
+          "compliance"
+        ],
+        "functions": [
+          {
+            "contract": "TREXToken",
+            "function": "addAgent",
+            "full_name": "TREXToken.addAgent",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_agents"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "agent"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Grants the Agent role to an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "removeAgent",
+            "full_name": "TREXToken.removeAgent",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_agents"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "agent"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Revokes the Agent role from an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "transferOwnership",
+            "full_name": "TREXToken.transferOwnership",
+            "visibility": "public",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "_owner"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [
+              "owner"
+            ],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "setIdentityRegistry",
+            "full_name": "TREXToken.setIdentityRegistry",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "identityRegistry"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "identityRegistry"
+            ],
+            "natspec": "/**\n     * @notice Updates the IdentityRegistry contract used to verify token holders.\n     * @dev High-risk governance operation: must ONLY be callable by the Token Owner.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "setCompliance",
+            "full_name": "TREXToken.setCompliance",
+            "visibility": "external",
+            "modifiers": [
+              "onlyOwner"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "owner"
+            ],
+            "state_variables_read": [
+              "_owner"
+            ],
+            "state_variables_written": [
+              "compliance"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [
+              "compliance"
+            ],
+            "natspec": "/**\n     * @notice Updates the ModularCompliance contract enforcing transfer rules.\n     * @dev High-risk governance operation: must ONLY be callable by the Token Owner.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "pause",
+            "full_name": "TREXToken.pause",
+            "visibility": "external",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents"
+            ],
+            "state_variables_written": [
+              "paused"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Pauses all standard investor token transfers.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "unpause",
+            "full_name": "TREXToken.unpause",
+            "visibility": "external",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents"
+            ],
+            "state_variables_written": [
+              "paused"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Unpauses standard investor token transfers.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "setAddressFrozen",
+            "full_name": "TREXToken.setAddressFrozen",
+            "visibility": "public",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents"
+            ],
+            "state_variables_written": [
+              "_frozen"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Freezes or unfreezes an entire investor wallet address.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "freezePartialTokens",
+            "full_name": "TREXToken.freezePartialTokens",
+            "visibility": "public",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_balances",
+              "_frozenTokens"
+            ],
+            "state_variables_written": [
+              "_frozenTokens"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Freezes a partial amount of tokens in an investor's balance.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "unfreezePartialTokens",
+            "full_name": "TREXToken.unfreezePartialTokens",
+            "visibility": "public",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_frozenTokens"
+            ],
+            "state_variables_written": [
+              "_frozenTokens"
+            ],
+            "external_calls": [],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Unfreezes a partial amount of frozen tokens in an investor's balance.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "forcedTransfer",
+            "full_name": "TREXToken.forcedTransfer",
+            "visibility": "public",
+            "modifiers": [],
+            "inline_roles": [],
+            "effective_roles": [
+              "public"
+            ],
+            "state_variables_read": [
+              "_balances",
+              "_frozenTokens",
+              "compliance",
+              "identityRegistry"
+            ],
+            "state_variables_written": [
+              "_balances",
+              "_frozenTokens"
+            ],
+            "external_calls": [
+              "IdentityRegistry.isVerified",
+              "ModularCompliance.transferred"
+            ],
+            "external_checks": [
+              "identityRegistry.isVerified"
+            ],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Forces a transfer of RWA tokens from `_from` to `_to` without `_from`'s signature.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n     *      and recipient `_to` must be a verified identity in the IdentityRegistry.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "mint",
+            "full_name": "TREXToken.mint",
+            "visibility": "public",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_balances",
+              "compliance",
+              "identityRegistry",
+              "totalSupply"
+            ],
+            "state_variables_written": [
+              "_balances",
+              "totalSupply"
+            ],
+            "external_calls": [
+              "IdentityRegistry.isVerified",
+              "ModularCompliance.canTransfer",
+              "ModularCompliance.created"
+            ],
+            "external_checks": [
+              "compliance.canTransfer",
+              "identityRegistry.isVerified"
+            ],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Mints new RWA tokens to a verified investor `_to`.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n     *      and `_to` must be verified in IdentityRegistry and pass Compliance checks.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "burn",
+            "full_name": "TREXToken.burn",
+            "visibility": "public",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_balances",
+              "_frozenTokens",
+              "compliance",
+              "totalSupply"
+            ],
+            "state_variables_written": [
+              "_balances",
+              "_frozenTokens",
+              "totalSupply"
+            ],
+            "external_calls": [
+              "ModularCompliance.destroyed"
+            ],
+            "external_checks": [],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Burns RWA tokens from an investor account `_userAddress`.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "recoveryAddress",
+            "full_name": "TREXToken.recoveryAddress",
+            "visibility": "external",
+            "modifiers": [
+              "onlyAgent"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "agent"
+            ],
+            "state_variables_read": [
+              "_agents",
+              "_balances",
+              "_frozen",
+              "_frozenTokens",
+              "compliance",
+              "identityRegistry"
+            ],
+            "state_variables_written": [
+              "_balances",
+              "_frozen",
+              "_frozenTokens"
+            ],
+            "external_calls": [
+              "IdentityRegistry.deleteIdentity",
+              "IdentityRegistry.identity",
+              "IdentityRegistry.investorCountry",
+              "IdentityRegistry.registerIdentity",
+              "ModularCompliance.transferred"
+            ],
+            "external_checks": [
+              "identityRegistry.identity"
+            ],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Recovers RWA tokens from a lost investor wallet to a new wallet owned by the same ONCHAINID.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n     *      and `_investorOnchainID` must match the stored identity of `_lostWallet`.\n     */"
+          },
+          {
+            "contract": "TREXToken",
+            "function": "transfer",
+            "full_name": "TREXToken.transfer",
+            "visibility": "public",
+            "modifiers": [
+              "whenNotPaused"
+            ],
+            "inline_roles": [],
+            "effective_roles": [
+              "public"
+            ],
+            "state_variables_read": [
+              "_balances",
+              "_frozen",
+              "_frozenTokens",
+              "compliance",
+              "identityRegistry",
+              "paused"
+            ],
+            "state_variables_written": [
+              "_balances"
+            ],
+            "external_calls": [
+              "IdentityRegistry.isVerified",
+              "ModularCompliance.canTransfer",
+              "ModularCompliance.transferred"
+            ],
+            "external_checks": [
+              "compliance.canTransfer",
+              "identityRegistry.isVerified"
+            ],
+            "grants_roles": [],
+            "rebinds_registries": [],
+            "natspec": "/**\n     * @notice Standard investor transfer subject to pause, freeze, KYC verification, and compliance rules.\n     */"
+          }
+        ]
+      }
+    },
+    "functions": [
+      {
+        "contract": "ClaimTopicsRegistry",
+        "function": "transferOwnership",
+        "full_name": "ClaimTopicsRegistry.transferOwnership",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_owner"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "owner"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+      },
+      {
+        "contract": "ClaimTopicsRegistry",
+        "function": "addClaimTopic",
+        "full_name": "ClaimTopicsRegistry.addClaimTopic",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_claimTopics",
+          "_hasTopic",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_claimTopics",
+          "_hasTopic"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Add a trusted claim topic required for investor verification.\n     * @dev Only callable by the Owner of the ClaimTopicsRegistry.\n     */"
+      },
+      {
+        "contract": "ClaimTopicsRegistry",
+        "function": "removeClaimTopic",
+        "full_name": "ClaimTopicsRegistry.removeClaimTopic",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_hasTopic",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_hasTopic"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Remove a required claim topic from the registry.\n     * @dev Only callable by the Owner of the ClaimTopicsRegistry.\n     */"
+      },
+      {
+        "contract": "TrustedIssuersRegistry",
+        "function": "transferOwnership",
+        "full_name": "TrustedIssuersRegistry.transferOwnership",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_owner"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "owner"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+      },
+      {
+        "contract": "TrustedIssuersRegistry",
+        "function": "addTrustedIssuer",
+        "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner",
+          "_trustedIssuers"
+        ],
+        "state_variables_written": [
+          "_issuerClaimTopics",
+          "_trustedIssuers"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "trusted_issuer"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Registers a new Trusted Issuer authorized to issue identity claims.\n     * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n     */"
+      },
+      {
+        "contract": "TrustedIssuersRegistry",
+        "function": "removeTrustedIssuer",
+        "full_name": "TrustedIssuersRegistry.removeTrustedIssuer",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_issuerClaimTopics",
+          "_owner",
+          "_trustedIssuers"
+        ],
+        "state_variables_written": [
+          "_issuerClaimTopics",
+          "_trustedIssuers"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "trusted_issuer"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Removes a Trusted Issuer from the registry.\n     * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n     */"
+      },
+      {
+        "contract": "TrustedIssuersRegistry",
+        "function": "updateIssuerClaimTopics",
+        "full_name": "TrustedIssuersRegistry.updateIssuerClaimTopics",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner",
+          "_trustedIssuers"
+        ],
+        "state_variables_written": [
+          "_issuerClaimTopics"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Updates the claim topics a Trusted Issuer is allowed to sign.\n     * @dev Only callable by the Owner of the TrustedIssuersRegistry.\n     */"
+      },
+      {
+        "contract": "IdentityRegistryStorage",
+        "function": "transferOwnership",
+        "full_name": "IdentityRegistryStorage.transferOwnership",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_owner"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "owner"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistryStorage",
+        "function": "bindIdentityRegistry",
+        "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_boundIdentityRegistries"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "bound_identity_registry"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Authorizes an IdentityRegistry contract to mutate investor identity storage.\n     * @dev Only callable by the Owner of IdentityRegistryStorage.\n     */"
+      },
+      {
+        "contract": "IdentityRegistryStorage",
+        "function": "unbindIdentityRegistry",
+        "full_name": "IdentityRegistryStorage.unbindIdentityRegistry",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_boundIdentityRegistries",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_boundIdentityRegistries"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "bound_identity_registry"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Revokes an IdentityRegistry contract's permission to mutate storage.\n     * @dev Only callable by the Owner of IdentityRegistryStorage.\n     */"
+      },
+      {
+        "contract": "IdentityRegistryStorage",
+        "function": "addIdentityToStorage",
+        "full_name": "IdentityRegistryStorage.addIdentityToStorage",
+        "visibility": "external",
+        "modifiers": [
+          "onlyBoundIdentityRegistry"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "bound_identity_registry"
+        ],
+        "state_variables_read": [
+          "_boundIdentityRegistries",
+          "_identities"
+        ],
+        "state_variables_written": [
+          "_identities",
+          "_investorCountries"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Stores a new investor wallet-to-identity mapping in storage.\n     * @dev Only callable by a bound IdentityRegistry contract.\n     */"
+      },
+      {
+        "contract": "IdentityRegistryStorage",
+        "function": "modifyStoredIdentity",
+        "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+        "visibility": "external",
+        "modifiers": [
+          "onlyBoundIdentityRegistry"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "bound_identity_registry"
+        ],
+        "state_variables_read": [
+          "_boundIdentityRegistries",
+          "_identities"
+        ],
+        "state_variables_written": [
+          "_identities"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Modifies an existing investor's ONCHAINID contract in storage.\n     * @dev Only callable by a bound IdentityRegistry contract.\n     */"
+      },
+      {
+        "contract": "IdentityRegistryStorage",
+        "function": "removeIdentityFromStorage",
+        "full_name": "IdentityRegistryStorage.removeIdentityFromStorage",
+        "visibility": "external",
+        "modifiers": [
+          "onlyBoundIdentityRegistry"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "bound_identity_registry"
+        ],
+        "state_variables_read": [
+          "_boundIdentityRegistries",
+          "_identities",
+          "_investorCountries"
+        ],
+        "state_variables_written": [
+          "_identities",
+          "_investorCountries"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Removes an investor's identity record from storage.\n     * @dev Only callable by a bound IdentityRegistry contract.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "addAgent",
+        "full_name": "IdentityRegistry.addAgent",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_agents"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "agent"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Grants the Agent role to an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "removeAgent",
+        "full_name": "IdentityRegistry.removeAgent",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_agents"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "agent"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Revokes the Agent role from an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "transferOwnership",
+        "full_name": "IdentityRegistry.transferOwnership",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_owner"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "owner"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "setIdentityRegistryStorage",
+        "full_name": "IdentityRegistry.setIdentityRegistryStorage",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "identityStorage"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "identityStorage"
+        ],
+        "natspec": "/**\n     * @notice Replaces the underlying IdentityRegistryStorage reference.\n     * @dev Critical administrative action: only callable by Owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "setClaimTopicsRegistry",
+        "full_name": "IdentityRegistry.setClaimTopicsRegistry",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "topicsRegistry"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "topicsRegistry"
+        ],
+        "natspec": "/**\n     * @notice Replaces the ClaimTopicsRegistry reference.\n     * @dev Critical administrative action: only callable by Owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "setTrustedIssuersRegistry",
+        "full_name": "IdentityRegistry.setTrustedIssuersRegistry",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "issuersRegistry"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "issuersRegistry"
+        ],
+        "natspec": "/**\n     * @notice Replaces the TrustedIssuersRegistry reference.\n     * @dev Critical administrative action: only callable by Owner.\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "registerIdentity",
+        "full_name": "IdentityRegistry.registerIdentity",
+        "visibility": "public",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "identityStorage"
+        ],
+        "state_variables_written": [
+          "identityStorage"
+        ],
+        "external_calls": [
+          "IdentityRegistryStorage.addIdentityToStorage"
+        ],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "identityStorage"
+        ],
+        "natspec": "/**\n     * @notice Registers an investor's wallet address, ONCHAINID, and jurisdiction country code.\n     * @dev Restricted to authorized KYC Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "updateIdentity",
+        "full_name": "IdentityRegistry.updateIdentity",
+        "visibility": "external",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "identityStorage"
+        ],
+        "state_variables_written": [
+          "identityStorage"
+        ],
+        "external_calls": [
+          "IdentityRegistryStorage.modifyStoredIdentity",
+          "IdentityRegistryStorage.storedIdentity"
+        ],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "identityStorage"
+        ],
+        "natspec": "/**\n     * @notice Updates the ONCHAINID contract linked to an existing investor wallet.\n     * @dev Restricted to authorized KYC Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "IdentityRegistry",
+        "function": "deleteIdentity",
+        "full_name": "IdentityRegistry.deleteIdentity",
+        "visibility": "external",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "identityStorage"
+        ],
+        "state_variables_written": [
+          "identityStorage"
+        ],
+        "external_calls": [
+          "IdentityRegistryStorage.removeIdentityFromStorage",
+          "IdentityRegistryStorage.storedIdentity"
+        ],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "identityStorage"
+        ],
+        "natspec": "/**\n     * @notice Deletes an investor's identity registration, revoking their ability to receive tokens.\n     * @dev Restricted to authorized KYC Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "transferOwnership",
+        "full_name": "ModularCompliance.transferOwnership",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_owner"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "owner"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "bindToken",
+        "full_name": "ModularCompliance.bindToken",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "tokenBound"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "bound_token"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Binds the compliance contract to a specific ERC-3643 token.\n     * @dev Only callable by the compliance Owner.\n     */"
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "addModule",
+        "full_name": "ModularCompliance.addModule",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_modules"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Adds a compliance module that restricts token transfers.\n     * @dev Only callable by the compliance Owner.\n     */"
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "removeModule",
+        "full_name": "ModularCompliance.removeModule",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_modules",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_modules"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Removes an active compliance module.\n     * @dev Only callable by the compliance Owner.\n     */"
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "setMaxBalance",
+        "full_name": "ModularCompliance.setMaxBalance",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "maxBalancePerHolder"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Sets the maximum token balance any single investor can hold.\n     * @dev Only callable by the compliance Owner.\n     */"
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "transferred",
+        "full_name": "ModularCompliance.transferred",
+        "visibility": "external",
+        "modifiers": [
+          "onlyToken"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "bound_token"
+        ],
+        "state_variables_read": [
+          "tokenBound"
+        ],
+        "state_variables_written": [],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": ""
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "created",
+        "full_name": "ModularCompliance.created",
+        "visibility": "external",
+        "modifiers": [
+          "onlyToken"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "bound_token"
+        ],
+        "state_variables_read": [
+          "tokenBound"
+        ],
+        "state_variables_written": [],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": ""
+      },
+      {
+        "contract": "ModularCompliance",
+        "function": "destroyed",
+        "full_name": "ModularCompliance.destroyed",
+        "visibility": "external",
+        "modifiers": [
+          "onlyToken"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "bound_token"
+        ],
+        "state_variables_read": [
+          "tokenBound"
+        ],
+        "state_variables_written": [],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": ""
+      },
+      {
+        "contract": "TREXToken",
+        "function": "addAgent",
+        "full_name": "TREXToken.addAgent",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_agents"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "agent"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Grants the Agent role to an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "removeAgent",
+        "full_name": "TREXToken.removeAgent",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_agents"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "agent"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Revokes the Agent role from an account.\n     * @dev Can only be called by the contract Owner.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "transferOwnership",
+        "full_name": "TREXToken.transferOwnership",
+        "visibility": "public",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "_owner"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [
+          "owner"
+        ],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Transfers ownership of the contract to a new account (`newOwner`).\n     * @dev Can only be called by the current owner.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "setIdentityRegistry",
+        "full_name": "TREXToken.setIdentityRegistry",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "identityRegistry"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "identityRegistry"
+        ],
+        "natspec": "/**\n     * @notice Updates the IdentityRegistry contract used to verify token holders.\n     * @dev High-risk governance operation: must ONLY be callable by the Token Owner.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "setCompliance",
+        "full_name": "TREXToken.setCompliance",
+        "visibility": "external",
+        "modifiers": [
+          "onlyOwner"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "owner"
+        ],
+        "state_variables_read": [
+          "_owner"
+        ],
+        "state_variables_written": [
+          "compliance"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [
+          "compliance"
+        ],
+        "natspec": "/**\n     * @notice Updates the ModularCompliance contract enforcing transfer rules.\n     * @dev High-risk governance operation: must ONLY be callable by the Token Owner.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "pause",
+        "full_name": "TREXToken.pause",
+        "visibility": "external",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents"
+        ],
+        "state_variables_written": [
+          "paused"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Pauses all standard investor token transfers.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "unpause",
+        "full_name": "TREXToken.unpause",
+        "visibility": "external",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents"
+        ],
+        "state_variables_written": [
+          "paused"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Unpauses standard investor token transfers.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "setAddressFrozen",
+        "full_name": "TREXToken.setAddressFrozen",
+        "visibility": "public",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents"
+        ],
+        "state_variables_written": [
+          "_frozen"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Freezes or unfreezes an entire investor wallet address.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "freezePartialTokens",
+        "full_name": "TREXToken.freezePartialTokens",
+        "visibility": "public",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_balances",
+          "_frozenTokens"
+        ],
+        "state_variables_written": [
+          "_frozenTokens"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Freezes a partial amount of tokens in an investor's balance.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "unfreezePartialTokens",
+        "full_name": "TREXToken.unfreezePartialTokens",
+        "visibility": "public",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_frozenTokens"
+        ],
+        "state_variables_written": [
+          "_frozenTokens"
+        ],
+        "external_calls": [],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Unfreezes a partial amount of frozen tokens in an investor's balance.\n     * @dev Restricted to authorized Token Agents (onlyAgent).\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "forcedTransfer",
+        "full_name": "TREXToken.forcedTransfer",
+        "visibility": "public",
+        "modifiers": [],
+        "inline_roles": [],
+        "effective_roles": [
+          "public"
+        ],
+        "state_variables_read": [
+          "_balances",
+          "_frozenTokens",
+          "compliance",
+          "identityRegistry"
+        ],
+        "state_variables_written": [
+          "_balances",
+          "_frozenTokens"
+        ],
+        "external_calls": [
+          "IdentityRegistry.isVerified",
+          "ModularCompliance.transferred"
+        ],
+        "external_checks": [
+          "identityRegistry.isVerified"
+        ],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Forces a transfer of RWA tokens from `_from` to `_to` without `_from`'s signature.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n     *      and recipient `_to` must be a verified identity in the IdentityRegistry.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "mint",
+        "full_name": "TREXToken.mint",
+        "visibility": "public",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_balances",
+          "compliance",
+          "identityRegistry",
+          "totalSupply"
+        ],
+        "state_variables_written": [
+          "_balances",
+          "totalSupply"
+        ],
+        "external_calls": [
+          "IdentityRegistry.isVerified",
+          "ModularCompliance.canTransfer",
+          "ModularCompliance.created"
+        ],
+        "external_checks": [
+          "compliance.canTransfer",
+          "identityRegistry.isVerified"
+        ],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Mints new RWA tokens to a verified investor `_to`.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n     *      and `_to` must be verified in IdentityRegistry and pass Compliance checks.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "burn",
+        "full_name": "TREXToken.burn",
+        "visibility": "public",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_balances",
+          "_frozenTokens",
+          "compliance",
+          "totalSupply"
+        ],
+        "state_variables_written": [
+          "_balances",
+          "_frozenTokens",
+          "totalSupply"
+        ],
+        "external_calls": [
+          "ModularCompliance.destroyed"
+        ],
+        "external_checks": [],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Burns RWA tokens from an investor account `_userAddress`.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "recoveryAddress",
+        "full_name": "TREXToken.recoveryAddress",
+        "visibility": "external",
+        "modifiers": [
+          "onlyAgent"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "agent"
+        ],
+        "state_variables_read": [
+          "_agents",
+          "_balances",
+          "_frozen",
+          "_frozenTokens",
+          "compliance",
+          "identityRegistry"
+        ],
+        "state_variables_written": [
+          "_balances",
+          "_frozen",
+          "_frozenTokens"
+        ],
+        "external_calls": [
+          "IdentityRegistry.deleteIdentity",
+          "IdentityRegistry.identity",
+          "IdentityRegistry.investorCountry",
+          "IdentityRegistry.registerIdentity",
+          "ModularCompliance.transferred"
+        ],
+        "external_checks": [
+          "identityRegistry.identity"
+        ],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Recovers RWA tokens from a lost investor wallet to a new wallet owned by the same ONCHAINID.\n     * @dev Critical asset-control capability: must ONLY be callable by an authorized Agent,\n     *      and `_investorOnchainID` must match the stored identity of `_lostWallet`.\n     */"
+      },
+      {
+        "contract": "TREXToken",
+        "function": "transfer",
+        "full_name": "TREXToken.transfer",
+        "visibility": "public",
+        "modifiers": [
+          "whenNotPaused"
+        ],
+        "inline_roles": [],
+        "effective_roles": [
+          "public"
+        ],
+        "state_variables_read": [
+          "_balances",
+          "_frozen",
+          "_frozenTokens",
+          "compliance",
+          "identityRegistry",
+          "paused"
+        ],
+        "state_variables_written": [
+          "_balances"
+        ],
+        "external_calls": [
+          "IdentityRegistry.isVerified",
+          "ModularCompliance.canTransfer",
+          "ModularCompliance.transferred"
+        ],
+        "external_checks": [
+          "compliance.canTransfer",
+          "identityRegistry.isVerified"
+        ],
+        "grants_roles": [],
+        "rebinds_registries": [],
+        "natspec": "/**\n     * @notice Standard investor transfer subject to pause, freeze, KYC verification, and compliance rules.\n     */"
+      }
+    ],
+    "graph_summary": {
+      "num_nodes": 82,
+      "num_edges": 109
+    }
+  },
+  "inferred": {
+    "ClaimTopicsRegistry.transferOwnership": {
+      "contract": "ClaimTopicsRegistry",
+      "function": "transferOwnership",
+      "full_name": "ClaimTopicsRegistry.transferOwnership",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'ClaimTopicsRegistry.transferOwnership' mutates sensitive state ['_owner'] and requires authorization from ['owner']."
+    },
+    "ClaimTopicsRegistry.addClaimTopic": {
+      "contract": "ClaimTopicsRegistry",
+      "function": "addClaimTopic",
+      "full_name": "ClaimTopicsRegistry.addClaimTopic",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'ClaimTopicsRegistry.addClaimTopic' mutates sensitive state ['_claimTopics', '_hasTopic'] and requires authorization from ['owner']."
+    },
+    "ClaimTopicsRegistry.removeClaimTopic": {
+      "contract": "ClaimTopicsRegistry",
+      "function": "removeClaimTopic",
+      "full_name": "ClaimTopicsRegistry.removeClaimTopic",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'ClaimTopicsRegistry.removeClaimTopic' mutates sensitive state ['_hasTopic'] and requires authorization from ['owner']."
+    },
+    "TrustedIssuersRegistry.transferOwnership": {
+      "contract": "TrustedIssuersRegistry",
+      "function": "transferOwnership",
+      "full_name": "TrustedIssuersRegistry.transferOwnership",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'TrustedIssuersRegistry.transferOwnership' mutates sensitive state ['_owner'] and requires authorization from ['owner']."
+    },
+    "TrustedIssuersRegistry.addTrustedIssuer": {
+      "contract": "TrustedIssuersRegistry",
+      "function": "addTrustedIssuer",
+      "full_name": "TrustedIssuersRegistry.addTrustedIssuer",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'TrustedIssuersRegistry.addTrustedIssuer' mutates sensitive state ['_issuerClaimTopics', '_trustedIssuers'] and requires authorization from ['owner']."
+    },
+    "TrustedIssuersRegistry.removeTrustedIssuer": {
+      "contract": "TrustedIssuersRegistry",
+      "function": "removeTrustedIssuer",
+      "full_name": "TrustedIssuersRegistry.removeTrustedIssuer",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'TrustedIssuersRegistry.removeTrustedIssuer' mutates sensitive state ['_issuerClaimTopics', '_trustedIssuers'] and requires authorization from ['owner']."
+    },
+    "TrustedIssuersRegistry.updateIssuerClaimTopics": {
+      "contract": "TrustedIssuersRegistry",
+      "function": "updateIssuerClaimTopics",
+      "full_name": "TrustedIssuersRegistry.updateIssuerClaimTopics",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'TrustedIssuersRegistry.updateIssuerClaimTopics' mutates sensitive state ['_issuerClaimTopics'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistryStorage.transferOwnership": {
+      "contract": "IdentityRegistryStorage",
+      "function": "transferOwnership",
+      "full_name": "IdentityRegistryStorage.transferOwnership",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'IdentityRegistryStorage.transferOwnership' mutates sensitive state ['_owner'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistryStorage.bindIdentityRegistry": {
+      "contract": "IdentityRegistryStorage",
+      "function": "bindIdentityRegistry",
+      "full_name": "IdentityRegistryStorage.bindIdentityRegistry",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'IdentityRegistryStorage.bindIdentityRegistry' mutates sensitive state ['_boundIdentityRegistries'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistryStorage.unbindIdentityRegistry": {
+      "contract": "IdentityRegistryStorage",
+      "function": "unbindIdentityRegistry",
+      "full_name": "IdentityRegistryStorage.unbindIdentityRegistry",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'IdentityRegistryStorage.unbindIdentityRegistry' mutates sensitive state ['_boundIdentityRegistries'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistryStorage.addIdentityToStorage": {
+      "contract": "IdentityRegistryStorage",
+      "function": "addIdentityToStorage",
+      "full_name": "IdentityRegistryStorage.addIdentityToStorage",
+      "is_sensitive": true,
+      "expected_roles": [
+        "bound_identity_registry"
+      ],
+      "allowed_roles_union": [
+        "bound_identity_registry"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ID-02",
+      "category": "IDENTITY_STORAGE",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ID-02 (IDENTITY_STORAGE) and NatSpec intent. Function 'IdentityRegistryStorage.addIdentityToStorage' mutates sensitive state ['_identities', '_investorCountries'] and requires authorization from ['bound_identity_registry']."
+    },
+    "IdentityRegistryStorage.modifyStoredIdentity": {
+      "contract": "IdentityRegistryStorage",
+      "function": "modifyStoredIdentity",
+      "full_name": "IdentityRegistryStorage.modifyStoredIdentity",
+      "is_sensitive": true,
+      "expected_roles": [
+        "bound_identity_registry"
+      ],
+      "allowed_roles_union": [
+        "bound_identity_registry"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ID-02",
+      "category": "IDENTITY_STORAGE",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ID-02 (IDENTITY_STORAGE) and NatSpec intent. Function 'IdentityRegistryStorage.modifyStoredIdentity' mutates sensitive state ['_identities'] and requires authorization from ['bound_identity_registry']."
+    },
+    "IdentityRegistryStorage.removeIdentityFromStorage": {
+      "contract": "IdentityRegistryStorage",
+      "function": "removeIdentityFromStorage",
+      "full_name": "IdentityRegistryStorage.removeIdentityFromStorage",
+      "is_sensitive": true,
+      "expected_roles": [
+        "bound_identity_registry"
+      ],
+      "allowed_roles_union": [
+        "bound_identity_registry"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ID-02",
+      "category": "IDENTITY_STORAGE",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ID-02 (IDENTITY_STORAGE) and NatSpec intent. Function 'IdentityRegistryStorage.removeIdentityFromStorage' mutates sensitive state ['_identities', '_investorCountries'] and requires authorization from ['bound_identity_registry']."
+    },
+    "IdentityRegistry.addAgent": {
+      "contract": "IdentityRegistry",
+      "function": "addAgent",
+      "full_name": "IdentityRegistry.addAgent",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'IdentityRegistry.addAgent' mutates sensitive state ['_agents'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistry.removeAgent": {
+      "contract": "IdentityRegistry",
+      "function": "removeAgent",
+      "full_name": "IdentityRegistry.removeAgent",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'IdentityRegistry.removeAgent' mutates sensitive state ['_agents'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistry.transferOwnership": {
+      "contract": "IdentityRegistry",
+      "function": "transferOwnership",
+      "full_name": "IdentityRegistry.transferOwnership",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'IdentityRegistry.transferOwnership' mutates sensitive state ['_owner'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistry.setIdentityRegistryStorage": {
+      "contract": "IdentityRegistry",
+      "function": "setIdentityRegistryStorage",
+      "full_name": "IdentityRegistry.setIdentityRegistryStorage",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'IdentityRegistry.setIdentityRegistryStorage' mutates sensitive state ['identityStorage'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistry.setClaimTopicsRegistry": {
+      "contract": "IdentityRegistry",
+      "function": "setClaimTopicsRegistry",
+      "full_name": "IdentityRegistry.setClaimTopicsRegistry",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'IdentityRegistry.setClaimTopicsRegistry' mutates sensitive state ['topicsRegistry'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistry.setTrustedIssuersRegistry": {
+      "contract": "IdentityRegistry",
+      "function": "setTrustedIssuersRegistry",
+      "full_name": "IdentityRegistry.setTrustedIssuersRegistry",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'IdentityRegistry.setTrustedIssuersRegistry' mutates sensitive state ['issuersRegistry'] and requires authorization from ['owner']."
+    },
+    "IdentityRegistry.registerIdentity": {
+      "contract": "IdentityRegistry",
+      "function": "registerIdentity",
+      "full_name": "IdentityRegistry.registerIdentity",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ID-01",
+      "category": "IDENTITY_MANAGEMENT",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ID-01 (IDENTITY_MANAGEMENT) and NatSpec intent. Function 'IdentityRegistry.registerIdentity' mutates sensitive state ['identityStorage'] and requires authorization from ['agent']."
+    },
+    "IdentityRegistry.updateIdentity": {
+      "contract": "IdentityRegistry",
+      "function": "updateIdentity",
+      "full_name": "IdentityRegistry.updateIdentity",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ID-01",
+      "category": "IDENTITY_MANAGEMENT",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ID-01 (IDENTITY_MANAGEMENT) and NatSpec intent. Function 'IdentityRegistry.updateIdentity' mutates sensitive state ['identityStorage'] and requires authorization from ['agent']."
+    },
+    "IdentityRegistry.deleteIdentity": {
+      "contract": "IdentityRegistry",
+      "function": "deleteIdentity",
+      "full_name": "IdentityRegistry.deleteIdentity",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-ID-01",
+      "category": "IDENTITY_MANAGEMENT",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ID-01 (IDENTITY_MANAGEMENT) and NatSpec intent. Function 'IdentityRegistry.deleteIdentity' mutates sensitive state ['identityStorage'] and requires authorization from ['agent']."
+    },
+    "ModularCompliance.transferOwnership": {
+      "contract": "ModularCompliance",
+      "function": "transferOwnership",
+      "full_name": "ModularCompliance.transferOwnership",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'ModularCompliance.transferOwnership' mutates sensitive state ['_owner'] and requires authorization from ['owner']."
+    },
+    "ModularCompliance.bindToken": {
+      "contract": "ModularCompliance",
+      "function": "bindToken",
+      "full_name": "ModularCompliance.bindToken",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'ModularCompliance.bindToken' mutates sensitive state ['tokenBound'] and requires authorization from ['owner']."
+    },
+    "ModularCompliance.addModule": {
+      "contract": "ModularCompliance",
+      "function": "addModule",
+      "full_name": "ModularCompliance.addModule",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'ModularCompliance.addModule' mutates sensitive state ['_modules'] and requires authorization from ['owner']."
+    },
+    "ModularCompliance.removeModule": {
+      "contract": "ModularCompliance",
+      "function": "removeModule",
+      "full_name": "ModularCompliance.removeModule",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'ModularCompliance.removeModule' mutates sensitive state ['_modules'] and requires authorization from ['owner']."
+    },
+    "ModularCompliance.setMaxBalance": {
+      "contract": "ModularCompliance",
+      "function": "setMaxBalance",
+      "full_name": "ModularCompliance.setMaxBalance",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'ModularCompliance.setMaxBalance' mutates sensitive state ['maxBalancePerHolder'] and requires authorization from ['owner']."
+    },
+    "ModularCompliance.transferred": {
+      "contract": "ModularCompliance",
+      "function": "transferred",
+      "full_name": "ModularCompliance.transferred",
+      "is_sensitive": false,
+      "expected_roles": [
+        "bound_token"
+      ],
+      "allowed_roles_union": [
+        "bound_token"
+      ],
+      "required_external_checks": [],
+      "risk_level": "LOW",
+      "policy_rule_id": "SYSTEM_CALLBACK",
+      "category": "COMPLIANCE_HOOK",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Compliance lifecycle callback 'ModularCompliance.transferred' restricted to bound token."
+    },
+    "ModularCompliance.created": {
+      "contract": "ModularCompliance",
+      "function": "created",
+      "full_name": "ModularCompliance.created",
+      "is_sensitive": false,
+      "expected_roles": [
+        "bound_token"
+      ],
+      "allowed_roles_union": [
+        "bound_token"
+      ],
+      "required_external_checks": [],
+      "risk_level": "LOW",
+      "policy_rule_id": "SYSTEM_CALLBACK",
+      "category": "COMPLIANCE_HOOK",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Compliance lifecycle callback 'ModularCompliance.created' restricted to bound token."
+    },
+    "ModularCompliance.destroyed": {
+      "contract": "ModularCompliance",
+      "function": "destroyed",
+      "full_name": "ModularCompliance.destroyed",
+      "is_sensitive": false,
+      "expected_roles": [
+        "bound_token"
+      ],
+      "allowed_roles_union": [
+        "bound_token"
+      ],
+      "required_external_checks": [],
+      "risk_level": "LOW",
+      "policy_rule_id": "SYSTEM_CALLBACK",
+      "category": "COMPLIANCE_HOOK",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Compliance lifecycle callback 'ModularCompliance.destroyed' restricted to bound token."
+    },
+    "TREXToken.addAgent": {
+      "contract": "TREXToken",
+      "function": "addAgent",
+      "full_name": "TREXToken.addAgent",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'TREXToken.addAgent' mutates sensitive state ['_agents'] and requires authorization from ['owner']."
+    },
+    "TREXToken.removeAgent": {
+      "contract": "TREXToken",
+      "function": "removeAgent",
+      "full_name": "TREXToken.removeAgent",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'TREXToken.removeAgent' mutates sensitive state ['_agents'] and requires authorization from ['owner']."
+    },
+    "TREXToken.transferOwnership": {
+      "contract": "TREXToken",
+      "function": "transferOwnership",
+      "full_name": "TREXToken.transferOwnership",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ROLE-01",
+      "category": "ROLE_ADMINISTRATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ROLE-01 (ROLE_ADMINISTRATION) and NatSpec intent. Function 'TREXToken.transferOwnership' mutates sensitive state ['_owner'] and requires authorization from ['owner']."
+    },
+    "TREXToken.setIdentityRegistry": {
+      "contract": "TREXToken",
+      "function": "setIdentityRegistry",
+      "full_name": "TREXToken.setIdentityRegistry",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'TREXToken.setIdentityRegistry' mutates sensitive state ['identityRegistry'] and requires authorization from ['owner']."
+    },
+    "TREXToken.setCompliance": {
+      "contract": "TREXToken",
+      "function": "setCompliance",
+      "full_name": "TREXToken.setCompliance",
+      "is_sensitive": true,
+      "expected_roles": [
+        "owner"
+      ],
+      "allowed_roles_union": [
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REG-01",
+      "category": "REGISTRY_CONFIGURATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REG-01 (REGISTRY_CONFIGURATION) and NatSpec intent. Function 'TREXToken.setCompliance' mutates sensitive state ['compliance'] and requires authorization from ['owner']."
+    },
+    "TREXToken.pause": {
+      "contract": "TREXToken",
+      "function": "pause",
+      "full_name": "TREXToken.pause",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent",
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "MEDIUM",
+      "policy_rule_id": "POL-PAUSE-01",
+      "category": "EMERGENCY_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-PAUSE-01 (EMERGENCY_CONTROL) and NatSpec intent. Function 'TREXToken.pause' mutates sensitive state ['paused'] and requires authorization from ['agent']."
+    },
+    "TREXToken.unpause": {
+      "contract": "TREXToken",
+      "function": "unpause",
+      "full_name": "TREXToken.unpause",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent",
+        "owner"
+      ],
+      "required_external_checks": [],
+      "risk_level": "MEDIUM",
+      "policy_rule_id": "POL-PAUSE-01",
+      "category": "EMERGENCY_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-PAUSE-01 (EMERGENCY_CONTROL) and NatSpec intent. Function 'TREXToken.unpause' mutates sensitive state ['paused'] and requires authorization from ['agent']."
+    },
+    "TREXToken.setAddressFrozen": {
+      "contract": "TREXToken",
+      "function": "setAddressFrozen",
+      "full_name": "TREXToken.setAddressFrozen",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ASSET-01 (ASSET_CONTROL) and NatSpec intent. Function 'TREXToken.setAddressFrozen' mutates sensitive state ['_frozen'] and requires authorization from ['agent']."
+    },
+    "TREXToken.freezePartialTokens": {
+      "contract": "TREXToken",
+      "function": "freezePartialTokens",
+      "full_name": "TREXToken.freezePartialTokens",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ASSET-01 (ASSET_CONTROL) and NatSpec intent. Function 'TREXToken.freezePartialTokens' mutates sensitive state ['_frozenTokens'] and requires authorization from ['agent']."
+    },
+    "TREXToken.unfreezePartialTokens": {
+      "contract": "TREXToken",
+      "function": "unfreezePartialTokens",
+      "full_name": "TREXToken.unfreezePartialTokens",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "HIGH",
+      "policy_rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ASSET-01 (ASSET_CONTROL) and NatSpec intent. Function 'TREXToken.unfreezePartialTokens' mutates sensitive state ['_frozenTokens'] and requires authorization from ['agent']."
+    },
+    "TREXToken.forcedTransfer": {
+      "contract": "TREXToken",
+      "function": "forcedTransfer",
+      "full_name": "TREXToken.forcedTransfer",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [
+        "identityRegistry.isVerified"
+      ],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ASSET-01 (ASSET_CONTROL) and NatSpec intent. Function 'TREXToken.forcedTransfer' mutates sensitive state ['_balances', '_frozenTokens'] and requires authorization from ['agent'] with mandatory on-chain checks ['identityRegistry.isVerified']."
+    },
+    "TREXToken.mint": {
+      "contract": "TREXToken",
+      "function": "mint",
+      "full_name": "TREXToken.mint",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [
+        "identityRegistry.isVerified",
+        "compliance.canTransfer"
+      ],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ASSET-01 (ASSET_CONTROL) and NatSpec intent. Function 'TREXToken.mint' mutates sensitive state ['_balances', 'totalSupply'] and requires authorization from ['agent'] with mandatory on-chain checks ['identityRegistry.isVerified', 'compliance.canTransfer']."
+    },
+    "TREXToken.burn": {
+      "contract": "TREXToken",
+      "function": "burn",
+      "full_name": "TREXToken.burn",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-ASSET-01",
+      "category": "ASSET_CONTROL",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-ASSET-01 (ASSET_CONTROL) and NatSpec intent. Function 'TREXToken.burn' mutates sensitive state ['_balances', '_frozenTokens', 'totalSupply'] and requires authorization from ['agent']."
+    },
+    "TREXToken.recoveryAddress": {
+      "contract": "TREXToken",
+      "function": "recoveryAddress",
+      "full_name": "TREXToken.recoveryAddress",
+      "is_sensitive": true,
+      "expected_roles": [
+        "agent"
+      ],
+      "allowed_roles_union": [
+        "agent"
+      ],
+      "required_external_checks": [
+        "identityRegistry.identity"
+      ],
+      "risk_level": "CRITICAL",
+      "policy_rule_id": "POL-REC-01",
+      "category": "WALLET_RECOVERY",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Matched governance policy POL-REC-01 (WALLET_RECOVERY) and NatSpec intent. Function 'TREXToken.recoveryAddress' mutates sensitive state ['_balances', '_frozen', '_frozenTokens'] and requires authorization from ['agent'] with mandatory on-chain checks ['identityRegistry.identity']."
+    },
+    "TREXToken.transfer": {
+      "contract": "TREXToken",
+      "function": "transfer",
+      "full_name": "TREXToken.transfer",
+      "is_sensitive": false,
+      "expected_roles": [
+        "public"
+      ],
+      "allowed_roles_union": [
+        "public"
+      ],
+      "required_external_checks": [
+        "identityRegistry.isVerified",
+        "compliance.canTransfer"
+      ],
+      "risk_level": "LOW",
+      "policy_rule_id": "INVESTOR_STANDARD",
+      "category": "USER_OPERATION",
+      "inference_source": "ai_policy_natspec_reasoner",
+      "reasoning": "Standard user-facing operation 'TREXToken.transfer' open to verified investors."
+    }
+  },
+  "detection": {
+    "total_findings": 1,
+    "flagged_functions": [
+      "TREXToken.forcedTransfer"
+    ],
+    "findings": [
+      {
+        "finding_id": "PRWA-01",
+        "contract": "TREXToken",
+        "function": "forcedTransfer",
+        "full_name": "TREXToken.forcedTransfer",
+        "severity": "CRITICAL",
+        "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+        "policy_rule_id": "POL-ASSET-01",
+        "expected_roles": [
+          "agent"
+        ],
+        "effective_roles": [
+          "public"
+        ],
+        "unauthorized_roles_exposed": [
+          "public"
+        ],
+        "is_multi_tx": false,
+        "attack_trace": [
+          "Tx1 (public): Directly invoke TREXToken.forcedTransfer(...) without required ['agent'] authorization"
+        ],
+        "description": "Function 'TREXToken.forcedTransfer' is callable by ['public'], violating policy POL-ASSET-01 which restricts access to ['agent'].",
+        "mitigation": "Restrict 'TREXToken.forcedTransfer' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent)."
+      }
+    ]
+  },
+  "validation": {
+    "target_suite": "/home/anyada/Documents/COL862-Project/benchmark/variants/V01_PublicForcedTransfer.sol",
+    "total_suspected_findings": 1,
+    "confirmed_reachable_findings": 1,
+    "executable_evidence_rate_pct": 100.0,
+    "foundry_halmos_harness_path": "/home/anyada/Documents/COL862-Project/reports/exploits/Exploit_V01_PublicForcedTransfer.t.sol",
+    "validated_findings": [
+      {
+        "finding_id": "PRWA-01",
+        "full_name": "TREXToken.forcedTransfer",
+        "vulnerability_type": "MISSING_ROLE_AUTHORIZATION",
+        "is_multi_tx": false,
+        "z3_symbolic_check": {
+          "smt_solver": "z3-4.12.6",
+          "status": "SAT (Reachable Counterexample Found)",
+          "reachable": true,
+          "symbolic_witness": {
+            "caller_is_owner": false,
+            "caller_is_agent": false,
+            "caller_is_bound_identity_registry": false
+          }
+        },
+        "evm_validation": {
+          "reachable": true,
+          "verdict": "VERIFIED_EXPLOITABLE",
+          "invariant_violated": "Unprivileged caller seized 1,000 RWA tokens via forcedTransfer without Agent role.",
+          "transactions": [
+            {
+              "tx_step": "Tx1",
+              "caller_role": "public (attacker)",
+              "caller_address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+              "target_contract": "TREXToken",
+              "function_call": "forcedTransfer(victim=0x6813Eb93.., attacker=0x1efF47bc.., 1000e18)",
+              "tx_hash": "0x3fcf059bf0b7e56cb9e2aa2437afbcdc8ca6d3025e50367c43702d2109c678bb",
+              "block_number": 16,
+              "gas_used": 73587,
+              "status": "SUCCESS"
+            }
+          ],
+          "pre_state": {
+            "victim_balance_rwa": 1000.0,
+            "attacker_balance_rwa": 0.0,
+            "attacker_is_agent": false
+          },
+          "post_state": {
+            "victim_balance_rwa": 0.0,
+            "attacker_balance_rwa": 1000.0,
+            "attacker_is_agent": false
+          }
+        }
+      }
+    ],
+    "benign_defense_probes": []
+  },
+  "mermaid_graph": "flowchart LR\n  classDef role fill:#1e3a8a,stroke:#93c5fd,color:#ffffff,font-weight:bold;\n  classDef safeFunc fill:#065f46,stroke:#6ee7b7,color:#ffffff;\n  classDef vulnFunc fill:#991b1b,stroke:#fca5a5,color:#ffffff,stroke-width:3px;\n  classDef stateVar fill:#374151,stroke:#d1d5db,color:#f3f4f6;\n  ROLE_owner([\"Role: owner\"]):::role\n  ROLE_agent([\"Role: agent\"]):::role\n  ROLE_bound_identity_registry([\"Role: bound_identity_registry\"]):::role\n  ROLE_public([\"Role: public\"]):::role\n  F_ClaimTopicsRegistry_transferOwnership[\"ClaimTopicsRegistry.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_transferOwnership\n  F_ClaimTopicsRegistry_transferOwnership -.->|grants_role| ROLE_owner\n  F_ClaimTopicsRegistry_addClaimTopic[\"ClaimTopicsRegistry.addClaimTopic()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_addClaimTopic\n  F_ClaimTopicsRegistry_removeClaimTopic[\"ClaimTopicsRegistry.removeClaimTopic()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_removeClaimTopic\n  F_TrustedIssuersRegistry_transferOwnership[\"TrustedIssuersRegistry.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_transferOwnership\n  F_TrustedIssuersRegistry_transferOwnership -.->|grants_role| ROLE_owner\n  F_TrustedIssuersRegistry_addTrustedIssuer[\"TrustedIssuersRegistry.addTrustedIssuer()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_addTrustedIssuer\n  F_TrustedIssuersRegistry_removeTrustedIssuer[\"TrustedIssuersRegistry.removeTrustedIssuer()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_removeTrustedIssuer\n  F_TrustedIssuersRegistry_updateIssuerClaimTopics[\"TrustedIssuersRegistry.updateIssuerClaimTopics()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_updateIssuerClaimTopics\n  F_IdentityRegistryStorage_transferOwnership[\"IdentityRegistryStorage.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_transferOwnership\n  F_IdentityRegistryStorage_transferOwnership -.->|grants_role| ROLE_owner\n  F_IdentityRegistryStorage_bindIdentityRegistry[\"IdentityRegistryStorage.bindIdentityRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_bindIdentityRegistry\n  F_IdentityRegistryStorage_bindIdentityRegistry -.->|grants_role| ROLE_bound_identity_registry\n  F_IdentityRegistryStorage_unbindIdentityRegistry[\"IdentityRegistryStorage.unbindIdentityRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_unbindIdentityRegistry\n  F_IdentityRegistryStorage_addIdentityToStorage[\"IdentityRegistryStorage.addIdentityToStorage()\"]:::safeFunc\n  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_addIdentityToStorage\n  F_IdentityRegistryStorage_modifyStoredIdentity[\"IdentityRegistryStorage.modifyStoredIdentity()\"]:::safeFunc\n  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_modifyStoredIdentity\n  F_IdentityRegistryStorage_removeIdentityFromStorage[\"IdentityRegistryStorage.removeIdentityFromStorage()\"]:::safeFunc\n  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_removeIdentityFromStorage\n  F_IdentityRegistry_addAgent[\"IdentityRegistry.addAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_addAgent\n  F_IdentityRegistry_addAgent -.->|grants_role| ROLE_agent\n  F_IdentityRegistry_removeAgent[\"IdentityRegistry.removeAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_removeAgent\n  F_IdentityRegistry_transferOwnership[\"IdentityRegistry.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_transferOwnership\n  F_IdentityRegistry_transferOwnership -.->|grants_role| ROLE_owner\n  F_IdentityRegistry_setIdentityRegistryStorage[\"IdentityRegistry.setIdentityRegistryStorage()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_setIdentityRegistryStorage\n  F_IdentityRegistry_setClaimTopicsRegistry[\"IdentityRegistry.setClaimTopicsRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_setClaimTopicsRegistry\n  F_IdentityRegistry_setTrustedIssuersRegistry[\"IdentityRegistry.setTrustedIssuersRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_setTrustedIssuersRegistry\n  F_IdentityRegistry_registerIdentity[\"IdentityRegistry.registerIdentity()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_IdentityRegistry_registerIdentity\n  F_IdentityRegistry_updateIdentity[\"IdentityRegistry.updateIdentity()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_IdentityRegistry_updateIdentity\n  F_IdentityRegistry_deleteIdentity[\"IdentityRegistry.deleteIdentity()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_IdentityRegistry_deleteIdentity\n  F_ModularCompliance_transferOwnership[\"ModularCompliance.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_transferOwnership\n  F_ModularCompliance_transferOwnership -.->|grants_role| ROLE_owner\n  F_ModularCompliance_bindToken[\"ModularCompliance.bindToken()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_bindToken\n  F_ModularCompliance_addModule[\"ModularCompliance.addModule()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_addModule\n  F_ModularCompliance_removeModule[\"ModularCompliance.removeModule()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_removeModule\n  F_ModularCompliance_setMaxBalance[\"ModularCompliance.setMaxBalance()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_setMaxBalance\n  F_ModularCompliance_transferred[\"ModularCompliance.transferred()\"]:::safeFunc\n  ROLE_bound_token([\"Role: bound_token\"]):::role\n  ROLE_bound_token -->|can_invoke| F_ModularCompliance_transferred\n  F_ModularCompliance_created[\"ModularCompliance.created()\"]:::safeFunc\n  ROLE_bound_token -->|can_invoke| F_ModularCompliance_created\n  F_ModularCompliance_destroyed[\"ModularCompliance.destroyed()\"]:::safeFunc\n  ROLE_bound_token -->|can_invoke| F_ModularCompliance_destroyed\n  F_TREXToken_addAgent[\"TREXToken.addAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_addAgent\n  F_TREXToken_addAgent -.->|grants_role| ROLE_agent\n  F_TREXToken_removeAgent[\"TREXToken.removeAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_removeAgent\n  F_TREXToken_transferOwnership[\"TREXToken.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_transferOwnership\n  F_TREXToken_transferOwnership -.->|grants_role| ROLE_owner\n  F_TREXToken_setIdentityRegistry[\"TREXToken.setIdentityRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_setIdentityRegistry\n  F_TREXToken_setCompliance[\"TREXToken.setCompliance()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_setCompliance\n  F_TREXToken_pause[\"TREXToken.pause()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_pause\n  F_TREXToken_unpause[\"TREXToken.unpause()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_unpause\n  F_TREXToken_setAddressFrozen[\"TREXToken.setAddressFrozen()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_setAddressFrozen\n  F_TREXToken_freezePartialTokens[\"TREXToken.freezePartialTokens()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_freezePartialTokens\n  F_TREXToken_unfreezePartialTokens[\"TREXToken.unfreezePartialTokens()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_unfreezePartialTokens\n  F_TREXToken_forcedTransfer[\"TREXToken.forcedTransfer()\"]:::vulnFunc\n  ROLE_public -->|can_invoke| F_TREXToken_forcedTransfer\n  F_TREXToken_mint[\"TREXToken.mint()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_mint\n  F_TREXToken_burn[\"TREXToken.burn()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_burn\n  F_TREXToken_recoveryAddress[\"TREXToken.recoveryAddress()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_recoveryAddress\n  F_TREXToken_transfer[\"TREXToken.transfer()\"]:::safeFunc\n  ROLE_public -->|can_invoke| F_TREXToken_transfer",
+  "dot_graph": "digraph PrivilegeRWA {\n  rankdir=LR;\n  node [fontname=\"Helvetica\", fontsize=10];\n  \"role:owner\" [label=\"Role: owner\", shape=ellipse, style=filled, fillcolor=\"#dbeafe\", color=\"#1e40af\"];\n  \"role:agent\" [label=\"Role: agent\", shape=ellipse, style=filled, fillcolor=\"#dbeafe\", color=\"#1e40af\"];\n  \"role:bound_identity_registry\" [label=\"Role: bound_identity_registry\", shape=ellipse, style=filled, fillcolor=\"#dbeafe\", color=\"#1e40af\"];\n  \"role:public\" [label=\"Role: public\", shape=ellipse, style=filled, fillcolor=\"#dbeafe\", color=\"#1e40af\"];\n  \"func:ClaimTopicsRegistry.transferOwnership\" [label=\"ClaimTopicsRegistry.transferOwnership()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ClaimTopicsRegistry.transferOwnership\" [label=\"invoke\"];\n  \"func:ClaimTopicsRegistry.transferOwnership\" -> \"role:owner\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:ClaimTopicsRegistry.addClaimTopic\" [label=\"ClaimTopicsRegistry.addClaimTopic()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ClaimTopicsRegistry.addClaimTopic\" [label=\"invoke\"];\n  \"func:ClaimTopicsRegistry.removeClaimTopic\" [label=\"ClaimTopicsRegistry.removeClaimTopic()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ClaimTopicsRegistry.removeClaimTopic\" [label=\"invoke\"];\n  \"func:TrustedIssuersRegistry.transferOwnership\" [label=\"TrustedIssuersRegistry.transferOwnership()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TrustedIssuersRegistry.transferOwnership\" [label=\"invoke\"];\n  \"func:TrustedIssuersRegistry.transferOwnership\" -> \"role:owner\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:TrustedIssuersRegistry.addTrustedIssuer\" [label=\"TrustedIssuersRegistry.addTrustedIssuer()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TrustedIssuersRegistry.addTrustedIssuer\" [label=\"invoke\"];\n  \"func:TrustedIssuersRegistry.addTrustedIssuer\" -> \"role:trusted_issuer\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:TrustedIssuersRegistry.removeTrustedIssuer\" [label=\"TrustedIssuersRegistry.removeTrustedIssuer()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TrustedIssuersRegistry.removeTrustedIssuer\" [label=\"invoke\"];\n  \"func:TrustedIssuersRegistry.updateIssuerClaimTopics\" [label=\"TrustedIssuersRegistry.updateIssuerClaimTopics()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TrustedIssuersRegistry.updateIssuerClaimTopics\" [label=\"invoke\"];\n  \"func:IdentityRegistryStorage.transferOwnership\" [label=\"IdentityRegistryStorage.transferOwnership()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistryStorage.transferOwnership\" [label=\"invoke\"];\n  \"func:IdentityRegistryStorage.transferOwnership\" -> \"role:owner\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:IdentityRegistryStorage.bindIdentityRegistry\" [label=\"IdentityRegistryStorage.bindIdentityRegistry()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistryStorage.bindIdentityRegistry\" [label=\"invoke\"];\n  \"func:IdentityRegistryStorage.bindIdentityRegistry\" -> \"role:bound_identity_registry\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:IdentityRegistryStorage.unbindIdentityRegistry\" [label=\"IdentityRegistryStorage.unbindIdentityRegistry()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistryStorage.unbindIdentityRegistry\" [label=\"invoke\"];\n  \"func:IdentityRegistryStorage.addIdentityToStorage\" [label=\"IdentityRegistryStorage.addIdentityToStorage()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:bound_identity_registry\" -> \"func:IdentityRegistryStorage.addIdentityToStorage\" [label=\"invoke\"];\n  \"func:IdentityRegistryStorage.modifyStoredIdentity\" [label=\"IdentityRegistryStorage.modifyStoredIdentity()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:bound_identity_registry\" -> \"func:IdentityRegistryStorage.modifyStoredIdentity\" [label=\"invoke\"];\n  \"func:IdentityRegistryStorage.removeIdentityFromStorage\" [label=\"IdentityRegistryStorage.removeIdentityFromStorage()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:bound_identity_registry\" -> \"func:IdentityRegistryStorage.removeIdentityFromStorage\" [label=\"invoke\"];\n  \"func:IdentityRegistry.addAgent\" [label=\"IdentityRegistry.addAgent()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistry.addAgent\" [label=\"invoke\"];\n  \"func:IdentityRegistry.addAgent\" -> \"role:agent\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:IdentityRegistry.removeAgent\" [label=\"IdentityRegistry.removeAgent()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistry.removeAgent\" [label=\"invoke\"];\n  \"func:IdentityRegistry.transferOwnership\" [label=\"IdentityRegistry.transferOwnership()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistry.transferOwnership\" [label=\"invoke\"];\n  \"func:IdentityRegistry.transferOwnership\" -> \"role:owner\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:IdentityRegistry.setIdentityRegistryStorage\" [label=\"IdentityRegistry.setIdentityRegistryStorage()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistry.setIdentityRegistryStorage\" [label=\"invoke\"];\n  \"func:IdentityRegistry.setClaimTopicsRegistry\" [label=\"IdentityRegistry.setClaimTopicsRegistry()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistry.setClaimTopicsRegistry\" [label=\"invoke\"];\n  \"func:IdentityRegistry.setTrustedIssuersRegistry\" [label=\"IdentityRegistry.setTrustedIssuersRegistry()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:IdentityRegistry.setTrustedIssuersRegistry\" [label=\"invoke\"];\n  \"func:IdentityRegistry.registerIdentity\" [label=\"IdentityRegistry.registerIdentity()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:IdentityRegistry.registerIdentity\" [label=\"invoke\"];\n  \"func:IdentityRegistry.updateIdentity\" [label=\"IdentityRegistry.updateIdentity()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:IdentityRegistry.updateIdentity\" [label=\"invoke\"];\n  \"func:IdentityRegistry.deleteIdentity\" [label=\"IdentityRegistry.deleteIdentity()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:IdentityRegistry.deleteIdentity\" [label=\"invoke\"];\n  \"func:ModularCompliance.transferOwnership\" [label=\"ModularCompliance.transferOwnership()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ModularCompliance.transferOwnership\" [label=\"invoke\"];\n  \"func:ModularCompliance.transferOwnership\" -> \"role:owner\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:ModularCompliance.bindToken\" [label=\"ModularCompliance.bindToken()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ModularCompliance.bindToken\" [label=\"invoke\"];\n  \"func:ModularCompliance.bindToken\" -> \"role:bound_token\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:ModularCompliance.addModule\" [label=\"ModularCompliance.addModule()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ModularCompliance.addModule\" [label=\"invoke\"];\n  \"func:ModularCompliance.removeModule\" [label=\"ModularCompliance.removeModule()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ModularCompliance.removeModule\" [label=\"invoke\"];\n  \"func:ModularCompliance.setMaxBalance\" [label=\"ModularCompliance.setMaxBalance()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:ModularCompliance.setMaxBalance\" [label=\"invoke\"];\n  \"func:ModularCompliance.transferred\" [label=\"ModularCompliance.transferred()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:bound_token\" -> \"func:ModularCompliance.transferred\" [label=\"invoke\"];\n  \"func:ModularCompliance.created\" [label=\"ModularCompliance.created()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:bound_token\" -> \"func:ModularCompliance.created\" [label=\"invoke\"];\n  \"func:ModularCompliance.destroyed\" [label=\"ModularCompliance.destroyed()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:bound_token\" -> \"func:ModularCompliance.destroyed\" [label=\"invoke\"];\n  \"func:TREXToken.addAgent\" [label=\"TREXToken.addAgent()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TREXToken.addAgent\" [label=\"invoke\"];\n  \"func:TREXToken.addAgent\" -> \"role:agent\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:TREXToken.removeAgent\" [label=\"TREXToken.removeAgent()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TREXToken.removeAgent\" [label=\"invoke\"];\n  \"func:TREXToken.transferOwnership\" [label=\"TREXToken.transferOwnership()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TREXToken.transferOwnership\" [label=\"invoke\"];\n  \"func:TREXToken.transferOwnership\" -> \"role:owner\" [label=\"grants\", style=dashed, color=\"#d97706\"];\n  \"func:TREXToken.setIdentityRegistry\" [label=\"TREXToken.setIdentityRegistry()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TREXToken.setIdentityRegistry\" [label=\"invoke\"];\n  \"func:TREXToken.setCompliance\" [label=\"TREXToken.setCompliance()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:owner\" -> \"func:TREXToken.setCompliance\" [label=\"invoke\"];\n  \"func:TREXToken.pause\" [label=\"TREXToken.pause()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.pause\" [label=\"invoke\"];\n  \"func:TREXToken.unpause\" [label=\"TREXToken.unpause()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.unpause\" [label=\"invoke\"];\n  \"func:TREXToken.setAddressFrozen\" [label=\"TREXToken.setAddressFrozen()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.setAddressFrozen\" [label=\"invoke\"];\n  \"func:TREXToken.freezePartialTokens\" [label=\"TREXToken.freezePartialTokens()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.freezePartialTokens\" [label=\"invoke\"];\n  \"func:TREXToken.unfreezePartialTokens\" [label=\"TREXToken.unfreezePartialTokens()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.unfreezePartialTokens\" [label=\"invoke\"];\n  \"func:TREXToken.forcedTransfer\" [label=\"TREXToken.forcedTransfer()\", shape=box, style=\"rounded,filled\", fillcolor=\"#fee2e2\", color=\"#b91c1c\"];\n  \"role:public\" -> \"func:TREXToken.forcedTransfer\" [label=\"invoke\"];\n  \"func:TREXToken.mint\" [label=\"TREXToken.mint()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.mint\" [label=\"invoke\"];\n  \"func:TREXToken.burn\" [label=\"TREXToken.burn()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.burn\" [label=\"invoke\"];\n  \"func:TREXToken.recoveryAddress\" [label=\"TREXToken.recoveryAddress()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:agent\" -> \"func:TREXToken.recoveryAddress\" [label=\"invoke\"];\n  \"func:TREXToken.transfer\" [label=\"TREXToken.transfer()\", shape=box, style=\"rounded,filled\", fillcolor=\"#dcfce7\", color=\"#15803d\"];\n  \"role:public\" -> \"func:TREXToken.transfer\" [label=\"invoke\"];\n}",
+  "foundry_halmos_solidity": "// SPDX-License-Identifier: GPL-3.0\npragma solidity ^0.8.20;\n\nimport \"../V01_PublicForcedTransfer.sol\";\n\ninterface Vm {\n    function prank(address msgSender) external;\n    function startPrank(address msgSender) external;\n    function stopPrank() external;\n    function assume(bool condition) external;\n    function expectRevert() external;\n}\n\n/**\n * @title Exploit_V01_PublicForcedTransfer_Test\n * @notice Auto-generated Foundry & bounded Halmos formal exploit validation harness\n *         for `V01_PublicForcedTransfer.sol` synthesized by PrivilegeRWA.\n */\ncontract Exploit_V01_PublicForcedTransfer_Test {\n    Vm constant vm = Vm(address(uint160(uint256(keccak256('hevm cheat code')))));\n\n    ClaimTopicsRegistry public topicsRegistry;\n    TrustedIssuersRegistry public issuersRegistry;\n    IdentityRegistryStorage public identityStorage;\n    IdentityRegistry public identityRegistry;\n    ModularCompliance public compliance;\n    TREXToken public token;\n\n    address public owner = address(this);\n    address public agent = address(0xA11CE);\n    address public victim = address(0xB0B);\n    address public attacker = address(0xBAD);\n    address public attackerNewWallet = address(0xBAD2);\n    address public unverifiedWallet = address(0xDEAD);\n    address public victimOnchainID = address(0x1111);\n    address public attackerOnchainID = address(0x2222);\n\n    uint256 constant INITIAL_BALANCE = 1000 ether;\n\n    function setUp() public {\n        topicsRegistry = new ClaimTopicsRegistry();\n        issuersRegistry = new TrustedIssuersRegistry();\n        identityStorage = new IdentityRegistryStorage();\n        identityRegistry = new IdentityRegistry(\n            address(issuersRegistry),\n            address(topicsRegistry),\n            address(identityStorage)\n        );\n        compliance = new ModularCompliance();\n        token = new TREXToken(address(identityRegistry), address(compliance), \"RWA Token\", \"RWAT\");\n\n        identityStorage.bindIdentityRegistry(address(identityRegistry));\n        compliance.bindToken(address(token));\n        compliance.setMaxBalance(5000 ether);\n\n        identityRegistry.addAgent(agent);\n        identityRegistry.addAgent(address(token));\n        token.addAgent(agent);\n\n        vm.startPrank(agent);\n        identityRegistry.registerIdentity(victim, victimOnchainID, 840);\n        identityRegistry.registerIdentity(attacker, attackerOnchainID, 840);\n        token.mint(victim, INITIAL_BALANCE);\n        vm.stopPrank();\n    }\n\n    /// @notice Concrete Foundry exploit test for PRWA-01: TREXToken.forcedTransfer (MISSING_ROLE_AUTHORIZATION)\n    function test_Exploit_PRWA_01_forcedTransfer() public {\n        vm.prank(attacker);\n        token.forcedTransfer(victim, attacker, INITIAL_BALANCE);\n        require(token.balanceOf(attacker) == INITIAL_BALANCE, \"Exploit failed: balance not seized\");\n    }\n\n    /// @notice Bounded Halmos symbolic reachability check for PRWA-01: TREXToken.forcedTransfer\n    function check_Reachability_PRWA_01_forcedTransfer(address symbolicCaller) public {\n        vm.assume(symbolicCaller != address(0) && symbolicCaller != owner && symbolicCaller != agent);\n        test_Exploit_PRWA_01_forcedTransfer();\n    }\n}\n",
+  "report_markdown": "# PrivilegeRWA Security Verification Report: `V01_PublicForcedTransfer.sol`\n\n## 1. Executive Summary\n- **Target Contract Suite:** `benchmark/variants/V01_PublicForcedTransfer.sol`\n- **Contracts Analyzed:** 6 (`ClaimTopicsRegistry, TrustedIssuersRegistry, IdentityRegistryStorage, IdentityRegistry, ModularCompliance, TREXToken`)\n- **Entry-Point Functions Reconstructed:** 45\n- **Privilege Graph Size:** 82 nodes, 109 edges\n- **Unauthorized-Control Paths / Findings Flagged:** **1**\n- **Formal Exploit Validation Verdict:** **1/1 VERIFIED EXPLOITABLE** (`100.0%` Executable EVM Evidence Rate)\n- **Synthesized Foundry & Halmos Test Harness:** `/home/anyada/Documents/COL862-Project/reports/exploits/Exploit_V01_PublicForcedTransfer.t.sol`\n\n## 2. Reconstructed Role-Permission Matrix\n\n| Contract.Function | Effective Roles (Slither) | Expected Roles (AI Reasoner) | Policy Rule | Risk Level | Status |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| `ClaimTopicsRegistry.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `ClaimTopicsRegistry.addClaimTopic` | `owner` | `owner` | `POL-REG-01` | HIGH | **VERIFIED** |\n| `ClaimTopicsRegistry.removeClaimTopic` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `TrustedIssuersRegistry.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `TrustedIssuersRegistry.addTrustedIssuer` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `TrustedIssuersRegistry.removeTrustedIssuer` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `TrustedIssuersRegistry.updateIssuerClaimTopics` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistryStorage.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistryStorage.bindIdentityRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistryStorage.unbindIdentityRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistryStorage.addIdentityToStorage` | `bound_identity_registry` | `bound_identity_registry` | `POL-ID-02` | CRITICAL | **VERIFIED** |\n| `IdentityRegistryStorage.modifyStoredIdentity` | `bound_identity_registry` | `bound_identity_registry` | `POL-ID-02` | CRITICAL | **VERIFIED** |\n| `IdentityRegistryStorage.removeIdentityFromStorage` | `bound_identity_registry` | `bound_identity_registry` | `POL-ID-02` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.addAgent` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.removeAgent` | `owner` | `owner` | `POL-ROLE-01` | HIGH | **VERIFIED** |\n| `IdentityRegistry.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.setIdentityRegistryStorage` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.setClaimTopicsRegistry` | `owner` | `owner` | `POL-REG-01` | HIGH | **VERIFIED** |\n| `IdentityRegistry.setTrustedIssuersRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.registerIdentity` | `agent` | `agent` | `POL-ID-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.updateIdentity` | `agent` | `agent` | `POL-ID-01` | CRITICAL | **VERIFIED** |\n| `IdentityRegistry.deleteIdentity` | `agent` | `agent` | `POL-ID-01` | HIGH | **VERIFIED** |\n| `ModularCompliance.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `ModularCompliance.bindToken` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `ModularCompliance.addModule` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `ModularCompliance.removeModule` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `ModularCompliance.setMaxBalance` | `owner` | `owner` | `POL-REG-01` | HIGH | **VERIFIED** |\n| `ModularCompliance.transferred` | `bound_token` | `bound_token` | `SYSTEM_CALLBACK` | LOW | **VERIFIED** |\n| `ModularCompliance.created` | `bound_token` | `bound_token` | `SYSTEM_CALLBACK` | LOW | **VERIFIED** |\n| `ModularCompliance.destroyed` | `bound_token` | `bound_token` | `SYSTEM_CALLBACK` | LOW | **VERIFIED** |\n| `TREXToken.addAgent` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.removeAgent` | `owner` | `owner` | `POL-ROLE-01` | HIGH | **VERIFIED** |\n| `TREXToken.transferOwnership` | `owner` | `owner` | `POL-ROLE-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.setIdentityRegistry` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.setCompliance` | `owner` | `owner` | `POL-REG-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.pause` | `agent` | `agent` | `POL-PAUSE-01` | MEDIUM | **VERIFIED** |\n| `TREXToken.unpause` | `agent` | `agent` | `POL-PAUSE-01` | MEDIUM | **VERIFIED** |\n| `TREXToken.setAddressFrozen` | `agent` | `agent` | `POL-ASSET-01` | HIGH | **VERIFIED** |\n| `TREXToken.freezePartialTokens` | `agent` | `agent` | `POL-ASSET-01` | HIGH | **VERIFIED** |\n| `TREXToken.unfreezePartialTokens` | `agent` | `agent` | `POL-ASSET-01` | HIGH | **VERIFIED** |\n| `TREXToken.forcedTransfer` | `public` | `agent` | `POL-ASSET-01` | CRITICAL | **UNSAFE** |\n| `TREXToken.mint` | `agent` | `agent` | `POL-ASSET-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.burn` | `agent` | `agent` | `POL-ASSET-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.recoveryAddress` | `agent` | `agent` | `POL-REC-01` | CRITICAL | **VERIFIED** |\n| `TREXToken.transfer` | `public` | `public` | `INVESTOR_STANDARD` | LOW | **VERIFIED** |\n\n## 3. Detected Unauthorized-Control Paths & Mitigation Recommendations\n\n### [PRWA-01] `TREXToken.forcedTransfer` (MISSING_ROLE_AUTHORIZATION) \u2014 CRITICAL\n- **Violated Policy Rule:** `POL-ASSET-01`\n- **Expected Roles:** `['agent']`\n- **Effective Roles Exposed:** `['public']`\n- **Description:** Function 'TREXToken.forcedTransfer' is callable by ['public'], violating policy POL-ASSET-01 which restricts access to ['agent'].\n- **Synthesized Attack Path:**\n  - `Tx1 (public): Directly invoke TREXToken.forcedTransfer(...) without required ['agent'] authorization`\n- **Recommended Mitigation:** Restrict 'TREXToken.forcedTransfer' to ['agent'] by adding the appropriate access-control modifier (e.g., onlyAgent).\n\n\n## 4. Formal Exploit Validation & Executable Transaction-Level Evidence\n\n### Formal Proof for `PRWA-01` (`TREXToken.forcedTransfer`)\n- **Z3 SMT Reachability Check:** `SAT (Reachable Counterexample Found)` (Witness: `{\"caller_is_owner\": false, \"caller_is_agent\": false, \"caller_is_bound_identity_registry\": false}`)\n- **Live EVM Execution Verdict:** **VERIFIED_EXPLOITABLE**\n- **On-Chain Property Falsified:** Unprivileged caller seized 1,000 RWA tokens via forcedTransfer without Agent role.\n- **Pre-Exploit State:** `{\"victim_balance_rwa\": 1000.0, \"attacker_balance_rwa\": 0.0, \"attacker_is_agent\": false}`\n- **Post-Exploit State:** `{\"victim_balance_rwa\": 0.0, \"attacker_balance_rwa\": 1000.0, \"attacker_is_agent\": false}`\n\n#### Executed On-Chain Transaction Trace (`py-evm`)\n\n| Step | Caller Role | Target Contract & Call | Tx Hash | Block | Gas Used | Status |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| `Tx1` | `public (attacker)` | `TREXToken.forcedTransfer(victim=0x6813Eb93.., attacker=0x1efF47bc.., 1000e18)` | `0x3fcf059bf0b7e56c...` | #16 | 73587 | **SUCCESS** |\n\n## 5. Authorization & Privilege Graph Visualization\n\n```mermaid\nflowchart LR\n  classDef role fill:#1e3a8a,stroke:#93c5fd,color:#ffffff,font-weight:bold;\n  classDef safeFunc fill:#065f46,stroke:#6ee7b7,color:#ffffff;\n  classDef vulnFunc fill:#991b1b,stroke:#fca5a5,color:#ffffff,stroke-width:3px;\n  classDef stateVar fill:#374151,stroke:#d1d5db,color:#f3f4f6;\n  ROLE_owner([\"Role: owner\"]):::role\n  ROLE_agent([\"Role: agent\"]):::role\n  ROLE_bound_identity_registry([\"Role: bound_identity_registry\"]):::role\n  ROLE_public([\"Role: public\"]):::role\n  F_ClaimTopicsRegistry_transferOwnership[\"ClaimTopicsRegistry.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_transferOwnership\n  F_ClaimTopicsRegistry_transferOwnership -.->|grants_role| ROLE_owner\n  F_ClaimTopicsRegistry_addClaimTopic[\"ClaimTopicsRegistry.addClaimTopic()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_addClaimTopic\n  F_ClaimTopicsRegistry_removeClaimTopic[\"ClaimTopicsRegistry.removeClaimTopic()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ClaimTopicsRegistry_removeClaimTopic\n  F_TrustedIssuersRegistry_transferOwnership[\"TrustedIssuersRegistry.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_transferOwnership\n  F_TrustedIssuersRegistry_transferOwnership -.->|grants_role| ROLE_owner\n  F_TrustedIssuersRegistry_addTrustedIssuer[\"TrustedIssuersRegistry.addTrustedIssuer()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_addTrustedIssuer\n  F_TrustedIssuersRegistry_removeTrustedIssuer[\"TrustedIssuersRegistry.removeTrustedIssuer()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_removeTrustedIssuer\n  F_TrustedIssuersRegistry_updateIssuerClaimTopics[\"TrustedIssuersRegistry.updateIssuerClaimTopics()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TrustedIssuersRegistry_updateIssuerClaimTopics\n  F_IdentityRegistryStorage_transferOwnership[\"IdentityRegistryStorage.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_transferOwnership\n  F_IdentityRegistryStorage_transferOwnership -.->|grants_role| ROLE_owner\n  F_IdentityRegistryStorage_bindIdentityRegistry[\"IdentityRegistryStorage.bindIdentityRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_bindIdentityRegistry\n  F_IdentityRegistryStorage_bindIdentityRegistry -.->|grants_role| ROLE_bound_identity_registry\n  F_IdentityRegistryStorage_unbindIdentityRegistry[\"IdentityRegistryStorage.unbindIdentityRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistryStorage_unbindIdentityRegistry\n  F_IdentityRegistryStorage_addIdentityToStorage[\"IdentityRegistryStorage.addIdentityToStorage()\"]:::safeFunc\n  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_addIdentityToStorage\n  F_IdentityRegistryStorage_modifyStoredIdentity[\"IdentityRegistryStorage.modifyStoredIdentity()\"]:::safeFunc\n  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_modifyStoredIdentity\n  F_IdentityRegistryStorage_removeIdentityFromStorage[\"IdentityRegistryStorage.removeIdentityFromStorage()\"]:::safeFunc\n  ROLE_bound_identity_registry -->|can_invoke| F_IdentityRegistryStorage_removeIdentityFromStorage\n  F_IdentityRegistry_addAgent[\"IdentityRegistry.addAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_addAgent\n  F_IdentityRegistry_addAgent -.->|grants_role| ROLE_agent\n  F_IdentityRegistry_removeAgent[\"IdentityRegistry.removeAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_removeAgent\n  F_IdentityRegistry_transferOwnership[\"IdentityRegistry.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_transferOwnership\n  F_IdentityRegistry_transferOwnership -.->|grants_role| ROLE_owner\n  F_IdentityRegistry_setIdentityRegistryStorage[\"IdentityRegistry.setIdentityRegistryStorage()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_setIdentityRegistryStorage\n  F_IdentityRegistry_setClaimTopicsRegistry[\"IdentityRegistry.setClaimTopicsRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_setClaimTopicsRegistry\n  F_IdentityRegistry_setTrustedIssuersRegistry[\"IdentityRegistry.setTrustedIssuersRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_IdentityRegistry_setTrustedIssuersRegistry\n  F_IdentityRegistry_registerIdentity[\"IdentityRegistry.registerIdentity()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_IdentityRegistry_registerIdentity\n  F_IdentityRegistry_updateIdentity[\"IdentityRegistry.updateIdentity()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_IdentityRegistry_updateIdentity\n  F_IdentityRegistry_deleteIdentity[\"IdentityRegistry.deleteIdentity()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_IdentityRegistry_deleteIdentity\n  F_ModularCompliance_transferOwnership[\"ModularCompliance.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_transferOwnership\n  F_ModularCompliance_transferOwnership -.->|grants_role| ROLE_owner\n  F_ModularCompliance_bindToken[\"ModularCompliance.bindToken()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_bindToken\n  F_ModularCompliance_addModule[\"ModularCompliance.addModule()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_addModule\n  F_ModularCompliance_removeModule[\"ModularCompliance.removeModule()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_removeModule\n  F_ModularCompliance_setMaxBalance[\"ModularCompliance.setMaxBalance()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_ModularCompliance_setMaxBalance\n  F_ModularCompliance_transferred[\"ModularCompliance.transferred()\"]:::safeFunc\n  ROLE_bound_token([\"Role: bound_token\"]):::role\n  ROLE_bound_token -->|can_invoke| F_ModularCompliance_transferred\n  F_ModularCompliance_created[\"ModularCompliance.created()\"]:::safeFunc\n  ROLE_bound_token -->|can_invoke| F_ModularCompliance_created\n  F_ModularCompliance_destroyed[\"ModularCompliance.destroyed()\"]:::safeFunc\n  ROLE_bound_token -->|can_invoke| F_ModularCompliance_destroyed\n  F_TREXToken_addAgent[\"TREXToken.addAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_addAgent\n  F_TREXToken_addAgent -.->|grants_role| ROLE_agent\n  F_TREXToken_removeAgent[\"TREXToken.removeAgent()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_removeAgent\n  F_TREXToken_transferOwnership[\"TREXToken.transferOwnership()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_transferOwnership\n  F_TREXToken_transferOwnership -.->|grants_role| ROLE_owner\n  F_TREXToken_setIdentityRegistry[\"TREXToken.setIdentityRegistry()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_setIdentityRegistry\n  F_TREXToken_setCompliance[\"TREXToken.setCompliance()\"]:::safeFunc\n  ROLE_owner -->|can_invoke| F_TREXToken_setCompliance\n  F_TREXToken_pause[\"TREXToken.pause()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_pause\n  F_TREXToken_unpause[\"TREXToken.unpause()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_unpause\n  F_TREXToken_setAddressFrozen[\"TREXToken.setAddressFrozen()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_setAddressFrozen\n  F_TREXToken_freezePartialTokens[\"TREXToken.freezePartialTokens()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_freezePartialTokens\n  F_TREXToken_unfreezePartialTokens[\"TREXToken.unfreezePartialTokens()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_unfreezePartialTokens\n  F_TREXToken_forcedTransfer[\"TREXToken.forcedTransfer()\"]:::vulnFunc\n  ROLE_public -->|can_invoke| F_TREXToken_forcedTransfer\n  F_TREXToken_mint[\"TREXToken.mint()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_mint\n  F_TREXToken_burn[\"TREXToken.burn()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_burn\n  F_TREXToken_recoveryAddress[\"TREXToken.recoveryAddress()\"]:::safeFunc\n  ROLE_agent -->|can_invoke| F_TREXToken_recoveryAddress\n  F_TREXToken_transfer[\"TREXToken.transfer()\"]:::safeFunc\n  ROLE_public -->|can_invoke| F_TREXToken_transfer\n```\n"
+}

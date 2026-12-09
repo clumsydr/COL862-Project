@@ -1,0 +1,11 @@
+--- a/V11_UnprotectedRegisterIdentity.sol
++++ b/V11_UnprotectedRegisterIdentity_patched.sol
+@@ -311,7 +311,7 @@
+         address _userAddress,
+         address _identity,
+         uint16 _country
+-    ) public {
++    ) public onlyAgent {
+         identityStorage.addIdentityToStorage(_userAddress, _identity, _country);
+         emit IdentityRegistered(_userAddress, _identity);
+     }

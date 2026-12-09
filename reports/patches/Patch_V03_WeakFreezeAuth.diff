@@ -1,0 +1,11 @@
+--- a/V03_WeakFreezeAuth.sol
++++ b/V03_WeakFreezeAuth_patched.sol
+@@ -505,7 +505,7 @@
+      * @notice Freezes or unfreezes an entire investor wallet address.
+      * @dev Restricted to authorized Token Agents (onlyAgent).
+      */
+-    function setAddressFrozen(address _userAddress, bool _freeze) public {
++    function setAddressFrozen(address _userAddress, bool _freeze) public onlyAgent {
+         _frozen[_userAddress] = _freeze;
+         emit AddressFrozen(_userAddress, _freeze, msg.sender);
+     }

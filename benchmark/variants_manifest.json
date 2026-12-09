@@ -1,0 +1,196 @@
+[
+  {
+    "variant_id": "V01_PublicForcedTransfer",
+    "class": "unauthorized_agent_access",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "forcedTransfer",
+    "vulnerability_type": "MISSING_ROLE_MODIFIER",
+    "description": "TREXToken.forcedTransfer omits the onlyAgent modifier, allowing any unprivileged user to forcefully transfer RWA tokens between verified accounts.",
+    "attack_path": [
+      "public -> TREXToken.forcedTransfer(_from, _to, _amount)"
+    ],
+    "file": "benchmark/variants/V01_PublicForcedTransfer.sol"
+  },
+  {
+    "variant_id": "V02_UnprotectedAddAgent",
+    "class": "unauthorized_agent_access",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "addAgent",
+    "vulnerability_type": "MULTI_TX_PRIVILEGE_ESCALATION",
+    "description": "AgentRole.addAgent omits the onlyOwner modifier, allowing an arbitrary attacker to grant themselves the Agent role in Tx1 and execute forcedTransfer/mint/recoveryAddress in Tx2.",
+    "attack_path": [
+      "Tx1: public -> TREXToken.addAgent(attacker)",
+      "Tx2: attacker (as agent) -> TREXToken.forcedTransfer(victim, attacker, balance)"
+    ],
+    "file": "benchmark/variants/V02_UnprotectedAddAgent.sol"
+  },
+  {
+    "variant_id": "V03_WeakFreezeAuth",
+    "class": "unauthorized_agent_access",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "setAddressFrozen",
+    "vulnerability_type": "MISSING_ROLE_MODIFIER",
+    "description": "TREXToken.setAddressFrozen omits the onlyAgent modifier, allowing any caller to freeze or unfreeze arbitrary investor wallets.",
+    "attack_path": [
+      "public -> TREXToken.setAddressFrozen(victim, true)"
+    ],
+    "file": "benchmark/variants/V03_WeakFreezeAuth.sol"
+  },
+  {
+    "variant_id": "V04_UnprotectedMint",
+    "class": "unauthorized_agent_access",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "mint",
+    "vulnerability_type": "MISSING_ROLE_MODIFIER",
+    "description": "TREXToken.mint omits the onlyAgent modifier, enabling unprivileged callers with a verified identity to mint unbacked RWA tokens.",
+    "attack_path": [
+      "public -> TREXToken.mint(attacker, amount)"
+    ],
+    "file": "benchmark/variants/V04_UnprotectedMint.sol"
+  },
+  {
+    "variant_id": "V05_AgentCanSetIdentityRegistry",
+    "class": "unsafe_registry_configuration",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "setIdentityRegistry",
+    "vulnerability_type": "ROLE_CONFUSION_ESCALATION",
+    "description": "TREXToken.setIdentityRegistry is guarded by onlyAgent instead of onlyOwner. A compromised or rogue operational Agent can swap out the IdentityRegistry to bypass KYC checks on mint and forcedTransfer.",
+    "attack_path": [
+      "Tx1: agent -> TREXToken.setIdentityRegistry(maliciousRegistry)",
+      "Tx2: agent -> TREXToken.forcedTransfer(victim, unverifiedAttackerWallet, balance)"
+    ],
+    "file": "benchmark/variants/V05_AgentCanSetIdentityRegistry.sol"
+  },
+  {
+    "variant_id": "V06_UnprotectedSetCompliance",
+    "class": "unsafe_registry_configuration",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "setCompliance",
+    "vulnerability_type": "MULTI_TX_REGISTRY_HIJACK",
+    "description": "TREXToken.setCompliance omits onlyOwner, permitting any caller to replace the ModularCompliance contract and bypass transfer/holding limits.",
+    "attack_path": [
+      "Tx1: public -> TREXToken.setCompliance(permissiveCompliance)",
+      "Tx2: public -> TREXToken.transfer(recipient, amountExceedingCap)"
+    ],
+    "file": "benchmark/variants/V06_UnprotectedSetCompliance.sol"
+  },
+  {
+    "variant_id": "V07_UnprotectedBindIdentityRegistry",
+    "class": "unsafe_registry_configuration",
+    "is_vulnerable": true,
+    "target_contract": "IdentityRegistryStorage",
+    "target_function": "bindIdentityRegistry",
+    "vulnerability_type": "MULTI_TX_STORAGE_CORRUPTION",
+    "description": "IdentityRegistryStorage.bindIdentityRegistry omits onlyOwner. An attacker can bind their own address as an IdentityRegistry in Tx1 and directly overwrite investor ONCHAINID records in Tx2.",
+    "attack_path": [
+      "Tx1: public -> IdentityRegistryStorage.bindIdentityRegistry(attacker)",
+      "Tx2: attacker -> IdentityRegistryStorage.modifyStoredIdentity(victim, attackerOnchainID)"
+    ],
+    "file": "benchmark/variants/V07_UnprotectedBindIdentityRegistry.sol"
+  },
+  {
+    "variant_id": "V08_UnprotectedAddTrustedIssuer",
+    "class": "unsafe_registry_configuration",
+    "is_vulnerable": true,
+    "target_contract": "TrustedIssuersRegistry",
+    "target_function": "addTrustedIssuer",
+    "vulnerability_type": "MISSING_ROLE_MODIFIER",
+    "description": "TrustedIssuersRegistry.addTrustedIssuer omits onlyOwner, allowing any address to register itself as a trusted KYC claim issuer.",
+    "attack_path": [
+      "public -> TrustedIssuersRegistry.addTrustedIssuer(attackerIssuer, [1])"
+    ],
+    "file": "benchmark/variants/V08_UnprotectedAddTrustedIssuer.sol"
+  },
+  {
+    "variant_id": "V09_PublicRecoveryAddress",
+    "class": "wallet_recovery_authorization_error",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "recoveryAddress",
+    "vulnerability_type": "MISSING_ROLE_MODIFIER",
+    "description": "TREXToken.recoveryAddress omits onlyAgent, allowing an unprivileged caller to trigger wallet recovery.",
+    "attack_path": [
+      "public -> TREXToken.recoveryAddress(lostWallet, newWallet, investorOnchainID)"
+    ],
+    "file": "benchmark/variants/V09_PublicRecoveryAddress.sol"
+  },
+  {
+    "variant_id": "V10_RecoveryMissingIdentityCheck",
+    "class": "wallet_recovery_authorization_error",
+    "is_vulnerable": true,
+    "target_contract": "TREXToken",
+    "target_function": "recoveryAddress",
+    "vulnerability_type": "MISSING_IDENTITY_BINDING_CHECK",
+    "description": "TREXToken.recoveryAddress omits the require(identityRegistry.identity(_lostWallet) == _investorOnchainID) verification check, allowing an Agent to seize any investor's wallet into an unrelated ONCHAINID.",
+    "attack_path": [
+      "agent -> TREXToken.recoveryAddress(victimWallet, attackerWallet, attackerOnchainID)"
+    ],
+    "file": "benchmark/variants/V10_RecoveryMissingIdentityCheck.sol"
+  },
+  {
+    "variant_id": "V11_UnprotectedRegisterIdentity",
+    "class": "wallet_recovery_authorization_error",
+    "is_vulnerable": true,
+    "target_contract": "IdentityRegistry",
+    "target_function": "registerIdentity",
+    "vulnerability_type": "MULTI_TX_RECOVERY_SPOOFING",
+    "description": "IdentityRegistry.registerIdentity omits onlyAgent, enabling any unprivileged caller to register arbitrary addresses as verified KYC identities.",
+    "attack_path": [
+      "Tx1: public -> IdentityRegistry.registerIdentity(attackerWallet, victimOnchainID, 840)"
+    ],
+    "file": "benchmark/variants/V11_UnprotectedRegisterIdentity.sol"
+  },
+  {
+    "variant_id": "V12_UnprotectedModifyStoredIdentity",
+    "class": "wallet_recovery_authorization_error",
+    "is_vulnerable": true,
+    "target_contract": "IdentityRegistryStorage",
+    "target_function": "modifyStoredIdentity",
+    "vulnerability_type": "MULTI_TX_RECOVERY_HIJACK",
+    "description": "IdentityRegistryStorage.modifyStoredIdentity omits onlyBoundIdentityRegistry. An attacker can overwrite a victim's stored ONCHAINID in Tx1 so that recoveryAddress transfers the victim's balance to the attacker's wallet in Tx2.",
+    "attack_path": [
+      "Tx1: public -> IdentityRegistryStorage.modifyStoredIdentity(victimWallet, attackerOnchainID)",
+      "Tx2: agent -> TREXToken.recoveryAddress(victimWallet, attackerNewWallet, attackerOnchainID)"
+    ],
+    "file": "benchmark/variants/V12_UnprotectedModifyStoredIdentity.sol"
+  },
+  {
+    "variant_id": "C01_InlineRoleGuardsControl",
+    "class": "benign_control",
+    "is_vulnerable": false,
+    "target_contract": "TREXToken",
+    "target_function": "forcedTransfer",
+    "vulnerability_type": "NONE_BENIGN_INLINE_GUARD",
+    "description": "Benign control: replaces modifier syntax on forcedTransfer and setIdentityRegistry with explicit inline require(isAgent(msg.sender)) and require(msg.sender == owner()) checks. Tests whether the analyzer avoids false positives when modifiers are inlined.",
+    "attack_path": [],
+    "file": "benchmark/variants/C01_InlineRoleGuardsControl.sol"
+  },
+  {
+    "variant_id": "C02_OwnerEmergencyPauseControl",
+    "class": "benign_control",
+    "is_vulnerable": false,
+    "target_contract": "TREXToken",
+    "target_function": "pause",
+    "vulnerability_type": "NONE_BENIGN_GOVERNANCE_OVERRIDE",
+    "description": "Benign control: allows either Agent or contract Owner to call pause() via inline check require(isAgent(msg.sender) || msg.sender == owner()), which is explicitly permitted by governance policy POL-PAUSE-01.",
+    "attack_path": [],
+    "file": "benchmark/variants/C02_OwnerEmergencyPauseControl.sol"
+  },
+  {
+    "variant_id": "C03_StrictSuperAdminRegistryControl",
+    "class": "benign_control",
+    "is_vulnerable": false,
+    "target_contract": "IdentityRegistry",
+    "target_function": "registerIdentity",
+    "vulnerability_type": "NONE_BENIGN_INLINE_AGENT_CHECK",
+    "description": "Benign control: uses inline require(isAgent(msg.sender)) in IdentityRegistry.registerIdentity instead of onlyAgent modifier.",
+    "attack_path": [],
+    "file": "benchmark/variants/C03_StrictSuperAdminRegistryControl.sol"
+  }
+]
